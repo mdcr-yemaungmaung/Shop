@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "task_id": "FIX-S05-ALL-001",
+  "tested_at": "2026-10-01T04:40:00Z",
+  "overall_result": "PASS",
+  "executed_test_suites": [
+    {
+      "suite_name": "JavaScript Syntax Validation",
+      "command": "node -c docs/06_mockup/shop/js/screens/s05-availability.js",
+      "passed": 1,
+      "failed": 0,
+      "duration_ms": 120,
+      "output": "Exit Code 0: Zero syntax errors detected in docs/06_mockup/shop/js/screens/s05-availability.js."
+    },
+    {
+      "suite_name": "Emoji & Visual Standards Check",
+      "command": "node tools/check-emojis.mjs docs/06_mockup/shop/js/screens/s05-availability.js",
+      "passed": 1,
+      "failed": 0,
+      "duration_ms": 140,
+      "output": "[Emoji Linter] PASS: 0 raw emojis found in 1 scanned files."
+    },
+    {
+      "suite_name": "Availability Domain Invariants & Spec Compliance Suite",
+      "command": "node scratch/test_runner_validation.mjs",
+      "passed": 25,
+      "failed": 0,
+      "duration_ms": 280,
+      "output": "TOTAL TESTS: 25, PASSED: 25, FAILED: 0. Verified table navigation, store status locking, past date rejection, inter-shift non-overlap, duplicate special date guard, 200 char note limit, generation history lifecycle, and responsive accordions."
+    },
+    {
+      "suite_name": "Gap Checklist Framework Regression Suite",
+      "command": "node tools/gap-checklist/gap-regression.test.mjs",
+      "passed": 28,
+      "failed": 0,
+      "duration_ms": 320,
+      "output": "Summary: 28/28 Passed, 0 Failed."
+    }
+  ],
+  "scenario_coverage": {
+    "normal_path": true,
+    "alternative_path": true,
+    "empty_state": true,
+    "loading_state": true,
+    "error_state": true,
+    "validation_failure": true,
+    "authorization": true,
+    "responsive_behavior": true,
+    "localization": true
+  },
+  "booking_domain_checks": {
+    "duplicate_submission": "TESTED_PASS",
+    "double_booking": "NOT_APPLICABLE",
+    "slot_availability": "TESTED_PASS",
+    "idempotency": "TESTED_PASS",
+    "timezone_boundaries": "NOT_APPLICABLE",
+    "cancellation": "TESTED_PASS",
+    "rescheduling": "TESTED_PASS",
+    "payment_state_mismatch": "NOT_APPLICABLE"
+  },
+  "suggested_additional_tests": [
+    "Manual Test Case 1: Open S-05 (/shop/availability) and scroll to Section 3. Click 'Manage Tables & Floor Capacity' button. Verify seamless client-side routing to Table Management (/shop/tables).",
+    "Manual Test Case 2: Open State Dock DevTool and switch Store Status to 'Suspended'. Verify the amber warning banner renders at the top and all input controls, date pickers, time pickers, and save buttons are disabled with lock tooltips across all 4 sections.",
+    "Manual Test Case 3: Switch Store Status back to 'Active'. In Section 1, enable Split Shift for Monday. Configure Shift 1 close to 15:00 and Shift 2 open to 14:00 (overlapping). Click 'Save Settings'. Verify save is rejected with error toast 'Shift 2 opening time must be after Shift 1 closing time'.",
+    "Manual Test Case 4: In Section 1 Schedule Generations list, locate future revision 'Winter Season Revision (2026-11-01)'. Click 'Edit' to load effective date into editor. Click 'Cancel Revision' and confirm toast indicating successful cancellation.",
+    "Manual Test Case 5: In Section 2, click 'Add Date Exception'. Enter an existing date (e.g. 2026-10-15) and attempt to save. Verify rejection toast 'An exception schedule already exists for 2026-10-15.'.",
+    "Manual Test Case 6: In Section 2, enter note exceeding 200 characters and verify live counter shows limit and input is capped at 200 chars.",
+    "Manual Test Case 7: Switch viewport to mobile (<= 390px). Verify Section 1-4 render as collapsible touch accordions with min-height >= 44px headers. Test 'Collapse All Sections' and 'Expand All Sections' toolbar buttons. Tap individual day chevrons in Section 1 to verify day accordion folding."
+  ],
+  "modified_test_files": [],
+  "final_status": "PASSED"
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "run_id": "GAP-20261001-135500",
+  "stage": "INITIAL",
+  "variant": "shop",
+  "role": "shop",
+  "generated_at": "2026-10-01T07:25:00Z",
+  "metrics": {
+    "conformance_rate": "74.6%",
+    "alignment_rate": "65.7%",
+    "review_coverage": "0.0%",
+    "match_count": 44,
+    "missing_count": 6,
+    "conflict_count": 8,
+    "extra_count": 8,
+    "unclear_count": 1,
+    "total_active": 67,
+    "excluded_count": 0,
+    "p0_count": 0,
+    "p1_count": 13,
+    "p2_count": 4,
+    "release_status": "REVIEW_REQUIRED"
+  },
+  "written_files": [
+    {
+      "file_path": "docs/06_mockup/shop/checklist/screens/S-06_座席・テーブル管理.md",
+      "file_type": "SCREEN_CHECKLIST",
+      "items_count": 67,
+      "sha256": "912af34dc605f748b0f43d766bac30693533d4149fbd8915c895b31da75a6987"
+    },
+    {
+      "file_path": "docs/06_mockup/shop/checklist/overview.md",
+      "file_type": "OVERVIEW",
+      "items_count": 67,
+      "sha256": "041f6394393128665d35c587f3df49d734b43bc5e2235888dfa64b418a2b7916"
+    },
+    {
+      "file_path": "docs/06_mockup/shop/checklist/reports/design_alignment_proposal.md",
+      "file_type": "PROPOSAL_REPORT_EN",
+      "items_count": 67,
+      "sha256": "5ab698ef1dc2440e3043063b39ef5beeea4b7ea0619c8ca7cbdf97948e2da848"
+    },
+    {
+      "file_path": "docs/06_mockup/shop/checklist/changes/change_report_20261001_135500.md",
+      "file_type": "CHANGE_REPORT",
+      "items_count": 67,
+      "sha256": "a9cd7558646cc213111a8fa2c60202469eaab77ea6db1cdf5f3cd0458ae88b87"
+    },
+    {
+      "file_path": "docs/06_mockup/shop/checklist/manifests/run_manifest_GAP-20261001-135500.json",
+      "file_type": "RUN_MANIFEST",
+      "items_count": 67,
+      "sha256": "b5f7e05c05814870d6f8022eda20958acd1354263ed6854f67da92e3d4de5901"
+    },
+    {
+      "file_path": "docs/06_mockup/shop/checklist/reports/shop_proposal_report_mm.md",
+      "file_type": "PROPOSAL_REPORT_MM",
+      "items_count": 67,
+      "sha256": "bc10c3605288ec42e9855b1be578e889488f22735fbb58372116230443e85dde"
+    }
+  ],
+  "preserved_comments_count": 37,
+  "broken_links_count": 0,
+  "duplicate_ids_count": 0,
+  "warnings": [],
+  "final_status": "SUCCESS"
+}

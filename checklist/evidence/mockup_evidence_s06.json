@@ -1,0 +1,1141 @@
+{
+  "schema_version": "1.0",
+  "package_id": "AUDIT-PKG-006",
+  "extracted_at": "2026-10-01T09:15:00.388Z",
+  "evidence_items": [
+    {
+      "evidence_id": "EVD-SCR-S06-DISP-001",
+      "screen_id": "S-06",
+      "category": "DISPLAY",
+      "observed_behavior": "Table name is displayed prominently on table cards in cards view and on table surface geometries in spatial blueprint view.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 924, 987",
+      "evidence_hash": "6f6872bfd64d59b8",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-DISP-002",
+      "screen_id": "S-06",
+      "category": "DISPLAY",
+      "observed_behavior": "Dining capacity (guest seats) is rendered on table cards with localized seats unit (Pax / seats unit) and on blueprint table nodes.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 925, 1001",
+      "evidence_hash": "786ff15c923b5b9f",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-DISP-003",
+      "screen_id": "S-06",
+      "category": "DISPLAY",
+      "observed_behavior": "Display sort order badge (#sort_order) is rendered on table card headers and blueprint surface nodes, respecting ascending sort order sequence.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 371-376, 923, 986",
+      "evidence_hash": "efbedcc775249f97",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-DISP-004",
+      "screen_id": "S-06",
+      "category": "DISPLAY",
+      "observed_behavior": "Dining zone / section classification (Main Hall, Outdoor Terrace, VIP Room, 2nd Floor, Booth Section) is rendered on table cards accompanied by a mapPin icon.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 107-114, 893, 1000-1002",
+      "evidence_hash": "bfd73e906a7b1693",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-DISP-005",
+      "screen_id": "S-06",
+      "category": "DISPLAY",
+      "observed_behavior": "Architectural table shape rendering supports 4 distinct physical geometries: rect (4 chairs), round (2 or 4 chairs), banquet (8 chairs), and stool (single bar stool) on blueprint canvas.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 874, 891, 895-920",
+      "evidence_hash": "fb037e82fa59a945",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js",
+        "docs/06_mockup/shop/css/spatial-blueprint.css"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-DISP-006",
+      "screen_id": "S-06",
+      "category": "DISPLAY",
+      "observed_behavior": "8 canonical seat attribute tags (tv_front, stage_front, quiet, window, outdoor, private_room, counter, near_entrance) display crisp vector SVG icons and localized tag pill badges.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 96-105, 127-148, 937-945, 1005-1015",
+      "evidence_hash": "2c75215ebf25442e",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-DISP-007",
+      "screen_id": "S-06",
+      "category": "DISPLAY",
+      "observed_behavior": "Table active status badge (badge--success for Active, badge--expired for Inactive) is rendered on card headers with dimmed card styling (opacity: 0.6) for inactive tables.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 931-935, 982, 994-996",
+      "evidence_hash": "0f9ce64d2a0f2cf2",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-DISP-008",
+      "screen_id": "S-06",
+      "category": "DISPLAY",
+      "observed_behavior": "Live dining occupancy status pills (SEATED, RESERVED, VACANT, BUSSING) dynamically bind to real MockData.shopReservations for today's date, displaying guest names, times, and course progression.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 153-255, 927-930, 989-992",
+      "evidence_hash": "468bfd2d9b994610",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-DISP-009",
+      "screen_id": "S-06",
+      "category": "DISPLAY",
+      "observed_behavior": "Dual-mode segmented view switcher renders buttons for Blueprint (spatial floor layout) and Cards (grid inventory) views with active highlight state.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 425-434, 678-681, 1045-1048",
+      "evidence_hash": "835986328bc54b4f",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-DISP-010",
+      "screen_id": "S-06",
+      "category": "DISPLAY",
+      "observed_behavior": "Direct navigation pill link to S-05 Availability & Slots (#/shop/availability) with clock icon and forward chevron informs users that table inventory directly drives future reservation slots.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 437-446",
+      "evidence_hash": "d0ef76ab30ec6464",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-DISP-011",
+      "screen_id": "S-06",
+      "category": "DISPLAY",
+      "observed_behavior": "Status filter ribbon pills row displays categorized table counts: in live simulation shows Total, Seated, Vacant, Reserved, Bussing; in setup mode shows Total, Active, Inactive.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 597-667",
+      "evidence_hash": "54c005a66d6cfaa5",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-DISP-012",
+      "screen_id": "S-06",
+      "category": "DISPLAY",
+      "observed_behavior": "Contextual architectural landmarks render on spatial blueprint canvas according to active zone: Skyline Windows, Hearth Fireplace, Wine Cellar Wall, Host Reception Entry, Balcony Railing, and VIP Soundproof Wall.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 806-847",
+      "evidence_hash": "f8d50ec223ab069e",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js",
+        "docs/06_mockup/shop/css/spatial-blueprint.css"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-DISP-013",
+      "screen_id": "S-06",
+      "category": "DISPLAY",
+      "observed_behavior": "BAT-03 slot generation impact notice and guidance informs that table changes synchronize with slot capacities generated during nightly inventory batches.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1350-1376",
+      "evidence_hash": "55fe5cfa1e534970",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-DISP-014",
+      "screen_id": "S-06",
+      "category": "DISPLAY",
+      "observed_behavior": "Screen structure, container layout (.s21-page-container), and rendering lifecycle mounts via App.renderAdminPage('shop', I18n.t('table_management'), ...) with Components.pageHeader.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 686-695",
+      "evidence_hash": "64894c0c8830ed53",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-DISP-015",
+      "screen_id": "S-06",
+      "category": "DISPLAY",
+      "observed_behavior": "Suspended / closed shop operational lockdown banner renders at page top with red indicator warning that table editing is locked in read-only mode.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 306-325",
+      "evidence_hash": "d0f134abd38565f0",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-DISP-016",
+      "screen_id": "S-06",
+      "category": "DISPLAY",
+      "observed_behavior": "FL-04 Onboarding Progress & S-01 Launch Requirement Banner renders Step 2 of 3 progress, tracking active table count against the minimum 1 active table publishing requirement.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 328-368",
+      "evidence_hash": "0a5e20320a3a4381",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-INP-001",
+      "screen_id": "S-06",
+      "category": "INPUT",
+      "observed_behavior": "Compact instant search input (#s21-table-search) filters tables dynamically by table name, sort order (#order), capacity, and seat tags.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 384-389, 507-512, 1083-1092",
+      "evidence_hash": "486444627e80ee04",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-INP-002",
+      "screen_id": "S-06",
+      "category": "INPUT",
+      "observed_behavior": "Zone filter dropdown select (#s21-zone-select) using Components.customSelect filters table inventory by dining area (Main Hall, Outdoor Terrace, VIP Room, 2nd Floor, Booth Section).",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 471-481, 552-563, 1050-1062",
+      "evidence_hash": "5f3c39beda2e7170",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-INP-003",
+      "screen_id": "S-06",
+      "category": "INPUT",
+      "observed_behavior": "Seat tag filter dropdown select (#s21-tag-select) using Components.customSelect filters table inventory by specific seat attribute tag.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 483-497, 566-577, 1105-1123",
+      "evidence_hash": "5373ef7ac54bbb48",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-INP-004",
+      "screen_id": "S-06",
+      "category": "INPUT",
+      "observed_behavior": "Table Name text input (#tb-name) in Add/Edit Table modal with required attribute and placeholder e.g. T-41 / VIP-11 (maxlength 100).",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1185-1191",
+      "evidence_hash": "560a0a25d0b2bf12",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-INP-005",
+      "screen_id": "S-06",
+      "category": "INPUT",
+      "observed_behavior": "Table Capacity number input (#tb-seats) in modal with min=1, max=50, required attribute, and automated shape detector on input.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1192-1198",
+      "evidence_hash": "b093e838fde16249",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-INP-006",
+      "screen_id": "S-06",
+      "category": "INPUT",
+      "observed_behavior": "Display Sort Order number input (#tb-sort-order) in modal with min=0, max=999, defaulting to sequential order or 0.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1199-1205",
+      "evidence_hash": "f6fe0f1e46921736",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-INP-007",
+      "screen_id": "S-06",
+      "category": "INPUT",
+      "observed_behavior": "Dining Section / Zone select dropdown (#tb-type) in modal using Components.customSelect with icons for each zone.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1210-1225",
+      "evidence_hash": "024bec2a6ba30d5e",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-INP-008",
+      "screen_id": "S-06",
+      "category": "INPUT",
+      "observed_behavior": "Table Architectural Shape select dropdown (#tb-shape) in modal using Components.customSelect supporting rect, round, banquet, and stool.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1226-1241",
+      "evidence_hash": "88ca2f032c380925",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-INP-009",
+      "screen_id": "S-06",
+      "category": "INPUT",
+      "observed_behavior": "Seat Attribute Tags multi-select checkbox grid (#tb-tag-checkboxes) in modal allows toggling 8 canonical tags with dynamic SVG icons.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1243-1264",
+      "evidence_hash": "c96a8a1f7779300e",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-INP-010",
+      "screen_id": "S-06",
+      "category": "INPUT",
+      "observed_behavior": "Active Flag status select dropdown (#tb-active) in modal using Components.customSelect allows toggling between Active and Inactive (Closed).",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1266-1279",
+      "evidence_hash": "ac297980c964d283",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-INP-011",
+      "screen_id": "S-06",
+      "category": "INPUT",
+      "observed_behavior": "Auto Shape Detector (handleCapacityChange) dynamically updates shape selector to stool for 1 guest, round for 2, rect for 3-5, and banquet for 6+ guests.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1138-1152",
+      "evidence_hash": "4edad501f9a86d58",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-VALD-001",
+      "screen_id": "S-06",
+      "category": "VALIDATION",
+      "observed_behavior": "Table Name required and max length validation in saveTable() checks that trimmed name string is non-empty and does not exceed 100 characters.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1300, 1318-1325",
+      "evidence_hash": "17f6fa478161c4db",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-VALD-002",
+      "screen_id": "S-06",
+      "category": "VALIDATION",
+      "observed_behavior": "Table Capacity validation in saveTable() enforces numeric positive integer >= 1 (isNaN(seats) || seats < 1) with error toast.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1307, 1318-1325",
+      "evidence_hash": "dcd9bf50fbb95661",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-VALD-003",
+      "screen_id": "S-06",
+      "category": "VALIDATION",
+      "observed_behavior": "Display Sort Order validation in saveTable() enforces valid numeric integer >= 0 (sortOrder < 0 rejected), defaulting empty input to 0.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1308-1309, 1318-1325",
+      "evidence_hash": "69d0e95a52b3dbaa",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-VALD-004",
+      "screen_id": "S-06",
+      "category": "VALIDATION",
+      "observed_behavior": "Table Name uniqueness validation in shop master enforces case-insensitive uniqueness across active records in the authenticated shop.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1327-1333",
+      "evidence_hash": "2a40465722aa45f1",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-VALD-005",
+      "screen_id": "S-06",
+      "category": "VALIDATION",
+      "observed_behavior": "HTML input element constraints enforce min='1' max='50' on capacity seats, min='0' max='999' on sort_order, and maxlength='100' on table name.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1189, 1196, 1203",
+      "evidence_hash": "30897a7b1c3983ee",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-VALD-006",
+      "screen_id": "S-06",
+      "category": "VALIDATION",
+      "observed_behavior": "Burmese Script Zawgyi detection (isZawgyi) and Unicode normalizer (normalizeZawgyiToUnicode) sanitizes table name input before saving to prevent font corruption.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 30-53, 1300-1305",
+      "evidence_hash": "658411fb84e8c227",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-VALD-007",
+      "screen_id": "S-06",
+      "category": "VALIDATION",
+      "observed_behavior": "Conflicting active or upcoming reservation validation in deleteTable() prevents deletion and redirects to conflict management dialog.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1454-1478",
+      "evidence_hash": "0d1e4d74a2a9c44b",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-ACTN-001",
+      "screen_id": "S-06",
+      "category": "ACTION",
+      "observed_behavior": "Header 'Add Table' primary action button executes ScreenS06Tables.openTableModal() to display blank table creation dialog.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 456-462",
+      "evidence_hash": "bf756799a441baf4",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-ACTN-002",
+      "screen_id": "S-06",
+      "category": "ACTION",
+      "observed_behavior": "'Edit' action button on cards and blueprint node click executes ScreenS06Tables.openTableModal(realIdx) populating modal with existing table parameters.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 892-893, 1025-1029, 1155-1165",
+      "evidence_hash": "4be610e6693a17b5",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-ACTN-003",
+      "screen_id": "S-06",
+      "category": "ACTION",
+      "observed_behavior": "'Delete' action button on table cards executes ScreenS06Tables.deleteTable(realIdx) initiating deletion validation guard.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1030-1034, 1440-1486",
+      "evidence_hash": "8685d497ef05ac6c",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-ACTN-004",
+      "screen_id": "S-06",
+      "category": "ACTION",
+      "observed_behavior": "Inline 'Disable' / 'Enable' quick toggle action button executes ScreenS06Tables.toggleActive(realIdx) immediately inverting table is_active boolean.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1020-1024, 1125-1135",
+      "evidence_hash": "13d933f7f9382c03",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-ACTN-005",
+      "screen_id": "S-06",
+      "category": "ACTION",
+      "observed_behavior": "View mode toggle actions execute ScreenS06Tables.setViewMode('blueprint') and ScreenS06Tables.setViewMode('cards') dynamically switching page content.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 426-433, 1045-1048",
+      "evidence_hash": "b01c05ea2301d68c",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-ACTN-006",
+      "screen_id": "S-06",
+      "category": "ACTION",
+      "observed_behavior": "Live mode simulation toggle button executes ScreenS06Tables.toggleLiveSimulation() switching between real dining floor service occupancy and master setup mode.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 526-531, 1073-1076",
+      "evidence_hash": "eb8213eaf6467063",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-ACTN-007",
+      "screen_id": "S-06",
+      "category": "ACTION",
+      "observed_behavior": "Filter expansion toggle button (#s21-search-tune-btn) executes ScreenS06Tables.toggleFilterExpansion() expanding or collapsing zone/tag dropdowns and status ribbon.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 513-522, 1078-1081",
+      "evidence_hash": "28a01f8febd52dfa",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-ACTN-008",
+      "screen_id": "S-06",
+      "category": "ACTION",
+      "observed_behavior": "Reset filters action executes ScreenS06Tables.resetFilters() restoring search query, selected zone, selected tag, capacity filter, and status filter to default 'all'.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 534-543, 859-861, 966-968, 1094-1103",
+      "evidence_hash": "f0b1012956d3a3c4",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-ACTN-009",
+      "screen_id": "S-06",
+      "category": "ACTION",
+      "observed_behavior": "Save table form submission in modal executes saveTable() triggering BAT-03 Inventory Slot Sync Notice Modal (showBat03ImpactModal) before committing.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1286, 1299-1347",
+      "evidence_hash": "4dda5ab0bd559a2f",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-ACTN-010",
+      "screen_id": "S-06",
+      "category": "ACTION",
+      "observed_behavior": "Confirm & Apply button in BAT-03 impact modal executes commitSaveTable() writing table attributes to MockData.tables, showing success toast, and closing dialogs.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1380-1382, 1392-1437",
+      "evidence_hash": "c0f36b867b68f35b",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-ACTN-011",
+      "screen_id": "S-06",
+      "category": "ACTION",
+      "observed_behavior": "Status pill click executes ScreenS06Tables.setSelectedStatusFilter(status) isolating tables matching selected occupancy or active state.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 656-665, 1064-1071",
+      "evidence_hash": "85dbb503ea209a6a",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-ACTN-012",
+      "screen_id": "S-06",
+      "category": "ACTION",
+      "observed_behavior": "Confirm Soft Deletion button in delete confirmation modal executes ScreenS06Tables.executeSoftDelete(idx) assigning deleted_at timestamp and updating MockData.tables.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1597-1599, 1609-1623",
+      "evidence_hash": "cbdd8e134faad2ef",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-STAT-001",
+      "screen_id": "S-06",
+      "category": "STATE",
+      "observed_behavior": "Zero-result search and filter empty state in blueprint canvas renders search icon, 'No tables found for your filter criteria' message, and 'Reset All Filters' button.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 855-863",
+      "evidence_hash": "02a9e5bea39865c8",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-STAT-002",
+      "screen_id": "S-06",
+      "category": "STATE",
+      "observed_behavior": "Zero-result search and filter empty state in cards grid view renders centered panel with search icon, advisory text, and 'Reset All Filters' button.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 961-970",
+      "evidence_hash": "0674b08263454e62",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-STAT-003",
+      "screen_id": "S-06",
+      "category": "STATE",
+      "observed_behavior": "Zero-inventory onboarding empty state renders dedicated empty guidance and 'Add First Table' call-to-action when shop has 0 registered tables.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 768-795",
+      "evidence_hash": "d3393aeae064405c",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-STAT-004",
+      "screen_id": "S-06",
+      "category": "STATE",
+      "observed_behavior": "Modal dialog state handles background backdrop click dismiss, clean element removal on close, and form state retention during BAT-03 confirmation step.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1163-1178, 1351-1358, 1490-1506, 1564-1580",
+      "evidence_hash": "be0fcff84361ec58",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-STAT-005",
+      "screen_id": "S-06",
+      "category": "STATE",
+      "observed_behavior": "BAT-03 inventory sync notice modal state displays configuration summary list and explanatory guidance on walk-ins vs nightly batch slot generation (01:00 AM).",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1350-1386",
+      "evidence_hash": "340251a3d10104b1",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-STAT-006",
+      "screen_id": "S-06",
+      "category": "STATE",
+      "observed_behavior": "Delete blocked modal state displays list of conflicting active/upcoming reservations with guest details and link to S-09 ledger.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1488-1555",
+      "evidence_hash": "d921fd945c74de29",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-STAT-007",
+      "screen_id": "S-06",
+      "category": "STATE",
+      "observed_behavior": "Delete confirmation modal state displays soft deletion explanation (deleted_at = NOW()) and requires explicit confirmation before removing.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1562-1603",
+      "evidence_hash": "cb0cf9d941d8578b",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-STAT-008",
+      "screen_id": "S-06",
+      "category": "STATE",
+      "observed_behavior": "State Dock DevTool integration provides 8 preset sandbox scenarios (master_default, onboarding_zero_tables, shop_suspended, offline_cached, live_simulation, maintenance_closed, staff_readonly, cross_tenant_test).",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1663-1859",
+      "evidence_hash": "299174dbf9826305",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-STAT-009",
+      "screen_id": "S-06",
+      "category": "STATE",
+      "observed_behavior": "Toast notification feedback state displays informative success, info, and error toasts upon filter resets, status updates, modal validations, and deletions.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 1304, 1320-1322, 1331, 1410, 1425, 1450, 1621, 1656",
+      "evidence_hash": "1679311f68261634",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-AUTH-001",
+      "screen_id": "S-06",
+      "category": "AUTH",
+      "observed_behavior": "Role-based authorization inspection checks Router.getAuth().role === 'shop_owner' to distinguish shop_owner from shop_staff privileges.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 261-262",
+      "evidence_hash": "49d0fc58dd2cd719",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-AUTH-002",
+      "screen_id": "S-06",
+      "category": "AUTH",
+      "observed_behavior": "Role limit warning banner displays prominent error-colored notice (s21_restricted_warning) when viewed under shop_staff role.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 299-303",
+      "evidence_hash": "87e3ac33fdfa5e1b",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-AUTH-003",
+      "screen_id": "S-06",
+      "category": "AUTH",
+      "observed_behavior": "Suppression of modifying actions: Header 'Add Table' button and card-level 'Disable/Enable', 'Edit', and 'Delete' buttons are strictly suppressed when user is not shop_owner.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 455-463, 1018-1036",
+      "evidence_hash": "f04f1f62e0b53654",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-AUTH-004",
+      "screen_id": "S-06",
+      "category": "AUTH",
+      "observed_behavior": "Suspended / closed shop operational lockdown mode disables table editing and displays persistent top alert banner.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 274-280, 306-325, 457, 1020-1033",
+      "evidence_hash": "4a9cf167ba0ea948",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-AUTH-005",
+      "screen_id": "S-06",
+      "category": "AUTH",
+      "observed_behavior": "Multi-tenant data isolation scopes all table operations strictly to authenticated shop_id, returning 404 without leaking table existence on foreign access.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 264, 268, 1445-1452, 1851-1856",
+      "evidence_hash": "efd6212991ee513d",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-ROUTE-001",
+      "screen_id": "S-06",
+      "category": "ROUTE",
+      "observed_behavior": "Canonical route '/shop/tables' is registered in Router table invoking ScreenS06Tables.render().",
+      "evidence_reference": "docs/06_mockup/shop/shared/js/app.js: lines 373",
+      "evidence_hash": "d2e907781fbb9588",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/shared/js/app.js",
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-ROUTE-002",
+      "screen_id": "S-06",
+      "category": "ROUTE",
+      "observed_behavior": "Canonical Screen ID route '/shop/s06' is registered in Router table invoking ScreenS06Tables.render().",
+      "evidence_reference": "docs/06_mockup/shop/shared/js/app.js: lines 374",
+      "evidence_hash": "6fd91ae88dc7d585",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/shared/js/app.js",
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-ROUTE-003",
+      "screen_id": "S-06",
+      "category": "ROUTE",
+      "observed_behavior": "Backward-compatibility route '/shop/s21' is registered in Router table and alias window.ScreenS21 is preserved to handle legacy references smoothly.",
+      "evidence_reference": "docs/06_mockup/shop/shared/js/app.js: lines 375",
+      "evidence_hash": "49e817ca1bfd97ed",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/shared/js/app.js",
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-I18N-001",
+      "screen_id": "S-06",
+      "category": "I18N",
+      "observed_behavior": "Full bilingual localization implemented via I18n.t() for screen titles, subtitles, placeholders, labels, and modal texts without hardcoded static text.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 428-432, 460, 510, 600-625, 686-688, 1170-1174, 1285-1286",
+      "evidence_hash": "bf5ececc71353453",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-I18N-002",
+      "screen_id": "S-06",
+      "category": "I18N",
+      "observed_behavior": "Burmese script input handling with Zawgyi detection (isZawgyi) and automatic Unicode normalization (normalizeZawgyiToUnicode) prevents font rendering corruption.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 26-53",
+      "evidence_hash": "f8626c9ab4960d8d",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-I18N-003",
+      "screen_id": "S-06",
+      "category": "I18N",
+      "observed_behavior": "Localized seat attribute tag dictionary (SEAT_TAG_DEFINITIONS) provides English and Myanmar (Burmese) names and binds to I18n.getSeatTagLabel(code).",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 96-105, 116-148",
+      "evidence_hash": "2de075ac96106363",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-RESP-001",
+      "screen_id": "S-06",
+      "category": "RESPONSIVE",
+      "observed_behavior": "Mobile quick-return sticky search bar (initMobileStickyScroll) disappears on downward scroll and sticks flush beneath the mobile header on upward scroll for viewports < 768px.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 707-766",
+      "evidence_hash": "b5963e9c4eaffd3c",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-RESP-002",
+      "screen_id": "S-06",
+      "category": "RESPONSIVE",
+      "observed_behavior": "Table inventory cards grid employs responsive grid layout adapting from desktop multi-column arrangement to single-column cards on mobile viewports.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 973-1041",
+      "evidence_hash": "c8de5a166c6f48c3",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-RESP-003",
+      "screen_id": "S-06",
+      "category": "RESPONSIVE",
+      "observed_behavior": "Spatial architectural blueprint canvas is wrapped in an overflow container (spatial-canvas-wrapper) supporting fluid panning on smaller mobile screens.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 804-865",
+      "evidence_hash": "c54452eb11c96242",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js",
+        "docs/06_mockup/shop/css/spatial-blueprint.css"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-DB-001",
+      "screen_id": "S-06",
+      "category": "DB",
+      "observed_behavior": "Data model operates against shop_tables entity via MockData.tables containing id, shop_id, name, seats, capacity, sort_order, type, shape, seat_tags, is_active, and deleted_at.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 266-272, 1400-1424",
+      "evidence_hash": "92ab1e302b492b5f",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-DB-002",
+      "screen_id": "S-06",
+      "category": "DB",
+      "observed_behavior": "Dining area section property (type in mockup, proposed as shop_tables.zone column) categorizes tables into distinct physical areas (Main Hall, Outdoor Terrace, VIP Room, etc.).",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 107-114, 1212-1224, 1405, 1419",
+      "evidence_hash": "34eec36e893f164f",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-DB-003",
+      "screen_id": "S-06",
+      "category": "DB",
+      "observed_behavior": "Seat attribute tags array property (seat_tags) on shop_tables stores text array referencing canonical seat_attribute code master values.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 96-105, 1314-1315, 1407, 1421",
+      "evidence_hash": "7824985fa025f0c1",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-DB-004",
+      "screen_id": "S-06",
+      "category": "DB",
+      "observed_behavior": "PWA Offline IndexedDB Persistence caches table inventory in ezbooknow_offline_db / shop_tables objectStore for offline resilience.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 56-94",
+      "evidence_hash": "64c30c37daa0bb8f",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-API-001",
+      "screen_id": "S-06",
+      "category": "API",
+      "observed_behavior": "Mock data operations emulate RESTful CRUD endpoints: GET /api/v1/shop/tables (reading MockData.tables), POST /api/v1/shop/tables (pushing new table), PUT /api/v1/shop/tables/:id (updating properties), and DELETE /api/v1/shop/tables/:id (splicing record).",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 263, 1400-1426, 1614-1616",
+      "evidence_hash": "c69dd2e96ffbb309",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S06-API-002",
+      "screen_id": "S-06",
+      "category": "API",
+      "observed_behavior": "Live occupancy status resolution integrates with MockData.shopReservations for current business date, emulating live floor status endpoint GET /api/v1/shop/tables/occupancy.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s06-tables.js: lines 153-255",
+      "evidence_hash": "8251da7af07abf95",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s06-tables.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    }
+  ],
+  "security_warnings": [],
+  "warnings": [],
+  "final_status": "READY"
+}

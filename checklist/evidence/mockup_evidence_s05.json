@@ -1,0 +1,687 @@
+{
+  "schema_version": "1.0",
+  "package_id": "AUDIT-PKG-005",
+  "extracted_at": "2026-09-30T09:41:44.811Z",
+  "evidence_items": [
+    {
+      "evidence_id": "EVD-SCR-S05-DISP-001",
+      "screen_id": "S-05",
+      "category": "DISPLAY",
+      "observed_behavior": "Schedule versioning and effective date card renders segmented control (immediate / specific date) with active version indicator badge (Active: v1.0 Current -> Takes Effect: [date] v2.0 Revision) and description text.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 751-801",
+      "evidence_hash": "9e005ab0fec5a3ae",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-DISP-002",
+      "screen_id": "S-05",
+      "category": "DISPLAY",
+      "observed_behavior": "Section 1 renders full 7-day cards (Mon-Sun) displaying localized day labels, Open/Closed status badges (badge--success / badge--neutral), Shift 1 interval timepickers, Last Order display with buffer chips, Copy button, Split Shift button, and toggle switch.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 562-656",
+      "evidence_hash": "593b796a95d50f2d",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-DISP-003",
+      "screen_id": "S-05",
+      "category": "DISPLAY",
+      "observed_behavior": "Section 1 recurring closure panel displays closure frequency controls for closed days, including \"Every Week\" and \"2nd & 4th Weeks Only\" preset buttons, week number chips (1-5 and Last Week), and dynamic upcoming closures banner.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 688-738",
+      "evidence_hash": "cfec977329d8496c",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-DISP-004",
+      "screen_id": "S-05",
+      "category": "DISPLAY",
+      "observed_behavior": "Live 3-date recurring closure calculation dynamically projects upcoming calendar closure dates (e.g., \"Oct 14 (Wed)\", \"Oct 28 (Wed)\") based on selected week-of-month frequency rules to prevent ISO-week ambiguity.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 339-366",
+      "evidence_hash": "054615cfcbf9d6b2",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-DISP-005",
+      "screen_id": "S-05",
+      "category": "DISPLAY",
+      "observed_behavior": "Split shift (midday break) secondary row renders Shift 2 open/close timepickers, Shift 2 Last Order timepicker, and midday break advisory hint for two-shift operating models.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 659-685",
+      "evidence_hash": "4e31dd01071c5914",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-DISP-006",
+      "screen_id": "S-05",
+      "category": "DISPLAY",
+      "observed_behavior": "Smart batching cards render operational presets for Weekdays (Mon-Fri) and Weekends (Sat-Sun) with 2-column Open/Close inputs, operational duration badge strip, and linked Last Order segmented controls.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 1190-1358",
+      "evidence_hash": "be137267aeee01ce",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-DISP-007",
+      "screen_id": "S-05",
+      "category": "DISPLAY",
+      "observed_behavior": "Section 2 renders interactive visual month calendar grid (Mon-Sun) displaying current month title with navigation controls, dates styled with regular open, regular closed (is-closed), holiday closures (is-holiday), or custom special hours (is-special), and status legend.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 805-930",
+      "evidence_hash": "bd07435a170f7871",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-DISP-008",
+      "screen_id": "S-05",
+      "category": "DISPLAY",
+      "observed_behavior": "Section 2 exceptions list displays registered special schedules and closures in chronological cards with badge tags, date range chips, operating hours, public customer note, and delete action.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 932-980",
+      "evidence_hash": "b26cbe67d66dc8aa",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-DISP-009",
+      "screen_id": "S-05",
+      "category": "DISPLAY",
+      "observed_behavior": "Section 3 slot configuration grid displays slot interval selector (30m/60m), default stay duration input (30-480 min), and slot guest capacity stepper with table layout sync button.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 999-1056",
+      "evidence_hash": "b6cc1de7b28d9dbd",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-DISP-010",
+      "screen_id": "S-05",
+      "category": "DISPLAY",
+      "observed_behavior": "Section 3 live 24-hour visual slot timeline simulation renders 24-hour ruler (0-23h), color-coded hour track (closed, break, open), and generated slot pills row displaying interval times and capacity per slot.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 1058-1096",
+      "evidence_hash": "b32ef45785c5b759",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-DISP-011",
+      "screen_id": "S-05",
+      "category": "DISPLAY",
+      "observed_behavior": "Section 4 booking acceptance rules grid renders metric cards for Booking Window Days, Cutoff Minutes, Min Party Size, and Max Party Size with inline validation constraints and advisory hints.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 1101-1155",
+      "evidence_hash": "8f025b163742de63",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-DISP-012",
+      "screen_id": "S-05",
+      "category": "DISPLAY",
+      "observed_behavior": "Authentic Reservation Shield card displays active protection badge, forward booking window parameters, and zero auto-cancellation guarantee notice ensuring existing reservations are never canceled during schedule recalculation.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 1158-1177",
+      "evidence_hash": "36c100e360712802",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-DISP-013",
+      "screen_id": "S-05",
+      "category": "DISPLAY",
+      "observed_behavior": "Desktop persistent sticky live 24-hour availability sidebar renders 7-day selector pills, active day summary card (daily slots count, guest capacity per slot), visual 24-hour color-coded timeline track, and live schedule sync shield badge.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 369-487",
+      "evidence_hash": "90153ad969edf900",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-INP-001",
+      "screen_id": "S-05",
+      "category": "INPUT",
+      "observed_behavior": "Effective timeline inputs provide segmented radio controls for immediate vs specific date application, binding to Components.datePicker for effective_from date selection.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 761-786",
+      "evidence_hash": "4704fdb3bd64b567",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-INP-002",
+      "screen_id": "S-05",
+      "category": "INPUT",
+      "observed_behavior": "Daily operating hours inputs provide Components.timePicker controls for opening and closing times, plus Last Order timepicker with 30m and 60m quick-buffer calculation chips.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 606-636",
+      "evidence_hash": "e09192a1b7ca1a3e",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-INP-003",
+      "screen_id": "S-05",
+      "category": "INPUT",
+      "observed_behavior": "Split shift controls provide dedicated Components.timePicker inputs for Shift 2 open, close, and last order times when secondary shift is enabled.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 663-682",
+      "evidence_hash": "37a04e74a526391c",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-INP-004",
+      "screen_id": "S-05",
+      "category": "INPUT",
+      "observed_behavior": "Recurring closed week inputs provide multi-select week chip buttons (Week 1 through 5, and Last Week -1) to designate specific weeks of the month for store closures.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 707-722",
+      "evidence_hash": "4a80b0cc06ee1eb9",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-INP-005",
+      "screen_id": "S-05",
+      "category": "INPUT",
+      "observed_behavior": "Operational batch cards provide 2-column time inputs for batch opening and closing, alongside segmented Last Order buffer options (30m, 60m, Custom) and custom timepicker.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 1204-1261",
+      "evidence_hash": "ec3f4dfa7bd3823f",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-INP-006",
+      "screen_id": "S-05",
+      "category": "INPUT",
+      "observed_behavior": "Slot configuration inputs provide Components.customSelect for slot interval (30m / 60m), number input for default stay duration (30-480m), and number stepper for slot capacity.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 1006-1053",
+      "evidence_hash": "6239c7408641c631",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-INP-007",
+      "screen_id": "S-05",
+      "category": "INPUT",
+      "observed_behavior": "Booking acceptance rule inputs provide number controls for forward booking window days (1-180), arrival cutoff minutes (0-1440), min party size (1-20), and max party size (min-100).",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 1108-1153",
+      "evidence_hash": "43545339e393abf4",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-INP-008",
+      "screen_id": "S-05",
+      "category": "INPUT",
+      "observed_behavior": "Special hours and holiday modal provides radio selector for exception type (closed / special_hours), occasion text input, start/end datepickers, open/close/LO timepickers, and customer public note input.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 1994-2041",
+      "evidence_hash": "ee4e5aa8272eb80b",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-VAL-001",
+      "screen_id": "S-05",
+      "category": "VALIDATION",
+      "observed_behavior": "Opening time earlier than closing time validation enforces that open < close for Shift 1 across in-page evaluation, day row error display, and pre-save validation checks.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 500-504",
+      "evidence_hash": "801bf980fbcf8bb0",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-VAL-002",
+      "screen_id": "S-05",
+      "category": "VALIDATION",
+      "observed_behavior": "Split shift second time range validation enforces that secondOpen < secondClose for Shift 2, triggering row error messages and blocking save on invalid ranges.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 505-510",
+      "evidence_hash": "baf2018bfadae2a3",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-VAL-003",
+      "screen_id": "S-05",
+      "category": "VALIDATION",
+      "observed_behavior": "Last Order boundary validation enforces that Last Order time falls strictly between opening time and closing time for both Shift 1 and Shift 2.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 570-579",
+      "evidence_hash": "15284fbd95e3fe99",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-VAL-004",
+      "screen_id": "S-05",
+      "category": "VALIDATION",
+      "observed_behavior": "Slot guest capacity validation enforces slotCapacity >= 1 guest and blocks saving with an error toast if capacity drops below 1.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 2230-2233",
+      "evidence_hash": "6c54c0660cbb6633",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-VAL-005",
+      "screen_id": "S-05",
+      "category": "VALIDATION",
+      "observed_behavior": "Special hours exception validation enforces mandatory name, start date, end date, and validates chronological ordering (start <= end) before saving.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 2065-2073",
+      "evidence_hash": "9c618adff848d78c",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-VAL-006",
+      "screen_id": "S-05",
+      "category": "VALIDATION",
+      "observed_behavior": "Recurring closed week minimum selection validation prevents deselecting all weeks, requiring at least one recurring closure week to remain active.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 1671-1675",
+      "evidence_hash": "ca2af1d00e413a50",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-VAL-007",
+      "screen_id": "S-05",
+      "category": "VALIDATION",
+      "observed_behavior": "Party size range boundary enforcement clamps minPartySize between 1 and 20, and ensures maxPartySize cannot be lower than minPartySize or exceed 100 guests.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 1799-1801",
+      "evidence_hash": "45eb14dee0141a20",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-ACT-001",
+      "screen_id": "S-05",
+      "category": "ACTION",
+      "observed_behavior": "Step-pills navigation action switchTab(secKey) activates targeted section panel (sec1, sec2, sec3, sec4), updates ARIA selected states, and smoothly auto-scrolls sub-nav bar on mobile viewports.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 1552-1595",
+      "evidence_hash": "1d3bb20f0780bf13",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-ACT-002",
+      "screen_id": "S-05",
+      "category": "ACTION",
+      "observed_behavior": "Daily operating toggle action toggleDay(day) toggles open/closed status, initializes default recurring closed weeks when toggled closed, and triggers re-render.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 1655-1664",
+      "evidence_hash": "7647f3b4f6714128",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-ACT-003",
+      "screen_id": "S-05",
+      "category": "ACTION",
+      "observed_behavior": "Split shift toggle action toggleSecondShift(idx) dynamically adds or removes Shift 2 midday break rows for the selected day of the week.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 1648-1653",
+      "evidence_hash": "e45cfab5f543956d",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-ACT-004",
+      "screen_id": "S-05",
+      "category": "ACTION",
+      "observed_behavior": "Batch replication actions quickApplyBatch(type) and applyCustomBatch(type) propagate configured weekday or weekend operating hours across target days with success toast notifications.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 1696-1742",
+      "evidence_hash": "7f45015f04bfa396",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-ACT-005",
+      "screen_id": "S-05",
+      "category": "ACTION",
+      "observed_behavior": "Copy Hours modal action openCopyModal(defaultSourceIdx) launches interactive dialog allowing shop owner to select source day, quick-select target days (weekdays, all, weekends), and duplicate schedule in one tap.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 1807-1975",
+      "evidence_hash": "e9bb529340461909",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-ACT-006",
+      "screen_id": "S-05",
+      "category": "ACTION",
+      "observed_behavior": "Calendar month navigation action navigateMonth(delta) updates calendar month and year with rollover handling and refreshes month grid.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 1616-1626",
+      "evidence_hash": "9a48e36b18695be7",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-ACT-007",
+      "screen_id": "S-05",
+      "category": "ACTION",
+      "observed_behavior": "Special hours exception actions addSpecialHourModal, saveSpecialHour, and deleteSpecialHour provide full modal-based CRUD operations for temporary closures and holiday hours.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 1980-2097",
+      "evidence_hash": "ab7aa2d8654ed47c",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-ACT-008",
+      "screen_id": "S-05",
+      "category": "ACTION",
+      "observed_behavior": "Sync table capacity action syncTableCapacity() recalculates total active dining room seat count from MockData.tables and updates slot capacity with toast confirmation.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 1772-1778",
+      "evidence_hash": "c8a0c3a37a40ff6b",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-ACT-009",
+      "screen_id": "S-05",
+      "category": "ACTION",
+      "observed_behavior": "Schedule save action saveSettings() validates all shift boundaries and capacity rules, opens Schedule Change Impact Review modal detailing affected reservations, and triggers slot inventory sync simulation overlay on confirmation.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 2209-2315",
+      "evidence_hash": "a1292184169fb3fe",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-ACT-010",
+      "screen_id": "S-05",
+      "category": "ACTION",
+      "observed_behavior": "Discard changes action discardChanges() reverts all modified fields back to baseline snapshot captured on load and notifies user with info toast.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 111-137",
+      "evidence_hash": "76767803a2028ae2",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-STA-001",
+      "screen_id": "S-05",
+      "category": "STATE",
+      "observed_behavior": "Form dirty tracking logic captureSnapshot() and checkIsDirty() compares live form values against baseline JSON snapshot and dynamically toggles visibility of floating save bar (s04-floating-save-bar).",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 77-110",
+      "evidence_hash": "1fffe7135bbd978c",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-STA-002",
+      "screen_id": "S-05",
+      "category": "STATE",
+      "observed_behavior": "Role permission state management identifies shop_staff vs shop_owner role, displaying warning banner and disabling form controls/save actions when accessed by staff.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 492-519",
+      "evidence_hash": "e18690952652ac0c",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-STA-003",
+      "screen_id": "S-05",
+      "category": "STATE",
+      "observed_behavior": "StateDock DevTool integration exposes 4 restaurant scenario presets (Standard Single Shift, Split Shifts, Holiday Closure, Peak Rush) and sandbox actions (Simulate Unsaved Changes, Trigger Slot Batch Simulation, Sync Table Capacity, Reset to Factory Defaults).",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 2452-2548",
+      "evidence_hash": "3b5263a91b4863b6",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-AUTH-001",
+      "screen_id": "S-05",
+      "category": "AUTH",
+      "observed_behavior": "Role authorization logic evaluates active session role via Router.getAuth() or simulatedRole, strictly restricting write operations to shop_owner and enforcing read-only presentation for shop_staff.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 492-495",
+      "evidence_hash": "b20c350618b165a7",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-ROUT-001",
+      "screen_id": "S-05",
+      "category": "ROUTE",
+      "observed_behavior": "Screen S-05 availability settings is registered in App router at /shop/availability and alias /shop/s05, invoking ScreenS05Availability || ScreenS05 || ScreenS04.",
+      "evidence_reference": "docs/06_mockup/shop/shared/js/app.js: lines 350-353",
+      "evidence_hash": "d302f0ec3e9ec39e",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/shared/js/app.js",
+        "docs/06_mockup/shop/shared/js/router.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-I18N-001",
+      "screen_id": "S-05",
+      "category": "I18N",
+      "observed_behavior": "Comprehensive i18n integration renders all user-facing titles, buttons, error messages, and descriptions via I18n.t() with multilingual support (English, Japanese, Burmese) and dynamic parameter substitution.",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 531-554",
+      "evidence_hash": "763e9e0d5f4172da",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js",
+        "docs/06_mockup/shop/shared/js/i18n.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-RESP-001",
+      "screen_id": "S-05",
+      "category": "RESPONSIVE",
+      "observed_behavior": "Universal responsive layout split provides 2-column layout on desktop (form canvas + sticky live 24h preview sidebar) that gracefully collapses to vertical stack on tablet/mobile, complemented by collapsible individual days accordion (toggleCustomizeDays).",
+      "evidence_reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 1381-1414",
+      "evidence_hash": "d730cd1a043c9f9e",
+      "evidence_quality": "HIGH",
+      "confidence": "HIGH",
+      "related_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "security_warnings": [],
+      "assumptions": []
+    }
+  ],
+  "security_warnings": [],
+  "warnings": [],
+  "final_status": "READY"
+}

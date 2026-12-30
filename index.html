@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EzBookNow Shop Manager</title>
+  <meta name="description" content="EzBookNow Shop Manager prototype for managing bookings, tables, floor plans, staff, availability, and analytics.">
+  <meta property="og:title" content="EzBookNow Shop Manager">
+  <meta property="og:description" content="EzBookNow Shop Manager prototype for managing bookings, tables, floor plans, staff, availability, and analytics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./css/design-system.css?v=20261224_1356">
+  <link rel="stylesheet" href="./css/layouts.css?v=20261224_1055">
+  <link rel="stylesheet" href="./css/components.css?v=20261224_1340">
+  <link rel="stylesheet" href="./css/spatial-blueprint.css?v=20261229_09">
+  <link rel="stylesheet" href="./css/live-floor.css?v=20261229_06">
+  <style>
+    .app-loading{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--color-bg);}
+    .app-loading .spinner{width:40px;height:40px;border:3px solid var(--color-outline-variant);border-top-color:var(--color-primary);border-radius:50%;animation:spin .8s linear infinite;}
+  </style>
+  <link rel="stylesheet" href="../shared/css/pwa-install.css?v=2">
+  <script defer src="../shared/js/pwa-install-copy.js?v=2"></script>
+  <script defer src="../shared/js/pwa-install.js?v=2"></script>
+</head>
+<body>
+  <div id="app">
+    <div class="app-loading"><div class="spinner"></div></div>
+  </div>
+
+  <!-- Core Infrastructure -->
+  <script src="./shared/theme/theme-engine.js?v=20261224_03"></script>
+  <script src="./shared/theme/theme-manager.js"></script>
+  <script src="./registry-data.js?v=20261224_03"></script>
+  <script src="./shared/theme/storage-map.js"></script>
+  <script src="./shared/js/paths.js"></script>
+  <script src="./shared/js/i18n.js?v=20261230_01"></script>
+  <script src="./shared/js/mock-data.js?v=20261230_01"></script>
+  <script src="./shared/js/live-stream-engine.js"></script>
+  <script src="./shared/js/router.js?v=20261230_01"></script>
+  <script src="./shared/js/components.js?v=20261228_02"></script>
+  <script src="./js/components/voice-engine.js?v=20261223_1045"></script>
+
+  <!-- Shop Screens (Pkg1: S-01..S-10, S-09-A, S-09-B) -->
+  <script src="./js/screens/s01-dashboard.js?v=20261223_1355"></script>
+  <script src="./js/screens/s02-login.js?v=20261230_01"></script>
+  <script src="./js/screens/s02a-password-reset.js?v=20261230_01"></script>
+  <script src="./js/screens/s03-security.js?v=20261230_01"></script>
+  <script src="./js/screens/s04-staff-accounts.js?v=20261230_01"></script>
+  <script src="./js/screens/s05-availability.js?v=20261230_01"></script>
+  <script src="./js/screens/shop-floor-designer.js?v=20261229_03"></script>
+  <script src="./js/screens/shop-floor-builder.js?v=20261229_02"></script>
+  <script src="./js/screens/s06-tables.js?v=20261230_01"></script>
+  <script src="./js/screens/live-floor.js?v=20261229_10"></script>
+  <script src="./js/screens/s07-shop-info.js?v=20261223_1440"></script>
+  <script src="./js/screens/s08-booking-link.js?v=20261223_1440"></script>
+  <script src="./js/screens/s09-ledger.js?v=20261223_1345"></script>
+  <script src="./js/screens/s09a-booking-modal.js?v=20261223_1425"></script>
+  <script src="./js/screens/s09b-new-booking-modal.js?v=20261229_04"></script>
+  <script src="./js/screens/s10-manual-booking.js?v=20261223_1425"></script>
+
+  <!-- Shop Screens (Pkg1縺ｮ蠕・ S-51..S-63) -->
+  <script src="./js/screens/s51-application.js"></script>
+  <script src="./js/screens/s52-add-shop.js"></script>
+  <script src="./js/screens/s53-notifications.js"></script>
+  <script src="./js/screens/s54-reviews.js"></script>
+  <script src="./js/screens/s55-staff.js"></script>
+  <script src="./js/screens/s56-coupons.js"></script>
+  <script src="./js/screens/s57-analytics.js"></script>
+  <script src="./js/screens/s58-billing.js"></script>
+  <script src="./js/screens/s59-customers.js"></script>
+  <script src="./js/screens/s60-follow-up.js"></script>
+  <script src="./js/screens/s61-viber-broadcast.js"></script>
+  <script src="./js/screens/s62-sns.js"></script>
+  <script src="./js/screens/s63-loyalty.js"></script>
+
+  <!-- Utilities -->
+  <script src="./js/screens/appearance.js"></script>
+  <script src="./js/screens/design-system-studio.js?v=20261224_03"></script>
+
+  <!-- Screen Jump & DevTools (cross-app from root shared) -->
+  <script src="./shared/devtools/screen-catalog.js?v=20261130-1"></script>
+  <script src="./shared/devtools/screen-jump.js?v=20261223_1105"></script>
+  <script src="./shared/devtools/state-dock.js?v=20261223_1306"></script>
+
+  <!-- App Bootstrap -->
+  <script src="./shared/js/app.js?v=20261230_01"></script>
+
+  <script>
+    // Per-app theme init: Shop App uses ezs_theme key.
+    (function () {
+      if (typeof ThemeManager !== 'undefined') {
+        ThemeManager.init({ storageKey: 'ezs_theme', registryUrl: './registry.json', designDir: 'design-systems/' });
+      }
+      if (typeof ScreenJump !== 'undefined' && typeof ScreenCatalog !== 'undefined') {
+        ScreenJump.init({ app: 'shop', variant: 'default' });
+      }
+      if (typeof StateDock !== 'undefined') {
+        StateDock.init();
+      }
+      if (!window.location.hash) {
+        let hasRememberedSession = false;
+        try {
+          const raw = localStorage.getItem('s02_remembered_session:v1');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.isLoggedIn && parsed.email) {
+              hasRememberedSession = true;
+            }
+          }
+        } catch (e) {}
+        window.location.hash = hasRememberedSession ? '/shop/dashboard' : '/shop/login';
+      }
+    })();
+  </script>
+</body>
+</html>

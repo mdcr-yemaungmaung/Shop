@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "run_id": "GAP-20260930-160000",
+  "stage": "INITIAL",
+  "variant": "shop",
+  "role": "shop",
+  "generated_at": "2026-09-30T10:16:14Z",
+  "agent": "report-writer",
+  "packages": [
+    {
+      "package_id": "AUDIT-PKG-005",
+      "screen_id": "S-05",
+      "screen_name": "Availability Setup / Business Hours & Table Inventory Rules",
+      "input_file": "docs/06_mockup/shop/checklist/evidence/reviewed_audit_s05.json",
+      "review_strategy": "TWO_CHECKER",
+      "checkers_evaluated": ["GAP-CHECKER-A", "GAP-CHECKER-B"],
+      "reviewer_id": "GAP-REVIEWER"
+    }
+  ],
+  "human_decisions": [
+    {
+      "item_id": "CHK-SCR-S05-RESP-001",
+      "decision": "NO — step-pills do not satisfy BD §4.6.1 Rule 3 accordion requirement on <768px",
+      "decision_date": "2026-09-30",
+      "review_status_override": "CONFLICT",
+      "disposition_override": "IMPLEMENT_IN_MOCK",
+      "severity_override": "P2",
+      "human_comment": "Human decision 2026-09-30: Accordion collapse is a strict UI pattern; step-pills do not satisfy BD §4.6.1 Rule 3 on <768px. Must implement accordion pattern on mobile."
+    }
+  ],
+  "metrics": {
+    "match_count": 53,
+    "missing_in_mock_count": 5,
+    "conflict_count": 7,
+    "extra_in_mock_count": 5,
+    "unclear_count": 0,
+    "total_active_items": 65,
+    "excluded_count": 5,
+    "total_items_including_extra": 70,
+    "conformance_rate": "81.5%",
+    "conformance_numerator": 53,
+    "conformance_denominator": 65,
+    "alignment_rate": "75.7%",
+    "alignment_numerator": 53,
+    "alignment_denominator": 70,
+    "review_coverage": "0.0%",
+    "approved_count": 0,
+    "p0_count": 0,
+    "p1_count": 8,
+    "p2_count": 5,
+    "release_status": "REVIEW_REQUIRED",
+    "extra_disposition_breakdown": {
+      "accepted_deviation": 5,
+      "decision_required": 0,
+      "removal_candidate": 0
+    }
+  },
+  "written_files": [
+    {
+      "file_path": "docs/06_mockup/shop/checklist/screens/shop/S05_availability_checklist.md",
+      "file_type": "SCREEN_CHECKLIST",
+      "screen_id": "S-05",
+      "items_count": 72,
+      "sections": 13,
+      "sha256": "pending-verification"
+    },
+    {
+      "file_path": "docs/06_mockup/shop/checklist/overview.md",
+      "file_type": "OVERVIEW",
+      "operation": "UPDATE",
+      "updated_rows": ["S-05", "Pkg 1 Subtotal", "metadata"],
+      "sha256": "pending-verification"
+    },
+    {
+      "file_path": "docs/06_mockup/shop/checklist/reports/design_alignment_proposal.md",
+      "file_type": "MASTER_PROPOSAL",
+      "operation": "UPDATE",
+      "updated_sections": ["S-05 row in §2.2", "§3.5 S-05 P1 Major Gaps (new)", "§5.1 DDL row 12", "header metadata"],
+      "sha256": "pending-verification"
+    },
+    {
+      "file_path": "docs/06_mockup/shop/checklist/manifests/run_manifest_GAP-20260930-160000.json",
+      "file_type": "RUN_MANIFEST",
+      "operation": "CREATE",
+      "sha256": "pending-verification"
+    },
+    {
+      "file_path": "docs/06_mockup/shop/checklist/changes/change_report_GAP-20260930-160000.md",
+      "file_type": "CHANGE_DELTA_REPORT",
+      "operation": "CREATE",
+      "sha256": "pending-verification"
+    }
+  ],
+  "preserved_comments_count": 1,
+  "duplicate_ids_count": 0,
+  "broken_links_count": 0,
+  "warnings": [
+    "RESP-001: Human decision override applied — review_status changed from HUMAN_REVIEW_REQUIRED to CONFLICT; disposition changed from DECISION_REQUIRED to IMPLEMENT_IN_MOCK; severity confirmed P2.",
+    "VALD-001, VALD-003, VALD-007, VALD-008, VALD-009: Status discrepancy between Checker A (MISSING_IN_MOCK) and Checker B (CONFLICT) resolved in favor of CONFLICT per rule 7 (partially-present feature, more precise classification).",
+    "DB-003: Checker A reported MATCH; Checker B reported CONFLICT with concrete schema divergence evidence. CONFLICT adopted per Rule of Evidence.",
+    "EXTRA-001, EXTRA-002, EXTRA-003: Disposition discrepancy (A=DECISION_REQUIRED, B=ACCEPTED_DEVIATION) resolved to ACCEPTED_DEVIATION per reviewer analysis.",
+    "EXTRA-005 (Reservation Shield Card): B-only EXTRA finding; Checker A subsumed evidence under ACTN-006/STAT-004. B's explicit EXTRA cataloging adopted."
+  ],
+  "disagreements_resolved": 9,
+  "disagreements_unresolved_before_human": 1,
+  "disagreements_unresolved_after_human": 0,
+  "final_status": "SUCCESS"
+}

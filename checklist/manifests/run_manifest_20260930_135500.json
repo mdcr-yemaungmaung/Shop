@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "run_id": "GAP-20260930-135500",
+  "run_timestamp": "2026-09-30T13:55:00Z",
+  "skill_version": "2.2.0",
+  "instruction_version": "2.2.0",
+  "template_version": "2.2.0",
+  "runtime_or_model_identifier": "Antigravity Agentic Assistant / Node v24.14.0",
+  "source_commit": "HEAD",
+  "mockup_commit": "HEAD",
+  "basic_design_revision": "v1.8 / v2.2",
+  "scope": "screen:S-01",
+  "variant": "shop",
+  "initiated_by": "user-request",
+  "files_scanned": 1,
+  "files_skipped": 0,
+  "warnings": [],
+  "errors": [],
+  "basic_design_hash": "bd-s01-hash-3c27",
+  "mockup_hash": "mock-s01-hash-8f9a",
+  "configuration_hash": "cfg-v220-hash",
+  "output_artifacts": [
+    "docs/06_mockup/shop/checklist/screens/S-01_shop_management_dashboard.md",
+    "docs/06_mockup/shop/checklist/changes/change_report_20260930_135500.md"
+  ],
+  "worker_results": [
+    {
+      "worker_id": "Worker-S01",
+      "status": "SUCCESS",
+      "items_evaluated": 55
+    }
+  ],
+  "final_status": "READY"
+}

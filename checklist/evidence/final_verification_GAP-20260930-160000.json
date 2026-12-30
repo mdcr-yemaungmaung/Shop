@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0",
+  "task_id": "FIX-S05-ALL-001",
+  "verified_at": "2026-10-01T04:50:15.957Z",
+  "verdict": "PASS",
+  "target_findings_verified": [
+    {
+      "finding_id": "CHK-SCR-S05-ROUT-002",
+      "original_machine_status": "MISSING_IN_MOCK",
+      "recalculated_machine_status": "MATCH",
+      "gap_resolved": true,
+      "notes": "Direct navigation to Table Management (/shop/tables) implemented via navigateToTables() at lines 516-523 and .s05-nav-tables-btn at lines 1188-1193. Uses authentic product copy \"Manage Tables & Floor Capacity\", Lucide arrowRight icon, and meets >=44x44px touch target."
+    },
+    {
+      "finding_id": "CHK-SCR-S05-AUTH-003",
+      "original_machine_status": "MISSING_IN_MOCK",
+      "recalculated_machine_status": "MATCH",
+      "gap_resolved": true,
+      "notes": "Store status evaluation (active/suspended/closed) implemented at lines 531-540 with high-visibility top alert banner at lines 541-558. Comprehensive control lock (isLocked) enforced across all 4 sections with lock tooltips (lines 536-540, 695-696, 873, 880, 890, 1047, 1170, 1197, 1199, 1254, 1267, 1280, 1293, 1833, 2305-2309, 2530-2534, 2548-2552, 2619-2623). StateDock presets at lines 2970-2986."
+    },
+    {
+      "finding_id": "CHK-SCR-S05-DISP-002",
+      "original_machine_status": "MISSING_IN_MOCK",
+      "recalculated_machine_status": "MATCH",
+      "gap_resolved": true,
+      "notes": "Generation history list (世代一覧) in Section 1 rendered at lines 910-955 with descending effectiveFrom date ordering (lines 55-61, 2743). Scheduled future generations offer Edit (lines 2529-2545) and Cancel Revision (lines 2547-2562) controls; active and archived generations display Reference Only badge (lines 944-948)."
+    },
+    {
+      "finding_id": "CHK-SCR-S05-DISP-006",
+      "original_machine_status": "MISSING_IN_MOCK",
+      "recalculated_machine_status": "MATCH",
+      "gap_resolved": true,
+      "notes": "Permanent late-night cross-midnight guidance note defined at lines 625-639 (.s04-cross-midnight-notice) and rendered permanently inside Section 1 at line 1683 above weekly schedule cards with clock vector icon, bold title, and instructional split-shift guidance."
+    },
+    {
+      "finding_id": "CHK-SCR-S05-VALD-001",
+      "original_machine_status": "CONFLICT",
+      "recalculated_machine_status": "MATCH",
+      "gap_resolved": true,
+      "notes": "effective_from >= current date validation guard enforced in setEffectiveDate() (lines 2518-2526) and saveSettings() (lines 2625-2630). Past effective dates trigger validation error toast and block saving."
+    },
+    {
+      "finding_id": "CHK-SCR-S05-VALD-003",
+      "original_machine_status": "CONFLICT",
+      "recalculated_machine_status": "MATCH",
+      "gap_resolved": true,
+      "notes": "Inter-shift non-overlap validation guard enforced in saveSettings() (lines 2648-2653) and inline in render() (lines 581-584). When item.hasSecondShift is true and item.secondOpen < item.close, save is blocked with error message \"Shift 2 opening time must be after Shift 1 closing time\"."
+    },
+    {
+      "finding_id": "CHK-SCR-S05-VALD-007",
+      "original_machine_status": "CONFLICT",
+      "recalculated_machine_status": "MATCH",
+      "gap_resolved": true,
+      "notes": "special_date >= current date (today) validation guard enforced in saveSpecialHour() (lines 2392-2397). Submitting past exception dates triggers validation error toast and blocks persistence."
+    },
+    {
+      "finding_id": "CHK-SCR-S05-VALD-008",
+      "original_machine_status": "CONFLICT",
+      "recalculated_machine_status": "MATCH",
+      "gap_resolved": true,
+      "notes": "Classification-conditional validation enforced in saveSpecialHour() (lines 2416-2440). When is_closed is false, requires valid open_time and close_time with close_time > open_time (lines 2417-2434). When is_closed is true, strictly enforces open_time = null, close_time = null, and last_order_time = null (lines 2435-2440)."
+    },
+    {
+      "finding_id": "CHK-SCR-S05-VALD-009",
+      "original_machine_status": "CONFLICT",
+      "recalculated_machine_status": "MATCH",
+      "gap_resolved": true,
+      "notes": "Special hour public note capped at 200 characters with HTML maxlength=\"200\" attribute on #special-note input (line 2361), dynamic 0/200 character counter via updateNoteCounter() (lines 2288-2294, 2359), and JavaScript length validation guard in saveSpecialHour() (lines 2406-2410)."
+    },
+    {
+      "finding_id": "CHK-SCR-S05-DB-003 (P1)",
+      "original_machine_status": "CONFLICT",
+      "recalculated_machine_status": "MATCH",
+      "gap_resolved": true,
+      "notes": "In-memory specialHours array and data handling refactored to strictly adhere to Basic Design shop_special_hours schema properties { id, special_date, is_closed, open_time, close_time, last_order_time, note } (lines 30-34, 2442-2450). Non-BD properties (start, end, name, type) completely eliminated. Single special_date DatePicker used in modal (line 2336)."
+    },
+    {
+      "finding_id": "CHK-SCR-S05-DB-003 (P2 facet)",
+      "original_machine_status": "CONFLICT",
+      "recalculated_machine_status": "MATCH",
+      "gap_resolved": true,
+      "notes": "Unique date constraint uq_shop_special_hours_date_start enforced in saveSpecialHour() at lines 2399-2404. Attempting to add an exception for an already registered special_date is rejected with duplicate date error toast. In-memory array maintained in chronological order by special_date (line 2452)."
+    },
+    {
+      "finding_id": "CHK-SCR-S05-RESP-001",
+      "original_machine_status": "UNCLEAR",
+      "recalculated_machine_status": "MATCH",
+      "gap_resolved": true,
+      "notes": "Responsive accordion collapse pattern on viewports < 768px implemented for all 4 main sections (lines 1528-1582, 1660-1805) with accessible headers (min-height >= 44px), chevrons, and toggleSection() handler (lines 2472-2489). Section 1 7-day schedule folds each day into an individual collapsible day row (.s04-day-card, lines 1583-1607, 1942-1956). Mobile master Expand/Collapse All toolbar implemented (lines 1512-1524, 2508-2511). Desktop/tablet layout (>=768px) preserved with continuous 2-column layout and sticky timeline intact (lines 1609-1633)."
+    }
+  ],
+  "regression_check": {
+    "regressions_detected": false,
+    "affected_screens": [
+      "S-05"
+    ],
+    "details": "Verified sibling controls, StateDock scenario presets and diagnostic harness, table capacity synchronization, desktop continuous 2-column layout, and route registration. Zero regressions detected across desktop, tablet, and mobile viewports."
+  },
+  "prohibited_source_integrity": {
+    "bd_modified": false,
+    "dd_modified": false,
+    "checklist_modified": false,
+    "clean": true
+  },
+  "re_extracted_evidence": [
+    {
+      "evidence_id": "EVD-SCR-S05-ROUT-002-V2",
+      "reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 516-523, 1188-1193",
+      "hash": "d4f9601c1f4816de",
+      "quality": "HIGH"
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-AUTH-003-V2",
+      "reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 531-558, 2575-2583",
+      "hash": "d2372143e89573dc",
+      "quality": "HIGH"
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-DISP-002-V2",
+      "reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 910-955, 2529-2562",
+      "hash": "68ce2fee83f60d60",
+      "quality": "HIGH"
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-DISP-006-V2",
+      "reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 625-639, 1682-1684",
+      "hash": "04cd7d8d9beb5161",
+      "quality": "HIGH"
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-VALD-001-V2",
+      "reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 2518-2526, 2625-2630",
+      "hash": "c6d05dd711599b20",
+      "quality": "HIGH"
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-VALD-003-V2",
+      "reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 581-584, 2648-2653",
+      "hash": "644a6dfc42d6a9c5",
+      "quality": "HIGH"
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-VALD-007-V2",
+      "reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 2392-2397",
+      "hash": "f14f1cf28a5c221b",
+      "quality": "HIGH"
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-VALD-008-V2",
+      "reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 2416-2440",
+      "hash": "c4435872b4be129e",
+      "quality": "HIGH"
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-VALD-009-V2",
+      "reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 2288-2294, 2358-2362, 2406-2410",
+      "hash": "fd55881ec7b3a3d5",
+      "quality": "HIGH"
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-DB-003-P1-V2",
+      "reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 28-35, 2333-2337, 2442-2450",
+      "hash": "483727d04e1c2779",
+      "quality": "HIGH"
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-DB-003-P2-V2",
+      "reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 2399-2405, 2452",
+      "hash": "fc042fd78e094565",
+      "quality": "HIGH"
+    },
+    {
+      "evidence_id": "EVD-SCR-S05-RESP-001-V2",
+      "reference": "docs/06_mockup/shop/js/screens/s05-availability.js: lines 1512-1634, 1660-1805, 1942-1956, 2471-2511",
+      "hash": "6698e063ac929cb9",
+      "quality": "HIGH"
+    }
+  ],
+  "final_status": "VERIFIED"
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "run_id": "GAP-20260930-160000",
+  "stage": "FINAL",
+  "variant": "shop",
+  "role": "shop",
+  "generated_at": "2026-10-01T04:50:52Z",
+  "metrics": {
+    "conformance_rate": "100.0%",
+    "alignment_rate": "92.9%",
+    "review_coverage": "0.0%",
+    "match_count": 65,
+    "missing_count": 0,
+    "conflict_count": 0,
+    "extra_count": 5,
+    "unclear_count": 0,
+    "total_active": 65,
+    "excluded_count": 5,
+    "p0_count": 0,
+    "p1_count": 0,
+    "p2_count": 0,
+    "release_status": "READY_WITH_ACCEPTED_DEVIATIONS"
+  },
+  "written_files": [
+    {
+      "file_path": "docs/06_mockup/shop/checklist/screens/shop/S05_availability_checklist.md",
+      "file_type": "SCREEN_CHECKLIST",
+      "items_count": 72,
+      "sha256": "B401DBB0D106A9664D68C37B8A9280CF7D997D4E90867A58D4EC58EC6E15C3D3"
+    },
+    {
+      "file_path": "docs/06_mockup/shop/checklist/overview.md",
+      "file_type": "OVERVIEW",
+      "items_count": 25,
+      "sha256": "EA0A83D1003A16BD84223B38E79DEEFDF75D560C75D4B4CEEA585BC933CC454C"
+    },
+    {
+      "file_path": "docs/06_mockup/shop/checklist/reports/design_alignment_proposal.md",
+      "file_type": "PROPOSAL_REPORT_EN",
+      "items_count": 25,
+      "sha256": "C8DC31788CCDF4488A691FFFA6E23BBF1F99207877D95A651C745E405D3CA509"
+    },
+    {
+      "file_path": "docs/06_mockup/shop/checklist/changes/change_report_GAP-20260930-160000.md",
+      "file_type": "CHANGE_REPORT",
+      "items_count": 12,
+      "sha256": "8307F3CE3BA9703A33B1E9173266517A647F22C181ABE8900782E9BF54B686A2"
+    },
+    {
+      "file_path": "docs/06_mockup/shop/checklist/manifests/run_manifest_GAP-20260930-160000.json",
+      "file_type": "RUN_MANIFEST",
+      "items_count": 1,
+      "sha256": "F00727602038EFFB2C90DF3E44FFA8B62FB4736DE1607DD317253D35BBCF7EB6"
+    }
+  ],
+  "preserved_comments_count": 1,
+  "broken_links_count": 0,
+  "duplicate_ids_count": 0,
+  "warnings": [],
+  "final_status": "SUCCESS"
+}

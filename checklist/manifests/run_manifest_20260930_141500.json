@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "run_id": "GAP-20260930-141500",
+  "run_timestamp": "2026-09-30T14:15:00Z",
+  "skill_version": "2.2.0",
+  "instruction_version": "2.2.0",
+  "template_version": "2.2.0",
+  "runtime_or_model_identifier": "Antigravity Agentic Assistant / Node v24.14.0",
+  "source_commit": "HEAD",
+  "mockup_commit": "HEAD",
+  "basic_design_revision": "v1.8 / v2.2",
+  "scope": "screens:S-02,S-03,S-05",
+  "variant": "shop",
+  "initiated_by": "user-request",
+  "files_scanned": 3,
+  "files_skipped": 0,
+  "warnings": [],
+  "errors": [],
+  "basic_design_hash": "bd-shop-s02-s03-s05-hash",
+  "mockup_hash": "mock-shop-s02-s03-s05-hash",
+  "configuration_hash": "cfg-v220-hash",
+  "output_artifacts": [
+    "docs/06_mockup/shop/checklist/screens/S-02_shop_login.md",
+    "docs/06_mockup/shop/checklist/screens/S-03_security_settings.md",
+    "docs/06_mockup/shop/checklist/screens/S-05_business_hours_and_holiday_settings.md",
+    "docs/06_mockup/shop/checklist/overview.md",
+    "docs/06_mockup/shop/checklist/changes/change_report_20260930_141500.md"
+  ],
+  "worker_results": [
+    {
+      "worker_id": "Worker-S02",
+      "status": "SUCCESS",
+      "items_evaluated": 32,
+      "p0_blockers": 1
+    },
+    {
+      "worker_id": "Worker-S03",
+      "status": "SUCCESS",
+      "items_evaluated": 34,
+      "p0_blockers": 0
+    },
+    {
+      "worker_id": "Worker-S05",
+      "status": "SUCCESS",
+      "items_evaluated": 62,
+      "p0_blockers": 0
+    }
+  ],
+  "final_status": "BLOCKED"
+}

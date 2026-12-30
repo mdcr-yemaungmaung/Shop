@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "run_id": "GAP-20261005-143000",
+  "run_timestamp": "2026-10-05T08:00:00Z",
+  "skill_version": "2.2.0",
+  "instruction_version": "2.2.0",
+  "template_version": "2.2.0",
+  "runtime_or_model_identifier": "Antigravity Agentic Assistant / Authoritative Gap Audit Orchestrator",
+  "source_commit": "svn-working-copy",
+  "mockup_commit": "git-HEAD-shop",
+  "basic_design_revision": "v2.2 (2026-09-16)",
+  "scope": "screen",
+  "variant": "shop",
+  "targets": ["S-02", "S-03"],
+  "stage": "AUTHORITATIVE_GAP_AUDIT",
+  "initiated_by": "/gap-checklist-generate S02 and S03",
+  "files_scanned": 8,
+  "files_skipped": 0,
+  "warnings": [
+    "P0 Blocker CHK-SCR-S02-VALD-005 / CHK-SCR-S02-GAP-001 active: Forced TOTP re-registration & recovery code reissue post backup login unimplemented in s02-login.js",
+    "P1 Major CHK-SCR-S02-SCID-002: Legacy ScreenS11 naming technical debt remains in prototype code",
+    "P1 Major CHK-SCR-S03-NOTI-001 & CHK-SCR-S03-I18N-001: Centralized message catalog and mm <-> my language code alignment required"
+  ],
+  "errors": [],
+  "output_artifacts": [
+    "docs/06_mockup/shop/checklist/screens/S-02_shop_login.md",
+    "docs/06_mockup/shop/checklist/screens/S-03_security_settings.md",
+    "docs/06_mockup/shop/checklist/overview.md",
+    "docs/06_mockup/shop/checklist/reports/design_alignment_proposal.md",
+    "docs/06_mockup/shop/checklist/reports/shop_proposal_report_mm.md",
+    "docs/06_mockup/shop/checklist/changes/change_report_20261005_143000.md",
+    "docs/06_mockup/shop/checklist/manifests/run_manifest_GAP-20261005-143000.json"
+  ],
+  "screens_summary": {
+    "S-02": {
+      "screen_name": "Shop Portal Login",
+      "conformance_rate": "80.6%",
+      "alignment_rate": "70.7%",
+      "review_coverage": "70.7%",
+      "passed_match": 29,
+      "missing_in_mock": 1,
+      "conflict": 6,
+      "extra_in_mock": 5,
+      "unclear": 0,
+      "total_active": 41,
+      "p0_blockers": 2,
+      "p1_major": 5,
+      "p2_defer": 5,
+      "db_ddl_proposals": 1,
+      "release_readiness": "BLOCKED"
+    },
+    "S-03": {
+      "screen_name": "Security Settings",
+      "conformance_rate": "87.1%",
+      "alignment_rate": "79.4%",
+      "review_coverage": "79.4%",
+      "passed_match": 27,
+      "missing_in_mock": 1,
+      "conflict": 3,
+      "extra_in_mock": 3,
+      "unclear": 0,
+      "total_active": 34,
+      "p0_blockers": 0,
+      "p1_major": 3,
+      "p2_defer": 4,
+      "db_ddl_proposals": 1,
+      "release_readiness": "REVIEW_REQUIRED"
+    }
+  },
+  "worker_results": [
+    {
+      "worker_id": "Worker-Auditor-S02",
+      "target": "S-02",
+      "status": "COMPLETED",
+      "findings_count": 41
+    },
+    {
+      "worker_id": "Worker-Auditor-S03",
+      "target": "S-03",
+      "status": "COMPLETED",
+      "findings_count": 34
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "EzBookNow Shop Manager",
+  "description": "EzBookNow Shop Manager prototype for managing bookings, tables, floor plans, staff, availability, and analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

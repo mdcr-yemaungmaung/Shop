@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "run_id": "GAP-20261001-135500",
+  "run_timestamp": "2026-10-01T07:25:00Z",
+  "skill_version": "2.2.0",
+  "instruction_version": "2.2.0",
+  "template_version": "2.2.0",
+  "runtime_or_model_identifier": "Antigravity Agentic Assistant / Agent 8 (Report Writer)",
+  "source_commit": "svn-working-copy",
+  "mockup_commit": "git-HEAD-shop",
+  "basic_design_revision": "v2.2 (2026-09-16)",
+  "scope": "screen",
+  "variant": "shop",
+  "target": "S-06",
+  "package_id": "AUDIT-PKG-006",
+  "stage": "INITIAL",
+  "initiated_by": "Execute Report Writer for S-06 (package AUDIT-PKG-006) as Agent 8",
+  "files_scanned": 4,
+  "files_skipped": 0,
+  "warnings": [],
+  "errors": [],
+  "output_artifacts": [
+    "docs/06_mockup/shop/checklist/screens/S-06_座席・テーブル管理.md",
+    "docs/06_mockup/shop/checklist/overview.md",
+    "docs/06_mockup/shop/checklist/reports/design_alignment_proposal.md",
+    "docs/06_mockup/shop/checklist/changes/change_report_20261001_135500.md",
+    "docs/06_mockup/shop/checklist/manifests/run_manifest_GAP-20261001-135500.json"
+  ],
+  "checklist_metrics": {
+    "screen_id": "S-06",
+    "conformance_rate": "74.6%",
+    "alignment_rate": "65.7%",
+    "review_coverage": "0.0%",
+    "passed_match": 44,
+    "missing_in_mock": 6,
+    "conflict": 8,
+    "extra_in_mock": 8,
+    "unclear": 1,
+    "total_active": 67,
+    "excluded_removed_from_source": 0,
+    "p0_blockers": 0,
+    "p1_major": 13,
+    "p2_defer": 4,
+    "db_ddl_proposals": 1,
+    "release_readiness": "REVIEW_REQUIRED"
+  },
+  "worker_results": [
+    {
+      "worker_id": "Agent-08-ReportWriter",
+      "status": "SUCCESS",
+      "items_evaluated": 67
+    }
+  ],
+  "final_status": "SUCCESS"
+}

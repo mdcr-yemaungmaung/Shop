@@ -1,0 +1,307 @@
+{
+  "schema_version": "1.0",
+  "run_id": "GAP-20260930-160000",
+  "package_id": "AUDIT-PKG-005",
+  "screen_id": "S-05",
+  "created_at": "2026-10-01T03:50:00Z",
+  "total_tasks": 6,
+  "tasks": [
+    {
+      "task_id": "FIX-S05-NAV-001",
+      "screen_id": "S-05",
+      "finding_ids": [
+        "CHK-SCR-S05-ROUT-002"
+      ],
+      "allowed_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "prohibited_files": [
+        "docs/01_bd/**",
+        "docs/02_dd/**",
+        "docs/05_db/**",
+        "checklist/**"
+      ],
+      "required_changes": [
+        "Add a direct navigation action linking S-05 (Availability Setup) to S-06 (Table & Capacity Management / #/shop/tables) within Section 3 (Slot Settings / Capacity) adjacent to syncTableCapacity().",
+        "Implement navigation trigger using Router.navigate('tables') or setting location hash to '#/shop/tables'.",
+        "Label the navigation control with authentic product copy (e.g., 'Manage Tables & Floor Capacity') accompanied by a Lucide vector icon (Components.icon('arrowRight', 14)), strictly avoiding raw engineering IDs like '(S-06)' in the UI body per authentic prototype rules.",
+        "Ensure the action button adheres to Kinetic Glass design tokens with a touch target of at least 44x44px on mobile viewports."
+      ],
+      "acceptance_criteria": [
+        "Section 3 slot capacity panel includes a direct navigation link or button to Table Management (S-06).",
+        "Clicking the link navigates directly to /shop/tables via Router.",
+        "Zero raw emojis used; crisp Lucide vector icon utilized.",
+        "No internal engineering IDs ('S-06') displayed in the user-visible button text or description.",
+        "Touch target meets or exceeds 44x44px for tablet and smartphone viewports."
+      ],
+      "required_tests": [
+        "Navigation test: Click 'Manage Tables & Floor Capacity' button and verify route changes to /shop/tables.",
+        "Role permission check: Verify the navigation link is visible and accessible in both store owner and store staff modes.",
+        "Responsive display test: Verify the navigation button does not cause layout wrapping or horizontal overflow on 360px, 768px, or 1366px viewports."
+      ],
+      "shared_file_ownership": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "dependencies": [],
+      "risk_level": "LOW",
+      "automatic_implementation_allowed": true,
+      "status": "READY_TO_IMPLEMENT"
+    },
+    {
+      "task_id": "FIX-S05-AUTH-001",
+      "screen_id": "S-05",
+      "finding_ids": [
+        "CHK-SCR-S05-AUTH-003"
+      ],
+      "allowed_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "prohibited_files": [
+        "docs/01_bd/**",
+        "docs/02_dd/**",
+        "docs/05_db/**",
+        "checklist/**"
+      ],
+      "required_changes": [
+        "In render(), evaluate store operational status from Router/MockData/session or StateDock scenario ('active', 'suspended', 'closed').",
+        "When store status is 'suspended' or 'closed', display a prominent, fixed top alert banner explaining that the store is currently suspended/closed and operational modifications are locked.",
+        "Lock all interactive editing controls when store is suspended or closed: disable all form inputs, number steppers, time pickers, date pickers, frequency chips, exception modal triggers, and save buttons across all 4 sections.",
+        "Add accessible tooltips and title attributes to disabled controls notifying users: 'Modifications are locked while the store is suspended or closed.'",
+        "Integrate scenario state preset in the State Dock drawer to allow instantaneous switching between active, suspended, and closed store states during reviews."
+      ],
+      "acceptance_criteria": [
+        "Suspended and closed store statuses render a high-visibility, theme-compliant warning banner at the top of S-05.",
+        "All interactive controls across all 4 sections are disabled with visual disabled styling when store status is suspended or closed.",
+        "Hovering or focusing on disabled controls displays a clear explanatory lock notice.",
+        "Zero raw emojis used; alert uses Components.icon('alertOctagon', 18) or Components.icon('alertTriangle', 18).",
+        "All notification and banner copy is localized via I18n.t in English, Japanese, and Burmese without hardcoded foreign strings."
+      ],
+      "required_tests": [
+        "Status test (suspended): Set store status to 'suspended' via State Dock; confirm top warning banner appears and all input fields/buttons are locked.",
+        "Status test (closed): Set store status to 'closed'; confirm banner reflects closed state and controls remain locked.",
+        "Status test (active): Set store status to 'active'; confirm normal editing permissions are restored for store owner.",
+        "Tooltip check: Verify tooltip appears on disabled save button and modal trigger buttons when suspended."
+      ],
+      "shared_file_ownership": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "dependencies": [
+        "FIX-S05-NAV-001"
+      ],
+      "risk_level": "MEDIUM",
+      "automatic_implementation_allowed": true,
+      "status": "READY_TO_IMPLEMENT"
+    },
+    {
+      "task_id": "FIX-S05-DISP-001",
+      "screen_id": "S-05",
+      "finding_ids": [
+        "CHK-SCR-S05-DISP-002",
+        "CHK-SCR-S05-DISP-006"
+      ],
+      "allowed_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "prohibited_files": [
+        "docs/01_bd/**",
+        "docs/02_dd/**",
+        "docs/05_db/**",
+        "checklist/**"
+      ],
+      "required_changes": [
+        "Implement generation history list (世代一覧) in Section 1 replacing the single-future banner with a full revision history table/cards ordered by effective start date in descending order.",
+        "Support generation lifecycle states: future scheduled generations display functional 'Edit' and 'Cancel Revision' action buttons; active current and past generations display a 'Reference Only' status badge with editing/cancellation locked.",
+        "Implement permanent late-night cross-midnight guidance note in Section 1: add a persistent instructional callout card near the weekly shift time inputs explaining that operating shifts spanning past midnight must be split into two separate entries (e.g., 18:00–23:59 and 00:00–02:00 next day).",
+        "Style the callout card with Kinetic Glass tokens using Components.icon('clock', 16) or Components.icon('info', 16).",
+        "Ensure all instructional copy and generation table headers are fully localized via I18n.t."
+      ],
+      "acceptance_criteria": [
+        "Section 1 displays a generation history list showing effective dates in descending order.",
+        "Future scheduled generations offer functional Edit and Cancel action controls.",
+        "Active (current) and past schedule generations are clearly labeled as Reference-Only with modification buttons disabled.",
+        "Persistent cross-midnight guidance note is visible in Section 1 without requiring error triggering.",
+        "Zero raw emojis used; layout is fully responsive and free from horizontal overflow on mobile."
+      ],
+      "required_tests": [
+        "Generation list rendering: Verify schedule revisions display descending effective dates with appropriate status badges (Scheduled, Active, Archived).",
+        "Cancel future revision test: Click Cancel on a future scheduled revision and verify confirmation toast and removal.",
+        "Active generation guard test: Verify that active and past generations do not expose cancellation or inline editing controls.",
+        "Cross-midnight note test: Verify instructional note renders cleanly in Section 1 on mobile (390px), tablet (768px), and desktop (1366px)."
+      ],
+      "shared_file_ownership": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "dependencies": [
+        "FIX-S05-AUTH-001"
+      ],
+      "risk_level": "MEDIUM",
+      "automatic_implementation_allowed": true,
+      "status": "READY_TO_IMPLEMENT"
+    },
+    {
+      "task_id": "FIX-S05-VALD-001",
+      "screen_id": "S-05",
+      "finding_ids": [
+        "CHK-SCR-S05-VALD-001",
+        "CHK-SCR-S05-VALD-003",
+        "CHK-SCR-S05-VALD-007",
+        "CHK-SCR-S05-VALD-008",
+        "CHK-SCR-S05-VALD-009"
+      ],
+      "allowed_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "prohibited_files": [
+        "docs/01_bd/**",
+        "docs/02_dd/**",
+        "docs/05_db/**",
+        "checklist/**"
+      ],
+      "required_changes": [
+        "(VALD-001) In saveSettings() and setEffectiveDate(), validate effective_from >= current date (YYYY-MM-DD string comparison against today's ISO date) when effectiveDateType === 'specific'; display error toast and block save if a past date is chosen.",
+        "(VALD-003) In saveSettings() and inline schedule row validation, validate inter-shift overlap: when item.hasSecondShift === true, enforce item.close <= item.secondOpen; flag validation error and block save if Shift 2 begins before Shift 1 concludes.",
+        "(VALD-007) In saveSpecialHour(), validate that special_date >= current date (today); reject past dates with validation error toast.",
+        "(VALD-008) In saveSpecialHour(), implement classification-conditional validation: when is_closed === false (特別営業時間), require open_time and close_time with close_time > open_time; when is_closed === true (臨時休業), enforce open_time = null, close_time = null, and last_order_time = null (strict NULLs, not empty strings).",
+        "(VALD-009) For special hour public note, enforce maxlength='200' attribute on #special-note input and add JavaScript length validation in saveSpecialHour() (if note.length > 200 return error); add a dynamic character counter (0/200) below the input."
+      ],
+      "acceptance_criteria": [
+        "Setting an effective start date in the past is blocked with error message 'Effective date must be today or a future date'.",
+        "Configuring overlapping split shifts (e.g., Shift 1 11:00-15:00 and Shift 2 14:00-22:00) highlights the row and blocks save with error message 'Shift 2 opening time must be after Shift 1 closing time'.",
+        "Adding an exception date in the past is rejected with error toast.",
+        "Special hours exceptions require valid open/close times; temporary closures save with null times.",
+        "Public note is capped at 200 characters in both HTML and JS, with an active counter displaying remaining/used characters."
+      ],
+      "required_tests": [
+        "Effective date boundary test: Test with yesterday (rejected), today (accepted), and +30 days (accepted).",
+        "Inter-shift overlap boundary test: Test Shift 1 11:00-15:00 with Shift 2 15:00-22:00 (accepted, contiguous), Shift 2 14:30-22:00 (rejected, overlap), and Shift 2 17:00-22:00 (accepted).",
+        "Special date lower bound test: Test with yesterday's date (rejected) and tomorrow's date (accepted).",
+        "Classification conditional test: Save closure -> verify open/close times are null; save special hours with empty time -> verify validation error.",
+        "Note character limit test: Input 200 characters (accepted); attempt 201 characters (blocked by input attribute and JS guard)."
+      ],
+      "shared_file_ownership": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "dependencies": [
+        "FIX-S05-DISP-001"
+      ],
+      "risk_level": "MEDIUM",
+      "automatic_implementation_allowed": true,
+      "status": "READY_TO_IMPLEMENT"
+    },
+    {
+      "task_id": "FIX-S05-DATA-001",
+      "screen_id": "S-05",
+      "finding_ids": [
+        "CHK-SCR-S05-DB-003"
+      ],
+      "allowed_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "prohibited_files": [
+        "docs/01_bd/**",
+        "docs/02_dd/**",
+        "docs/05_db/**",
+        "checklist/**"
+      ],
+      "required_changes": [
+        "Refactor the in-memory specialHours array and data handling functions in s05-availability.js to strictly adhere to the Basic Design shop_special_hours schema (§3.11.1).",
+        "Replace date range fields (start, end) with single special_date (DATE string YYYY-MM-DD); multi-day holiday closures expand into discrete daily records.",
+        "Replace string type ('closed' | 'special_hours') with boolean is_closed (true = closure, false = special hours).",
+        "Standardize time fields to open_time, close_time, and last_order_time (nullable).",
+        "Standardize customer notice field to note (VARCHAR(200)); eliminate the non-schema 'name' field.",
+        "Update the exception creation modal form: use a single Date Picker ('special_date') instead of start/end range pickers; use 'note' for public notice.",
+        "Update calendar day highlighting and exceptions list rendering to consume the normalized shop_special_hours properties.",
+        "Implement unique constraint check uq_shop_special_hours_date_start: verify that no duplicate entry exists for the same special_date before adding."
+      ],
+      "acceptance_criteria": [
+        "In-memory specialHours objects strictly adhere to shop_special_hours schema properties: { id, special_date, is_closed, open_time, close_time, last_order_time, note }.",
+        "Exception modal accepts a single date per entry matching the database schema.",
+        "Month calendar and exceptions list correctly reflect is_closed and special hours based on the updated schema fields.",
+        "Duplicate special_date entries are detected and rejected with a unique date error toast.",
+        "Zero data corruption or breaking changes to existing calendar visualization logic."
+      ],
+      "required_tests": [
+        "Schema verification test: Inspect specialHours array in browser console to ensure zero non-BD properties (start, end, name, type) exist.",
+        "Unique constraint test: Attempt to register two exceptions on the same date (e.g., 2026-12-31); verify the second entry triggers a duplicate date error.",
+        "Calendar render test: Verify that holiday closures display red/closed styling and special hours display blue/special styling for single dates."
+      ],
+      "shared_file_ownership": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "dependencies": [
+        "FIX-S05-VALD-001"
+      ],
+      "risk_level": "MEDIUM",
+      "automatic_implementation_allowed": true,
+      "status": "READY_TO_IMPLEMENT"
+    },
+    {
+      "task_id": "FIX-S05-RESP-001",
+      "screen_id": "S-05",
+      "finding_ids": [
+        "CHK-SCR-S05-RESP-001"
+      ],
+      "allowed_files": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js",
+        "docs/06_mockup/shop/css/layouts.css"
+      ],
+      "prohibited_files": [
+        "docs/01_bd/**",
+        "docs/02_dd/**",
+        "docs/05_db/**",
+        "checklist/**"
+      ],
+      "required_changes": [
+        "Implement literal responsive accordion collapse pattern on viewports < 768px per Basic Design §3.18 & §4.6.1 (Rule 3) (HUMAN OVERRIDE: strict requirement).",
+        "On viewports < 768px, render the 4 main sections (Section 1 Business Hours, Section 2 Special Exceptions & Calendar, Section 3 Slot Inventory, Section 4 Booking Acceptance Rules) as collapsible accordion panels.",
+        "Each section header serves as an accessible accordion trigger with touch target >= 44x44px, chevron indicator (Components.icon('chevronDown', 16) / Components.icon('chevronUp', 16)), section number badge, and concise state summary pill.",
+        "Within Section 1, fold individual day schedule cards into collapsible day accordion rows on mobile viewports (< 768px) to eliminate excessively long vertical input scrolling.",
+        "Provide a master 'Expand All' / 'Collapse All' toggle control on mobile to let users quickly manage all 4 section accordions.",
+        "Preserve existing desktop and tablet (>= 768px) 2-column continuous layout with sticky sub-navigation and live 24h timeline preview without visual regression.",
+        "Ensure zero horizontal scrollbar across all standard breakpoint tiers (360px, 390px, 768px, 1024px, 1366px)."
+      ],
+      "acceptance_criteria": [
+        "On viewports narrower than 768px, all 4 sections collapse into functional accordions with smooth expand/collapse transitions.",
+        "Section 1 weekly schedule folds each day into an individual accordion row on mobile.",
+        "All accordion headers and toggle triggers have touch targets >= 44x44px.",
+        "Desktop (>= 1024px) and tablet (>= 768px) layouts remain completely intact with sticky sub-navigation and live timeline intact.",
+        "Zero horizontal scrolling or element clipping on 360px low-end smartphone baseline."
+      ],
+      "required_tests": [
+        "Mobile 390px test: Verify 4 sections collapse into accordions; test expanding and collapsing Section 1, 2, 3, and 4 individually.",
+        "Mobile 390px Section 1 test: Verify Monday through Sunday fold into individual collapsible day rows.",
+        "Tablet 768px test: Verify layout expands gracefully into tablet view without broken alignment.",
+        "Desktop 1366px test: Verify 2-column continuous split layout and sticky ScrollSpy navigation function normally with zero accordion regression."
+      ],
+      "shared_file_ownership": [
+        "docs/06_mockup/shop/js/screens/s05-availability.js"
+      ],
+      "dependencies": [
+        "FIX-S05-DATA-001"
+      ],
+      "risk_level": "HIGH",
+      "automatic_implementation_allowed": false,
+      "status": "READY_TO_IMPLEMENT"
+    }
+  ],
+  "bd_proposals_pending_decision": [],
+  "unresolved_decisions": [],
+  "file_ownership_map": {
+    "docs/06_mockup/shop/js/screens/s05-availability.js": [
+      "FIX-S05-NAV-001",
+      "FIX-S05-AUTH-001",
+      "FIX-S05-DISP-001",
+      "FIX-S05-VALD-001",
+      "FIX-S05-DATA-001",
+      "FIX-S05-RESP-001"
+    ],
+    "docs/06_mockup/shop/css/layouts.css": [
+      "FIX-S05-RESP-001"
+    ]
+  },
+  "warnings": [
+    "Task FIX-S05-RESP-001 is classified as HIGH risk due to architectural responsive restructuring and human override requirement; automatic implementation is disabled pending human approval.",
+    "Tasks share docs/06_mockup/shop/js/screens/s05-availability.js and must be executed in sequential dependency order (FIX-S05-NAV-001 -> FIX-S05-AUTH-001 -> FIX-S05-DISP-001 -> FIX-S05-VALD-001 -> FIX-S05-DATA-001 -> FIX-S05-RESP-001) to guarantee zero concurrency collision."
+  ],
+  "final_status": "READY"
+}
