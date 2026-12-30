@@ -872,7 +872,7 @@ const ScreenS08 = (() => {
               </div>
 
               <!-- Integrated URL Input Bar -->
-              <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
                 <div style="flex:1; min-width:0; display:flex; align-items:center; background:var(--color-surface-container-low); border:1px solid var(--color-outline-variant); border-radius:var(--radius-md); padding:2px 10px; transition:border-color 0.15s ease;">
                   <span style="color:var(--color-on-surface-variant); display:inline-flex; align-items:center; margin-right:8px; flex-shrink:0;">${Components.icon('link', 14)}</span>
                   <input type="text" readonly value="${bookingUrl}" onclick="this.select()"
@@ -884,6 +884,9 @@ const ScreenS08 = (() => {
                   <span>${copiedUrl ? t('s08_copied') : t('s08_copy_url')}</span>
                 </button>
               </div>
+              <p style="font-size:11.5px; color:var(--color-on-surface-variant); line-height:1.5; margin:0 0 16px 0;">
+                ${t('s08_slug_locked_hint')}
+              </p>
 
               <!-- 1-Click Social Sharing Circular Icons -->
               <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
