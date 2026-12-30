@@ -138,65 +138,65 @@ const ScreenS07 = (() => {
 
   const DEFAULT_MENU_ITEMS = [
     // Seafood (12 items)
-    { name: 'Grilled Lobster', name_mm: 'ကင်ထားသော ကျောက်ပုစွန်', category_name: 'Seafood', price: 45000, price_usd: 15.5, duration_min: 60, is_popular: true, is_published: true, description: 'Charcoal-grilled whole rock lobster with garlic herb butter and fresh lime.' },
-    { name: 'Seafood Platter', name_mm: 'ပင်လယ်စာပန်းကန်', category_name: 'Seafood', price: 80000, price_usd: 27.5, duration_min: 75, is_popular: true, is_published: true, description: 'Assortment of lobster, tiger prawns, calamari, scallops, and mud crab with dipping sauces.' },
-    { name: 'Tiger Prawn Garlic Butter', name_mm: 'ကြက်သွန်ဖြူထောပတ်ကျားပုစွန်', category_name: 'Seafood', price: 38000, price_usd: 13.0, duration_min: 50, is_popular: false, is_published: true, description: 'Jumbo tiger prawns sautéed in rich French butter and roasted garlic cloves.' },
-    { name: 'Crispy Soft Shell Crab', name_mm: 'ဂဏန်းပျော့ကြော်', category_name: 'Seafood', price: 32000, price_usd: 11.0, duration_min: 45, is_popular: false, is_published: true, description: 'Golden deep-fried soft shell crab served with sweet chili tamarind dip.' },
-    { name: 'Steamed Sea Bass Lime & Chili', name_mm: 'ကကတစ်သံပရာပေါင်း', category_name: 'Seafood', price: 28000, price_usd: 9.5, duration_min: 60, is_popular: false, is_published: true, description: 'Fresh whole barramundi steamed with fragrant lemongrass, garlic, and fresh lime chili broth.' },
-    { name: 'Singapore Black Pepper Crab', name_mm: 'ငရုတ်ကောင်းမည်းဂဏန်း', category_name: 'Seafood', price: 55000, price_usd: 19.0, duration_min: 70, is_popular: false, is_published: true, description: 'Fresh live mud crab wok-tossed in cracked Sarawak black pepper and aromatic spices.' },
-    { name: 'Garlic Butter Scallops', name_mm: 'ထောပတ်ကြက်သွန်ဖြူကမာခုံး', category_name: 'Seafood', price: 34000, price_usd: 11.5, duration_min: 40, is_popular: false, is_published: true, description: 'Pan-seared Hokkaido sea scallops with melted herb butter.' },
-    { name: 'Fresh Oyster Platter (6 pcs)', name_mm: 'လတ်ဆတ်သောကမာခုံး', category_name: 'Seafood', price: 42000, price_usd: 14.5, duration_min: 30, is_popular: false, is_published: true, description: 'Chilled oysters served on crushed ice with mignonette and spicy seafood sauce.' },
-    { name: 'Grilled River Prawns', name_mm: 'မီးကင်ပုစွန်ထုပ်', category_name: 'Seafood', price: 35000, price_usd: 12.0, duration_min: 55, is_popular: false, is_published: true, description: 'Fresh Ayeyarwady giant river prawns grilled with chili garlic dip.' },
-    { name: 'Salt & Pepper Calamari', name_mm: 'ပြည်ကြီးငါးကြော်', category_name: 'Seafood', price: 22000, price_usd: 7.5, duration_min: 35, is_popular: false, is_published: true, description: 'Tender squid rings dusted with sea salt and cracked Sichuan pepper.' },
-    { name: 'Salmon Carpaccio with Truffle', name_mm: 'ဆယ်လ်မွန်ငါးအစိမ်းသုပ်', category_name: 'Seafood', price: 36000, price_usd: 12.5, duration_min: 30, is_popular: false, is_published: true, description: 'Thinly sliced Norwegian salmon drizzled with extra virgin white truffle oil and capers.' },
-    { name: 'Seafood Chowder in Sourdough', name_mm: 'ပင်လယ်စာဟင်းချိုခွက်', category_name: 'Seafood', price: 24000, price_usd: 8.0, duration_min: 40, is_popular: false, is_published: true, description: 'Creamy seafood soup packed with clams and shrimp served in a warm bread bowl.' },
+    { name: 'Grilled Lobster', name_mm: 'ကင်ထားသော ကျောက်ပုစွန်', category_name: 'Seafood', price: 45000, price_usd: 15.5, is_popular: true, is_published: true, description: 'Charcoal-grilled whole rock lobster with garlic herb butter and fresh lime.' },
+    { name: 'Seafood Platter', name_mm: 'ပင်လယ်စာပန်းကန်', category_name: 'Seafood', price: 80000, price_usd: 27.5, is_popular: true, is_published: true, description: 'Assortment of lobster, tiger prawns, calamari, scallops, and mud crab with dipping sauces.' },
+    { name: 'Tiger Prawn Garlic Butter', name_mm: 'ကြက်သွန်ဖြူထောပတ်ကျားပုစွန်', category_name: 'Seafood', price: 38000, price_usd: 13.0, is_popular: false, is_published: true, description: 'Jumbo tiger prawns sautéed in rich French butter and roasted garlic cloves.' },
+    { name: 'Crispy Soft Shell Crab', name_mm: 'ဂဏန်းပျော့ကြော်', category_name: 'Seafood', price: 32000, price_usd: 11.0, is_popular: false, is_published: true, description: 'Golden deep-fried soft shell crab served with sweet chili tamarind dip.' },
+    { name: 'Steamed Sea Bass Lime & Chili', name_mm: 'ကကတစ်သံပရာပေါင်း', category_name: 'Seafood', price: 28000, price_usd: 9.5, is_popular: false, is_published: true, description: 'Fresh whole barramundi steamed with fragrant lemongrass, garlic, and fresh lime chili broth.' },
+    { name: 'Singapore Black Pepper Crab', name_mm: 'ငရုတ်ကောင်းမည်းဂဏန်း', category_name: 'Seafood', price: 55000, price_usd: 19.0, is_popular: false, is_published: true, description: 'Fresh live mud crab wok-tossed in cracked Sarawak black pepper and aromatic spices.' },
+    { name: 'Garlic Butter Scallops', name_mm: 'ထောပတ်ကြက်သွန်ဖြူကမာခုံး', category_name: 'Seafood', price: 34000, price_usd: 11.5, is_popular: false, is_published: true, description: 'Pan-seared Hokkaido sea scallops with melted herb butter.' },
+    { name: 'Fresh Oyster Platter (6 pcs)', name_mm: 'လတ်ဆတ်သောကမာခုံး', category_name: 'Seafood', price: 42000, price_usd: 14.5, is_popular: false, is_published: true, description: 'Chilled oysters served on crushed ice with mignonette and spicy seafood sauce.' },
+    { name: 'Grilled River Prawns', name_mm: 'မီးကင်ပုစွန်ထုပ်', category_name: 'Seafood', price: 35000, price_usd: 12.0, is_popular: false, is_published: true, description: 'Fresh Ayeyarwady giant river prawns grilled with chili garlic dip.' },
+    { name: 'Salt & Pepper Calamari', name_mm: 'ပြည်ကြီးငါးကြော်', category_name: 'Seafood', price: 22000, price_usd: 7.5, is_popular: false, is_published: true, description: 'Tender squid rings dusted with sea salt and cracked Sichuan pepper.' },
+    { name: 'Salmon Carpaccio with Truffle', name_mm: 'ဆယ်လ်မွန်ငါးအစိမ်းသုပ်', category_name: 'Seafood', price: 36000, price_usd: 12.5, is_popular: false, is_published: true, description: 'Thinly sliced Norwegian salmon drizzled with extra virgin white truffle oil and capers.' },
+    { name: 'Seafood Chowder in Sourdough', name_mm: 'ပင်လယ်စာဟင်းချိုခွက်', category_name: 'Seafood', price: 24000, price_usd: 8.0, is_popular: false, is_published: true, description: 'Creamy seafood soup packed with clams and shrimp served in a warm bread bowl.' },
 
     // Main Course (15 items)
-    { name: 'Signature Roasted Chicken', name_mm: 'အထူးကြက်ကင်', category_name: 'Main Course', price: 26000, price_usd: 9.0, duration_min: 60, is_popular: true, is_published: true, description: 'Slow-roasted herb chicken with seasonal vegetables.' },
-    { name: 'Australian Wagyu Ribeye (250g)', name_mm: 'သြစတြေးလျ ဝါဂျူးအမဲသားကင်', category_name: 'Main Course', price: 75000, price_usd: 26.0, duration_min: 65, is_popular: true, is_published: true, description: 'MB5+ Wagyu beef grilled to perfection with red wine jus and truffle mash.' },
-    { name: 'Truffle Mushroom Fettuccine', name_mm: 'မှိုခေါက်ဆွဲ', category_name: 'Main Course', price: 22000, price_usd: 7.5, duration_min: 45, is_popular: false, is_published: true, description: 'Handmade fresh pasta with wild forest mushrooms, black truffle paste, and aged parmesan.' },
-    { name: 'Braised New Zealand Lamb Shank', name_mm: 'သိုးသားစွပ်ပြုတ်ဟင်း', category_name: 'Main Course', price: 48000, price_usd: 16.5, duration_min: 80, is_popular: false, is_published: true, description: 'Slow-cooked lamb shank in rosemary red wine sauce with creamy polenta.' },
-    { name: 'French Duck Confit', name_mm: 'ဘဲပေါင်ကြော်မွှေး', category_name: 'Main Course', price: 34000, price_usd: 11.5, duration_min: 60, is_popular: false, is_published: true, description: 'Crispy-skinned cured duck leg served with roasted baby potatoes and orange glaze.' },
-    { name: 'Burmese Golden Pork Belly Curry', name_mm: 'ရွှေဖရုံသီးဝက်သားဟင်း', category_name: 'Main Course', price: 18000, price_usd: 6.0, duration_min: 50, is_popular: false, is_published: true, description: 'Tender pork belly simmered with golden sweet pumpkin, garlic, and Burmese aromatic spices.' },
-    { name: 'Pad Thai Goong (Jumbo Prawn)', name_mm: 'ပဒ်ထိုင်းခေါက်ဆွဲကြော်', category_name: 'Main Course', price: 20000, price_usd: 7.0, duration_min: 40, is_popular: false, is_published: true, description: 'Classic stir-fried rice noodles with tamarind sauce, tofu, eggs, and grilled jumbo prawns.' },
-    { name: 'Black Angus Bacon Burger', name_mm: 'အမဲသားဘာဂါ', category_name: 'Main Course', price: 24000, price_usd: 8.0, duration_min: 40, is_popular: false, is_published: true, description: '200g prime Angus beef patty with smoked bacon, aged cheddar, and brioche bun.' },
-    { name: 'Chicken Tikka Masala with Naan', name_mm: 'ကြက်သားမာဆလာဟင်း', category_name: 'Main Course', price: 19000, price_usd: 6.5, duration_min: 45, is_popular: false, is_published: true, description: 'Tandoori spiced chicken chunks in creamy tomato gravy served with garlic butter naan.' },
-    { name: 'Spicy Seafood Tom Yum Fried Rice', name_mm: 'တုံယမ်းထမင်းကြော်', category_name: 'Main Course', price: 18500, price_usd: 6.5, duration_min: 35, is_popular: false, is_published: true, description: 'Wok-charred Jasmine rice infused with spicy Tom Yum paste, calamari, and prawns.' },
-    { name: 'Pan-Seared Salmon with Asparagus', name_mm: 'ဆယ်လ်မွန်ငါးကင်', category_name: 'Main Course', price: 38000, price_usd: 13.0, duration_min: 50, is_popular: false, is_published: true, description: 'Crispy skin salmon fillet with lemon hollandaise and grilled asparagus.' },
-    { name: 'Grilled Kurobuta Pork Chop', name_mm: 'ကူရိုဘူတာဝက်သားကင်', category_name: 'Main Course', price: 32000, price_usd: 11.0, duration_min: 55, is_popular: false, is_published: true, description: 'Juicy Japanese black pork chop with apple compote and honey mustard sauce.' },
-    { name: 'Wild Mushroom Truffle Risotto', name_mm: 'မှိုရီဆိုတိုထမင်း', category_name: 'Main Course', price: 25000, price_usd: 8.5, duration_min: 50, is_popular: false, is_published: true, description: 'Creamy carnaroli rice with porcini mushrooms, pecorino cheese, and truffle aroma.' },
-    { name: 'Royal Mohinga Special Set', name_mm: 'နန်းတွင်းမုန့်ဟင်းခါး', category_name: 'Main Course', price: 12000, price_usd: 4.0, duration_min: 35, is_popular: false, is_published: true, description: 'Authentic rich catfish broth with rice noodles, crispy fritters, and boiled duck egg.' },
-    { name: 'Japanese Crispy Chicken Katsu Curry', name_mm: 'ဂျပန်ကြက်သားကာရီ', category_name: 'Main Course', price: 21000, price_usd: 7.0, duration_min: 45, is_popular: false, is_published: true, description: 'Panko-breaded chicken cutlet with rich Japanese curry sauce over steamed rice.' },
+    { name: 'Signature Roasted Chicken', name_mm: 'အထူးကြက်ကင်', category_name: 'Main Course', price: 26000, price_usd: 9.0, is_popular: true, is_published: true, description: 'Slow-roasted herb chicken with seasonal vegetables.' },
+    { name: 'Australian Wagyu Ribeye (250g)', name_mm: 'သြစတြေးလျ ဝါဂျူးအမဲသားကင်', category_name: 'Main Course', price: 75000, price_usd: 26.0, is_popular: true, is_published: true, description: 'MB5+ Wagyu beef grilled to perfection with red wine jus and truffle mash.' },
+    { name: 'Truffle Mushroom Fettuccine', name_mm: 'မှိုခေါက်ဆွဲ', category_name: 'Main Course', price: 22000, price_usd: 7.5, is_popular: false, is_published: true, description: 'Handmade fresh pasta with wild forest mushrooms, black truffle paste, and aged parmesan.' },
+    { name: 'Braised New Zealand Lamb Shank', name_mm: 'သိုးသားစွပ်ပြုတ်ဟင်း', category_name: 'Main Course', price: 48000, price_usd: 16.5, is_popular: false, is_published: true, description: 'Slow-cooked lamb shank in rosemary red wine sauce with creamy polenta.' },
+    { name: 'French Duck Confit', name_mm: 'ဘဲပေါင်ကြော်မွှေး', category_name: 'Main Course', price: 34000, price_usd: 11.5, is_popular: false, is_published: true, description: 'Crispy-skinned cured duck leg served with roasted baby potatoes and orange glaze.' },
+    { name: 'Burmese Golden Pork Belly Curry', name_mm: 'ရွှေဖရုံသီးဝက်သားဟင်း', category_name: 'Main Course', price: 18000, price_usd: 6.0, is_popular: false, is_published: true, description: 'Tender pork belly simmered with golden sweet pumpkin, garlic, and Burmese aromatic spices.' },
+    { name: 'Pad Thai Goong (Jumbo Prawn)', name_mm: 'ပဒ်ထိုင်းခေါက်ဆွဲကြော်', category_name: 'Main Course', price: 20000, price_usd: 7.0, is_popular: false, is_published: true, description: 'Classic stir-fried rice noodles with tamarind sauce, tofu, eggs, and grilled jumbo prawns.' },
+    { name: 'Black Angus Bacon Burger', name_mm: 'အမဲသားဘာဂါ', category_name: 'Main Course', price: 24000, price_usd: 8.0, is_popular: false, is_published: true, description: '200g prime Angus beef patty with smoked bacon, aged cheddar, and brioche bun.' },
+    { name: 'Chicken Tikka Masala with Naan', name_mm: 'ကြက်သားမာဆလာဟင်း', category_name: 'Main Course', price: 19000, price_usd: 6.5, is_popular: false, is_published: true, description: 'Tandoori spiced chicken chunks in creamy tomato gravy served with garlic butter naan.' },
+    { name: 'Spicy Seafood Tom Yum Fried Rice', name_mm: 'တုံယမ်းထမင်းကြော်', category_name: 'Main Course', price: 18500, price_usd: 6.5, is_popular: false, is_published: true, description: 'Wok-charred Jasmine rice infused with spicy Tom Yum paste, calamari, and prawns.' },
+    { name: 'Pan-Seared Salmon with Asparagus', name_mm: 'ဆယ်လ်မွန်ငါးကင်', category_name: 'Main Course', price: 38000, price_usd: 13.0, is_popular: false, is_published: true, description: 'Crispy skin salmon fillet with lemon hollandaise and grilled asparagus.' },
+    { name: 'Grilled Kurobuta Pork Chop', name_mm: 'ကူရိုဘူတာဝက်သားကင်', category_name: 'Main Course', price: 32000, price_usd: 11.0, is_popular: false, is_published: true, description: 'Juicy Japanese black pork chop with apple compote and honey mustard sauce.' },
+    { name: 'Wild Mushroom Truffle Risotto', name_mm: 'မှိုရီဆိုတိုထမင်း', category_name: 'Main Course', price: 25000, price_usd: 8.5, is_popular: false, is_published: true, description: 'Creamy carnaroli rice with porcini mushrooms, pecorino cheese, and truffle aroma.' },
+    { name: 'Royal Mohinga Special Set', name_mm: 'နန်းတွင်းမုန့်ဟင်းခါး', category_name: 'Main Course', price: 12000, price_usd: 4.0, is_popular: false, is_published: true, description: 'Authentic rich catfish broth with rice noodles, crispy fritters, and boiled duck egg.' },
+    { name: 'Japanese Crispy Chicken Katsu Curry', name_mm: 'ဂျပန်ကြက်သားကာရီ', category_name: 'Main Course', price: 21000, price_usd: 7.0, is_popular: false, is_published: true, description: 'Panko-breaded chicken cutlet with rich Japanese curry sauce over steamed rice.' },
 
     // Dessert (8 items)
-    { name: 'Molten Dark Chocolate Lava Cake', name_mm: 'ချောကလက်လာဗာကိတ်', category_name: 'Dessert', price: 14000, price_usd: 5.0, duration_min: 30, is_popular: true, is_published: true, description: 'Warm Valrhona chocolate cake with molten center and Madagascar vanilla ice cream.' },
-    { name: 'Traditional Shwe Yin Aye', name_mm: 'ရွှေရင်အေး', category_name: 'Dessert', price: 6500, price_usd: 2.2, duration_min: 20, is_popular: false, is_published: true, description: 'Chilled coconut milk dessert with sago pearls, agar jelly, sticky rice, and white bread.' },
-    { name: 'Mango Sticky Rice with Coconut Cream', name_mm: 'သရက်သီးကောက်ညှင်း', category_name: 'Dessert', price: 9500, price_usd: 3.2, duration_min: 25, is_popular: true, is_published: true, description: 'Sweet Sein Ta Lone mango slices over warm pandan coconut sticky rice.' },
-    { name: 'Classic Italian Tiramisu', name_mm: 'တီရာမီစူး', category_name: 'Dessert', price: 13000, price_usd: 4.5, duration_min: 25, is_popular: false, is_published: true, description: 'Espresso-soaked savoiardi ladyfingers layered with mascarpone cream.' },
-    { name: 'Matcha Green Tea Panna Cotta', name_mm: 'လက်ဖက်စိမ်းပန်နာကော့တာ', category_name: 'Dessert', price: 11000, price_usd: 3.8, duration_min: 20, is_popular: false, is_published: true, description: 'Silky Kyoto matcha pudding topped with sweet red bean paste.' },
-    { name: 'Vanilla Bean Crème Brûlée', name_mm: 'ခရင်မ်ဘရူလီ', category_name: 'Dessert', price: 12500, price_usd: 4.2, duration_min: 25, is_popular: false, is_published: true, description: 'Rich custard base topped with a contrasting layer of hardened caramelized sugar.' },
-    { name: 'Artisan Coconut Gelato in Shell', name_mm: 'အုန်းသီးရေခဲမုန့်', category_name: 'Dessert', price: 8500, price_usd: 3.0, duration_min: 20, is_popular: false, is_published: true, description: 'Handcrafted fresh coconut gelato served in a halved coconut husk with toasted nuts.' },
-    { name: 'New York Baked Cheesecake', name_mm: 'ချိစ်ကိတ်', category_name: 'Dessert', price: 13500, price_usd: 4.5, duration_min: 25, is_popular: false, is_published: true, description: 'Dense and creamy cheesecake on a buttery graham cracker crust with berry coulis.' },
+    { name: 'Molten Dark Chocolate Lava Cake', name_mm: 'ချောကလက်လာဗာကိတ်', category_name: 'Dessert', price: 14000, price_usd: 5.0, is_popular: true, is_published: true, description: 'Warm Valrhona chocolate cake with molten center and Madagascar vanilla ice cream.' },
+    { name: 'Traditional Shwe Yin Aye', name_mm: 'ရွှေရင်အေး', category_name: 'Dessert', price: 6500, price_usd: 2.2, is_popular: false, is_published: true, description: 'Chilled coconut milk dessert with sago pearls, agar jelly, sticky rice, and white bread.' },
+    { name: 'Mango Sticky Rice with Coconut Cream', name_mm: 'သရက်သီးကောက်ညှင်း', category_name: 'Dessert', price: 9500, price_usd: 3.2, is_popular: true, is_published: true, description: 'Sweet Sein Ta Lone mango slices over warm pandan coconut sticky rice.' },
+    { name: 'Classic Italian Tiramisu', name_mm: 'တီရာမီစူး', category_name: 'Dessert', price: 13000, price_usd: 4.5, is_popular: false, is_published: true, description: 'Espresso-soaked savoiardi ladyfingers layered with mascarpone cream.' },
+    { name: 'Matcha Green Tea Panna Cotta', name_mm: 'လက်ဖက်စိမ်းပန်နာကော့တာ', category_name: 'Dessert', price: 11000, price_usd: 3.8, is_popular: false, is_published: true, description: 'Silky Kyoto matcha pudding topped with sweet red bean paste.' },
+    { name: 'Vanilla Bean Crème Brûlée', name_mm: 'ခရင်မ်ဘရူလီ', category_name: 'Dessert', price: 12500, price_usd: 4.2, is_popular: false, is_published: true, description: 'Rich custard base topped with a contrasting layer of hardened caramelized sugar.' },
+    { name: 'Artisan Coconut Gelato in Shell', name_mm: 'အုန်းသီးရေခဲမုန့်', category_name: 'Dessert', price: 8500, price_usd: 3.0, is_popular: false, is_published: true, description: 'Handcrafted fresh coconut gelato served in a halved coconut husk with toasted nuts.' },
+    { name: 'New York Baked Cheesecake', name_mm: 'ချိစ်ကိတ်', category_name: 'Dessert', price: 13500, price_usd: 4.5, is_popular: false, is_published: true, description: 'Dense and creamy cheesecake on a buttery graham cracker crust with berry coulis.' },
 
     // Drinks (13 items)
-    { name: 'Signature Passionfruit Mojito', name_mm: 'မိုဟီတိုဖျော်ရည်', category_name: 'Drinks', price: 12000, price_usd: 4.0, duration_min: 15, is_popular: true, is_published: true, description: 'Fresh passionfruit pulp, fresh mint leaves, lime juice, brown sugar, and sparkling soda.' },
-    { name: 'Burbrit Local Craft IPA Draft', name_mm: 'ဒေသထွက်ဘီယာ', category_name: 'Drinks', price: 9500, price_usd: 3.2, duration_min: 15, is_popular: false, is_published: true, description: 'Pint of local Yangon microbrewery craft Indian Pale Ale with floral citrus notes.' },
-    { name: 'Fresh Young Inya Coconut', name_mm: 'လတ်ဆတ်သောအုန်းရည်', category_name: 'Drinks', price: 6000, price_usd: 2.0, duration_min: 15, is_popular: false, is_published: true, description: 'Whole chilled young green coconut served with straw and spoon.' },
-    { name: 'Iced Tamarind Mint Cooler', name_mm: 'မန်ကျည်းရည်အေး', category_name: 'Drinks', price: 5500, price_usd: 1.8, duration_min: 15, is_popular: false, is_published: true, description: 'Refreshing sweet and tangy tamarind nectar with muddled garden mint.' },
-    { name: 'Sauvignon Blanc (Glass)', name_mm: 'ဝိုင်ဖြူ', category_name: 'Drinks', price: 16000, price_usd: 5.5, duration_min: 15, is_popular: false, is_published: true, description: 'Crisp New Zealand white wine with green apple and citrus flavors.' },
-    { name: 'Cabernet Sauvignon (Glass)', name_mm: 'ဝိုင်နီ', category_name: 'Drinks', price: 17500, price_usd: 6.0, duration_min: 15, is_popular: false, is_published: true, description: 'Full-bodied Australian red wine with blackberry notes and subtle oak tannins.' },
-    { name: 'Double Shot Espresso', name_mm: 'အက်စ်ပရက်ဆိုကော်ဖီ', category_name: 'Drinks', price: 4500, price_usd: 1.5, duration_min: 15, is_popular: false, is_published: true, description: 'Rich extract of roasted Shan State Arabica beans with crema.' },
-    { name: 'Cold Brew Nitro Americano', name_mm: 'အမေရိကာနိုအေး', category_name: 'Drinks', price: 6500, price_usd: 2.2, duration_min: 15, is_popular: false, is_published: true, description: '18-hour cold steeped single-origin coffee infused with micro nitrogen bubbles.' },
-    { name: 'Authentic Cha Yen Thai Milk Tea', name_mm: 'ထိုင်းလက်ဖက်ရည်အေး', category_name: 'Drinks', price: 5000, price_usd: 1.7, duration_min: 15, is_popular: false, is_published: true, description: 'Brewed Ceylon black tea infused with star anise, cardamom, and sweet condensed milk.' },
-    { name: 'San Pellegrino Sparkling Water (500ml)', name_mm: 'ဓာတ်သတ္တုရေ', category_name: 'Drinks', price: 7500, price_usd: 2.5, duration_min: 15, is_popular: false, is_published: true, description: 'Chilled Italian sparkling mineral water with fresh lemon wedge.' },
-    { name: 'Fresh Burmese Lime Soda', name_mm: 'သံပရာဆိုဒါ', category_name: 'Drinks', price: 4500, price_usd: 1.5, duration_min: 15, is_popular: false, is_published: true, description: 'Freshly squeezed local green lime juice with rock salt syrup and bubbly soda.' },
-    { name: 'Wild Honey Lemonade', name_mm: 'ပျားရည်သံပရာရည်', category_name: 'Drinks', price: 5500, price_usd: 1.8, duration_min: 15, is_popular: false, is_published: true, description: 'Natural forest honey with fresh lemon juice and crushed ice.' },
-    { name: 'Warm Lemongrass Ginger Tea', name_mm: 'စပါးလင်ဂျင်းလက်ဖက်ရည်', category_name: 'Drinks', price: 4000, price_usd: 1.4, duration_min: 15, is_popular: false, is_published: true, description: 'Steeped fresh lemongrass stalk with spicy ginger root and palm sugar.' }
+    { name: 'Signature Passionfruit Mojito', name_mm: 'မိုဟီတိုဖျော်ရည်', category_name: 'Drinks', price: 12000, price_usd: 4.0, is_popular: true, is_published: true, description: 'Fresh passionfruit pulp, fresh mint leaves, lime juice, brown sugar, and sparkling soda.' },
+    { name: 'Burbrit Local Craft IPA Draft', name_mm: 'ဒေသထွက်ဘီယာ', category_name: 'Drinks', price: 9500, price_usd: 3.2, is_popular: false, is_published: true, description: 'Pint of local Yangon microbrewery craft Indian Pale Ale with floral citrus notes.' },
+    { name: 'Fresh Young Inya Coconut', name_mm: 'လတ်ဆတ်သောအုန်းရည်', category_name: 'Drinks', price: 6000, price_usd: 2.0, is_popular: false, is_published: true, description: 'Whole chilled young green coconut served with straw and spoon.' },
+    { name: 'Iced Tamarind Mint Cooler', name_mm: 'မန်ကျည်းရည်အေး', category_name: 'Drinks', price: 5500, price_usd: 1.8, is_popular: false, is_published: true, description: 'Refreshing sweet and tangy tamarind nectar with muddled garden mint.' },
+    { name: 'Sauvignon Blanc (Glass)', name_mm: 'ဝိုင်ဖြူ', category_name: 'Drinks', price: 16000, price_usd: 5.5, is_popular: false, is_published: true, description: 'Crisp New Zealand white wine with green apple and citrus flavors.' },
+    { name: 'Cabernet Sauvignon (Glass)', name_mm: 'ဝိုင်နီ', category_name: 'Drinks', price: 17500, price_usd: 6.0, is_popular: false, is_published: true, description: 'Full-bodied Australian red wine with blackberry notes and subtle oak tannins.' },
+    { name: 'Double Shot Espresso', name_mm: 'အက်စ်ပရက်ဆိုကော်ဖီ', category_name: 'Drinks', price: 4500, price_usd: 1.5, is_popular: false, is_published: true, description: 'Rich extract of roasted Shan State Arabica beans with crema.' },
+    { name: 'Cold Brew Nitro Americano', name_mm: 'အမေရိကာနိုအေး', category_name: 'Drinks', price: 6500, price_usd: 2.2, is_popular: false, is_published: true, description: '18-hour cold steeped single-origin coffee infused with micro nitrogen bubbles.' },
+    { name: 'Authentic Cha Yen Thai Milk Tea', name_mm: 'ထိုင်းလက်ဖက်ရည်အေး', category_name: 'Drinks', price: 5000, price_usd: 1.7, is_popular: false, is_published: true, description: 'Brewed Ceylon black tea infused with star anise, cardamom, and sweet condensed milk.' },
+    { name: 'San Pellegrino Sparkling Water (500ml)', name_mm: 'ဓာတ်သတ္တုရေ', category_name: 'Drinks', price: 7500, price_usd: 2.5, is_popular: false, is_published: true, description: 'Chilled Italian sparkling mineral water with fresh lemon wedge.' },
+    { name: 'Fresh Burmese Lime Soda', name_mm: 'သံပရာဆိုဒါ', category_name: 'Drinks', price: 4500, price_usd: 1.5, is_popular: false, is_published: true, description: 'Freshly squeezed local green lime juice with rock salt syrup and bubbly soda.' },
+    { name: 'Wild Honey Lemonade', name_mm: 'ပျားရည်သံပရာရည်', category_name: 'Drinks', price: 5500, price_usd: 1.8, is_popular: false, is_published: true, description: 'Natural forest honey with fresh lemon juice and crushed ice.' },
+    { name: 'Warm Lemongrass Ginger Tea', name_mm: 'စပါးလင်ဂျင်းလက်ဖက်ရည်', category_name: 'Drinks', price: 4000, price_usd: 1.4, is_popular: false, is_published: true, description: 'Steeped fresh lemongrass stalk with spicy ginger root and palm sugar.' }
   ];
 
   function initData(rest) {
     if (initialized) return;
-    menuList = (rest.menuItems && rest.menuItems.length >= 10) ? [...rest.menuItems] : [...DEFAULT_MENU_ITEMS];
+    menuList = Array.isArray(rest.menuItems) ? [...rest.menuItems] : [...DEFAULT_MENU_ITEMS];
 
     // Ensure all items have default appetizing photos
     menuList.forEach(item => {
@@ -345,6 +345,18 @@ const ScreenS07 = (() => {
   }
 
   function renderCategoriesAccordionHtml(filteredMenuList, isStaff) {
+    if (menuList.length === 0) {
+      return `
+        <div style="background:var(--color-surface); border:1px dashed var(--color-outline-variant); border-radius:var(--radius-md); padding:28px 20px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:8px;">
+          <span style="width:40px; height:40px; border-radius:var(--radius-full); background:var(--color-surface-container-low); color:var(--color-on-surface-variant); display:inline-flex; align-items:center; justify-content:center;">
+            ${Components.icon('utensils', 18)}
+          </span>
+          <div style="font-size:14px; font-weight:700; color:var(--color-on-surface);">${I18n.t('s07_menu_empty_title')}</div>
+          <div style="font-size:12.5px; color:var(--color-on-surface-variant); max-width:460px; line-height:1.55;">${I18n.t('s07_menu_empty_desc')}</div>
+        </div>
+      `;
+    }
+
     if (!isGroupedByCategory) {
       return `
         <div style="background:var(--color-surface); border:1px solid var(--color-outline-variant); border-radius:var(--radius-md); max-height:400px; overflow-y:auto;">
@@ -984,14 +996,19 @@ const ScreenS07 = (() => {
         <div style="display:flex; flex-direction:column; gap:16px;">
           <!-- Top Header -->
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
-            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-              <h3 style="font-size:17px; font-weight:700; color:var(--color-on-surface); margin:0;">
-                ${I18n.t('s07_menu_catalog_title')}
-              </h3>
-              <span style="font-size:12px; font-weight:600; padding:3px 10px; border-radius:var(--radius-full); background:${isLimitReached ? 'var(--color-error-container)' : 'var(--color-surface-dim)'}; color:${isLimitReached ? 'var(--color-on-error-container)' : 'var(--color-on-surface-variant)'}; border:1px solid ${isLimitReached ? 'var(--color-reservation-status-cancelled-border)' : 'var(--color-outline-variant)'}; display:inline-flex; align-items:center; gap:5px;">
-                ${isLimitReached ? Components.icon('alertCircle', 13) : ''}
-                ${I18n.t('s07_menu_items_count', { count: menuList.length, max: maxMenus })}
-              </span>
+            <div style="display:flex; flex-direction:column; gap:4px;">
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <h3 style="font-size:17px; font-weight:700; color:var(--color-on-surface); margin:0;">
+                  ${I18n.t('s07_menu_catalog_title')}
+                </h3>
+                <span style="font-size:12px; font-weight:600; padding:3px 10px; border-radius:var(--radius-full); background:${isLimitReached ? 'var(--color-error-container)' : 'var(--color-surface-dim)'}; color:${isLimitReached ? 'var(--color-on-error-container)' : 'var(--color-on-surface-variant)'}; border:1px solid ${isLimitReached ? 'var(--color-reservation-status-cancelled-border)' : 'var(--color-outline-variant)'}; display:inline-flex; align-items:center; gap:5px;">
+                  ${isLimitReached ? Components.icon('alertCircle', 13) : ''}
+                  ${I18n.t('s07_menu_items_count', { count: menuList.length, max: maxMenus })}
+                </span>
+              </div>
+              <p style="font-size:12px; color:var(--color-on-surface-variant); margin:0; line-height:1.5;">
+                ${I18n.t('s07_menu_catalog_hint')}
+              </p>
             </div>
             <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
               <!-- Search Input -->
@@ -1056,7 +1073,7 @@ const ScreenS07 = (() => {
               </div>
             </div>
             <label class="booking-toggle-switch" title="${I18n.t('s07_auto_confirm_toggle_title')}" style="margin:0; flex-shrink:0;">
-              <input type="checkbox" id="shop-auto-confirm" ${isAutoConfirm ? 'checked' : ''} ${isStaff ? 'disabled' : ''}>
+              <input type="checkbox" id="shop-auto-confirm" ${isAutoConfirm ? 'checked' : ''} ${isStaff ? 'disabled' : ''} onchange="ScreenS07.updateSimulators()">
               <span class="booking-toggle-slider"></span>
             </label>
           </div>
@@ -2646,6 +2663,8 @@ const ScreenS07 = (() => {
   function togglePublishMenu(idx) {
     if (menuList[idx]) {
       menuList[idx].is_published = !menuList[idx].is_published;
+      if (MockData.restaurants[0]) MockData.restaurants[0].menuItems = [...menuList];
+      updateSimulators();
       render();
     }
   }
@@ -2710,8 +2729,10 @@ const ScreenS07 = (() => {
   function toggleItemAvailability(idx) {
     if (menuList[idx]) {
       menuList[idx].is_published = !menuList[idx].is_published;
+      if (MockData.restaurants[0]) MockData.restaurants[0].menuItems = [...menuList];
       const statusText = menuList[idx].is_published ? I18n.t('s07_toast_avail_in_stock') : I18n.t('s07_toast_avail_sold_out');
       showToast('info', I18n.t('s07_toast_avail_updated'), I18n.t('s07_toast_avail_desc', { name: menuList[idx].name, status: statusText }));
+      updateSimulators();
       const container = document.getElementById('s05-categories-accordion');
       if (container) {
         const auth = (typeof Router !== 'undefined' && typeof Router.getAuth === 'function') ? Router.getAuth() : { role: 'shop_owner' };
@@ -2830,7 +2851,6 @@ const ScreenS07 = (() => {
       name: '',
       name_mm: '',
       category: activeCategory,
-      duration: 60,
       price: '',
       desc: '',
       popular: false,
@@ -2849,7 +2869,6 @@ const ScreenS07 = (() => {
       name: item.name || '',
       name_mm: item.name_mm || '',
       category: item.category_name || 'Seafood',
-      duration: item.duration_min || 60,
       price: item.price || '',
       desc: item.description || '',
       popular: !!item.is_popular,
@@ -2902,16 +2921,7 @@ const ScreenS07 = (() => {
               </div>
             </div>
 
-            <!-- Expected Dining Duration (BD §3.19 ③) -->
-            <div>
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
-                <label class="form-label mb-0" style="font-size:12px; font-weight:600; color:var(--color-on-surface); margin:0;">${I18n.t('s07_menu_duration_label')} <span class="required" style="color:var(--color-error);">*</span></label>
-                <span style="font-size:11px; color:var(--color-on-surface-variant);">${I18n.t('s07_menu_duration_hint')}</span>
-              </div>
-              <input type="number" class="form-input" id="menu-item-duration" value="${data.duration || 60}" placeholder="60" min="30" max="480" step="15" style="height:36px; border-radius:var(--radius-sm); width:100%; font-size:13px; border:1px solid var(--color-surface-container-highest); padding:0 12px; box-sizing:border-box;">
-            </div>
-
-            <!-- Menu Item Photo Field -->
+            <!-- Menu Item Photo Field (Showcase for U-05; duration_min removed per BIZ-13) -->
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
                 <label class="form-label mb-0" style="font-size:12px; font-weight:600; color:var(--color-on-surface); margin:0;">${I18n.t('s07_menu_photo_opt_label')}</label>
@@ -2955,8 +2965,6 @@ const ScreenS07 = (() => {
     const category = document.getElementById('menu-item-category').value;
     const desc = document.getElementById('menu-item-desc').value.trim();
     const price = document.getElementById('menu-item-price').value.trim();
-    const durationEl = document.getElementById('menu-item-duration');
-    const rawDuration = durationEl ? parseInt(durationEl.value, 10) : 60;
     const isPopular = document.getElementById('menu-item-popular').checked;
     const isPublished = document.getElementById('menu-item-published').checked;
 
@@ -2964,12 +2972,6 @@ const ScreenS07 = (() => {
       showToast('error', I18n.t('s07_toast_validation_error'), I18n.t('s07_toast_menu_req'));
       return;
     }
-
-    if (isNaN(rawDuration) || rawDuration < 30 || rawDuration > 480) {
-      showToast('error', I18n.t('s07_toast_validation_error'), I18n.t('s07_toast_duration_err'));
-      return;
-    }
-    const durationNum = rawDuration;
 
     const priceNum = parseInt(price, 10);
 
@@ -2979,7 +2981,6 @@ const ScreenS07 = (() => {
       category_name: category,
       description: desc,
       price: priceNum,
-      duration_min: durationNum,
       is_popular: isPopular,
       is_published: isPublished,
       photo_url: tempModalMenuPhoto || ''
@@ -3003,18 +3004,16 @@ const ScreenS07 = (() => {
       showToast('success', I18n.t('s07_toast_created'), I18n.t('s07_toast_menu_created_desc', { name, category: getCategoryLabel(category) }));
     }
 
+    if (MockData.restaurants[0]) MockData.restaurants[0].menuItems = [...menuList];
     const modal = document.getElementById('add-menu-modal');
     if (modal) modal.remove();
     editingMenuItemIndex = null;
     tempModalMenuPhoto = '';
+    updateSimulators();
     render();
   }
 
   async function deleteMenuItem(idx) {
-    if (menuList.length <= 1) {
-      showToast('error', I18n.t('s07_toast_validation_error'), I18n.t('s07_toast_menu_min'));
-      return;
-    }
     const item = menuList[idx];
     const itemName = item?.name || 'this menu item';
     if (typeof Components !== 'undefined' && typeof Components.confirm === 'function') {
@@ -3028,7 +3027,9 @@ const ScreenS07 = (() => {
       if (!confirmed) return;
     }
     menuList.splice(idx, 1);
+    if (MockData.restaurants[0]) MockData.restaurants[0].menuItems = [...menuList];
     showToast('success', I18n.t('s07_toast_deleted'), I18n.t('s07_toast_deleted_desc', { name: itemName }));
+    updateSimulators();
     render();
   }
 
@@ -3130,30 +3131,19 @@ const ScreenS07 = (() => {
       (uploadedPhotos && uploadedPhotos[2]?.url) || Paths.image('about_banner.png')
     ];
 
-    // Real Menu Items (with authentic real food dish photography)
-    const signatureDishes = [
-      {
-        name: (menuList && menuList[0]?.name) || 'Grilled Rock Lobster',
-        category: (menuList && menuList[0]?.category_name) || 'Seafood',
-        price: (menuList && menuList[0]?.price) ? Number(menuList[0].price).toLocaleString() + ' MMK' : '45,000 MMK',
-        photo: (menuList && menuList[0]?.photo_url) || Paths.image('menu_item_1.png'),
-        desc: 'Charred rock lobster, garlic herb butter, grilled wild asparagus'
-      },
-      {
-        name: (menuList && menuList[1]?.name) || 'Wagyu Ribeye Steak',
-        category: (menuList && menuList[1]?.category_name) || 'Main Course',
-        price: (menuList && menuList[1]?.price) ? Number(menuList[1].price).toLocaleString() + ' MMK' : '75,000 MMK',
-        photo: (menuList && menuList[1]?.photo_url) || Paths.image('menu_item_2.png'),
-        desc: 'A5 Miyazaki Wagyu, truffle glaze, velvety potato purée'
-      },
-      {
-        name: (menuList && menuList[2]?.name) || 'Chef Signature Salmon Tartare',
-        category: (menuList && menuList[2]?.category_name) || 'Seafood',
-        price: (menuList && menuList[2]?.price) ? Number(menuList[2].price).toLocaleString() + ' MMK' : '38,000 MMK',
-        photo: (menuList && menuList[2]?.photo_url) || Paths.image('cuisines/seafood.jpg'),
-        desc: 'Norwegian salmon, avocado carpaccio, citrus ponzu pearls'
-      }
-    ];
+    // Published Menu Items for U-05 showcase (hidden when 0 published items per BIZ-13)
+    const publishedMenus = (menuList || []).filter(item => item && item.is_published !== false);
+    const signatureDishes = publishedMenus.slice(0, 3).map(item => ({
+      name: item.name || '',
+      category: item.category_name || '',
+      price: item.price !== undefined && item.price !== '' ? Number(item.price).toLocaleString() + ' MMK' : '',
+      photo: item.photo_url || Paths.image('menu_item_1.png'),
+      desc: item.description || ''
+    }));
+    const autoConfirmInput = document.getElementById('shop-auto-confirm');
+    const previewAutoConfirm = autoConfirmInput
+      ? !!autoConfirmInput.checked
+      : (MockData.restaurants[0]?.auto_confirm !== undefined ? !!MockData.restaurants[0].auto_confirm : true);
 
     if (mobilePreviewMode === 'u01') {
       const today = new Date();
@@ -3185,8 +3175,8 @@ const ScreenS07 = (() => {
               <div style="font-size:9.5px; color:var(--color-on-surface-variant);">${I18n.t('s07_sim_table_booking')}</div>
             </div>
           </div>
-          <span style="font-size:9.5px; font-weight:700; color:var(--color-on-success-container); background:var(--color-success-container); border:1px solid var(--color-success-container); padding:2px 6px; border-radius:var(--radius-full); display:inline-flex; align-items:center; gap:3px;">
-            <span style="width:5px; height:5px; border-radius:50%; background:var(--color-success);"></span>${I18n.t('s07_sim_instant')}
+          <span style="font-size:9.5px; font-weight:700; color:${previewAutoConfirm ? 'var(--color-on-success-container)' : 'var(--color-on-warning-container)'}; background:${previewAutoConfirm ? 'var(--color-success-container)' : 'var(--color-warning-container)'}; border:1px solid ${previewAutoConfirm ? 'var(--color-success-container)' : 'var(--color-warning)'}; padding:2px 6px; border-radius:var(--radius-full); display:inline-flex; align-items:center; gap:3px;">
+            <span style="width:5px; height:5px; border-radius:50%; background:${previewAutoConfirm ? 'var(--color-success)' : 'var(--color-warning)'};"></span>${previewAutoConfirm ? I18n.t('s07_sim_instant') : I18n.t('s07_sim_pending_review')}
           </span>
         </div>
 
@@ -3375,7 +3365,8 @@ const ScreenS07 = (() => {
         </div>
       </div>
 
-      <!-- Signature Popular Dishes with Real Pictures -->
+      <!-- Signature Popular Dishes (Hidden when 0 published menus exist per BIZ-13) -->
+      ${signatureDishes.length > 0 ? `
       <div style="padding:6px 12px 12px 12px; display:flex; flex-direction:column; gap:7px;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span style="font-size:10.5px; font-weight:700; color:var(--color-on-surface-variant);">${I18n.t('s07_sim_signature_dishes')}</span>
@@ -3397,6 +3388,7 @@ const ScreenS07 = (() => {
           `).join('')}
         </div>
       </div>
+      ` : ''}
 
       <!-- Key Amenities Row -->
       <div style="padding:0 12px 12px 12px;">
@@ -3901,9 +3893,9 @@ const ScreenS07 = (() => {
           <div>Active Role: <strong>${role === 'shop_owner' ? 'Store Owner (Full Edit)' : '<span style="color:var(--color-account-status-remanded);font-weight:700;">Store Staff (Locked)</span>'}</strong></div>
           <div>Shop Status: <strong style="color:var(--color-on-surface);text-transform:capitalize;">${status}</strong></div>
           <div>Active Tab: <strong style="text-transform:capitalize;">${currentTab || 'profile'}</strong></div>
-          <div>Public Contact Phone: <strong>${hasPublicPhone ? '<span style="color:var(--color-on-success-container);font-weight:700;">Configured</span>' : '<span style="color:var(--color-error);font-weight:700;">Required (§3.19)</span>'}</strong></div>
+          <div>Public Contact Phone: <strong>${hasPublicPhone ? '<span style="color:var(--color-on-success-container);font-weight:700;">Configured</span>' : '<span style="color:var(--color-error);font-weight:700;">Required</span>'}</strong></div>
           <div>Location Coordinates: <strong>${coords}</strong></div>
-          <div>Network Mode: <strong>${isOff ? '<span style="display:inline-flex;align-items:center;gap:4px;color:var(--color-network-status-offline);"><span style="width:7px;height:7px;border-radius:50%;background:var(--color-network-status-offline);display:inline-block;"></span> Offline (Local Queue)</span>' : '<span style="display:inline-flex;align-items:center;gap:4px;color:var(--color-network-status-online);"><span style="width:7px;height:7px;border-radius:50%;background:var(--color-network-status-online);display:inline-block;"></span> Online (Realtime Sync)</span>'}</strong></div>
+          <div>Network Mode: <strong>${isOff ? '<span style="display:inline-flex;align-items:center;gap:4px;color:var(--color-network-status-offline);"><span style="width:7px;height:7px;border-radius:50%;background:var(--color-network-status-offline);display:inline-block;"></span> Offline (Local Queue)</span>' : '<span style="display:inline-flex;align-items:center;gap:4px;color:var(--color-network-status-online);"><span style="width:7px;height:7px;border-radius:50%;background:var(--color-network-status-online);display:inline-block;"></span> Online (SSE Sync)</span>'}</strong></div>
         </div>
       `;
     }
@@ -3975,10 +3967,11 @@ const ScreenS07 = (() => {
     rest.phoneList = [...phoneList];
     rest.phones = [...phoneList];
 
-    // Persist Brand Settings (shops.logo_url, shops.cover_image_url, shops.brand_color)
+    // Persist Brand Settings & Menus (shops.logo_url, shops.cover_image_url, shops.brand_color, menus)
     rest.logo_url = brandLogoUrl;
     rest.cover_image_url = brandCoverUrl;
     rest.brand_color = brandColor;
+    rest.menuItems = [...menuList];
 
     // Persist to operation_logs (BD §3.19 Line 967, DB §3.26)
     if (typeof MockData !== 'undefined' && Array.isArray(MockData.auditLogs)) {
