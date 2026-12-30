@@ -26,18 +26,15 @@ const ScreenS01 = (() => {
     });
   }
 
-  // Gatekeepers for "Start Publishing"
+  // Gatekeepers for "Start Publishing" (BD §3.27.1: Business Hours + Active Tables)
   let gateHours = true;
   let gateTables = true;
-  let gateMenu = true;
-    try {
+  try {
     const savedHours = localStorage.getItem('s01_gate_hours');
     if (savedHours !== null) gateHours = savedHours === 'true';
     const savedTables = localStorage.getItem('s01_gate_tables');
     if (savedTables !== null) gateTables = savedTables === 'true';
-    const savedMenu = localStorage.getItem('s01_gate_menu');
-    if (savedMenu !== null) gateMenu = savedMenu === 'true';
-      } catch (e) {}
+  } catch (e) {}
 
   // Dynamic simulated business date (from MockData.Clock)
   function getActiveDate() {
@@ -95,8 +92,7 @@ const ScreenS01 = (() => {
       activeDate: getActiveDate(),
       gateHours,
       gateTables,
-      gateMenu,
-            isLiveStreamActive: getLiveStreamActive(),
+      isLiveStreamActive: getLiveStreamActive(),
       lastUpdated: s01LastUpdated,
       isStale,
       s01ForceStale,
@@ -109,12 +105,10 @@ const ScreenS01 = (() => {
     const isReady = Boolean(val);
     if (gate === 'hours') gateHours = isReady;
     if (gate === 'tables') gateTables = isReady;
-    if (gate === 'menu') gateMenu = isReady;
-        try {
+    try {
       localStorage.setItem('s01_gate_hours', gateHours);
       localStorage.setItem('s01_gate_tables', gateTables);
-      localStorage.setItem('s01_gate_menu', gateMenu);
-          } catch (e) {}
+    } catch (e) {}
   }
 
   function setGatekeeper(gate, val) {
@@ -147,7 +141,6 @@ const ScreenS01 = (() => {
     const missing = [];
     if (!gateHours) missing.push(t('sidebar_availability'));
     if (!gateTables) missing.push(t('sidebar_staff_tables'));
-    if (!gateMenu) missing.push(t('sidebar_shop_info'));
     
     if (missing.length === 0) return false;
 
@@ -434,7 +427,6 @@ const ScreenS01 = (() => {
       shopStatus,
       gateHours,
       gateTables,
-      gateMenu,
       actionCenterCleared: s01ActionCenterCleared,
       actionCenterOverride: s01ActionCenterOverride,
       forceStale: s01ForceStale,
@@ -471,7 +463,6 @@ const ScreenS01 = (() => {
           restoreEmptyBookingsScenario();
           gateHours = true;
           gateTables = true;
-          gateMenu = true;
           restoreActionTasks();
           changeShopStatus('active');
         },
@@ -517,18 +508,16 @@ const ScreenS01 = (() => {
         assert: () => observedBookingLinkPath === '/shop/booking-link'
       },
       {
-        label: 'Publishing requirements unmet state explains all three gates',
+        label: 'Publishing requirements unmet state explains both gates',
         apply: async () => {
           restoreEmptyBookingsScenario();
           s01ActionCenterCleared = false;
           s01ActionCenterOverride = null;
           gateHours = false;
           gateTables = false;
-          gateMenu = false;
           try {
             localStorage.setItem('s01_gate_hours', 'false');
             localStorage.setItem('s01_gate_tables', 'false');
-            localStorage.setItem('s01_gate_menu', 'false');
           } catch (e) {}
           changeShopStatus('approved');
           const originalAlert = Components.alert;
@@ -543,9 +532,9 @@ const ScreenS01 = (() => {
           }
         },
         assert: () => Boolean(document.querySelector('.s01-onboarding-hub')) &&
-          document.querySelectorAll('.s01-gate-card.is-pending').length === 3 &&
+          document.querySelectorAll('.s01-gate-card.is-pending').length === 2 &&
           Array.from(document.querySelectorAll('.s01-onboarding-hero button'))
-            .some((button) => button.disabled && button.textContent.includes(I18n.t('s01_steps_remaining', { count: 3 }))) &&
+            .some((button) => button.disabled && button.textContent.includes(I18n.t('s01_steps_remaining', { count: 2 }))) &&
           Boolean(observedPublishingAlert) &&
           observedPublishingAlert.type === 'warning' &&
           typeof observedPublishingAlert.message === 'string' &&
@@ -559,7 +548,7 @@ const ScreenS01 = (() => {
           ['en', 'mm', 'ja'].forEach((lang) => {
             I18n.setLang(lang);
             catalog[lang] = {
-              unmet: I18n.t('SHOP_PUBLISH_REQUIREMENTS_UNMET', { missing: 'Business Hours, Tables, Public Menu' }),
+              unmet: I18n.t('SHOP_PUBLISH_REQUIREMENTS_UNMET', { missing: 'Business Hours, Tables' }),
               confirm: I18n.t('msg_confirm_shop_publish'),
               updated: I18n.t('msg_system_last_updated', { datetime: '10/15 10:32' }),
               suspended: I18n.t('msg_system_shop_suspended', { reason: 'Compliance review' })
@@ -596,7 +585,6 @@ const ScreenS01 = (() => {
           changeUserRole('shop_owner');
           gateHours = true;
           gateTables = true;
-          gateMenu = true;
           changeShopStatus('approved');
           const originalConfirm = Components.confirm;
           Components.confirm = (options) => {
@@ -617,17 +605,15 @@ const ScreenS01 = (() => {
         apply: () => {
           gateHours = true;
           gateTables = true;
-          gateMenu = true;
           s01ActionCenterCleared = false;
           s01ActionCenterOverride = null;
           try {
             localStorage.setItem('s01_gate_hours', 'true');
             localStorage.setItem('s01_gate_tables', 'true');
-            localStorage.setItem('s01_gate_menu', 'true');
           } catch (e) {}
           changeShopStatus('approved');
         },
-        assert: () => document.querySelectorAll('.s01-gate-card.is-completed').length === 3 &&
+        assert: () => document.querySelectorAll('.s01-gate-card.is-completed').length === 2 &&
           Array.from(document.querySelectorAll('.s01-onboarding-hero button'))
             .some((button) => !button.disabled && button.textContent.includes(I18n.t('s01_start_accepting_bookings')))
       },
@@ -650,7 +636,6 @@ const ScreenS01 = (() => {
         apply: () => {
           gateHours = true;
           gateTables = true;
-          gateMenu = true;
           changeShopStatus('approved');
           changeUserRole('shop_staff');
         },
@@ -677,7 +662,6 @@ const ScreenS01 = (() => {
           responsiveEvidence.kpiCardCount = document.querySelectorAll('.s01-kpi-card').length;
           gateHours = true;
           gateTables = true;
-          gateMenu = true;
           changeShopStatus('approved');
           responsiveEvidence.hasMobileLaunch = Boolean(document.querySelector('.s01-mobile-sticky-launch'));
         },
@@ -724,7 +708,6 @@ const ScreenS01 = (() => {
       shopStatus = snapshot.shopStatus;
       gateHours = snapshot.gateHours;
       gateTables = snapshot.gateTables;
-      gateMenu = snapshot.gateMenu;
       s01ActionCenterCleared = snapshot.actionCenterCleared;
       s01ActionCenterOverride = snapshot.actionCenterOverride;
       s01ForceStale = snapshot.forceStale;
@@ -735,7 +718,6 @@ const ScreenS01 = (() => {
         localStorage.setItem('s01_shop_status', shopStatus);
         localStorage.setItem('s01_gate_hours', String(gateHours));
         localStorage.setItem('s01_gate_tables', String(gateTables));
-        localStorage.setItem('s01_gate_menu', String(gateMenu));
         if (snapshot.role === null) {
           localStorage.removeItem('shop_user_role');
         } else {
@@ -907,8 +889,6 @@ const ScreenS01 = (() => {
     const activeDate = ext.activeDate || ((typeof MockData !== 'undefined' && MockData.getBusinessDate) ? MockData.getBusinessDate() : '2026-07-20');
     const gateHours = ext.gateHours !== undefined ? ext.gateHours : true;
     const gateTables = ext.gateTables !== undefined ? ext.gateTables : true;
-    const gateMenu = ext.gateMenu !== undefined ? ext.gateMenu : true;
-    const gateStaff = ext.gateStaff !== undefined ? ext.gateStaff : true;
     const isLiveStreamActive = ext.isLiveStreamActive !== undefined ? ext.isLiveStreamActive : true;
     const actionCenterOverride = ext.actionCenterOverride || null;
     const lastUpdated = ext.lastUpdated || Date.now();
@@ -948,13 +928,30 @@ const ScreenS01 = (() => {
     s01PreviousBookingMap = new Map(todaysBookings.map(b => [b.id, b.status]));
 
     // --- 4 KPI metrics (§3.27, strictly supported data) ---
+    const sumGuests = list => list.reduce((sum, r) => sum + (Number(r.guests) || 0), 0);
     const bookingCount = todaysBookings.length;
-    const confirmedCount = todaysBookings.filter(r => r.status === 'confirmed').length;
-    const checkedInCount = todaysBookings.filter(r => r.status === 'checked_in').length;
-    const pendingApprovalCount = todaysBookings.filter(r => r.status === 'pending').length;
-    const completedCount = todaysBookings.filter(r => r.status === 'completed').length;
-    const cancelledCount = todaysBookings.filter(r => r.status === 'cancelled').length;
-    const noShowCount = todaysBookings.filter(r => r.status === 'no_show').length;
+    const totalPax = sumGuests(todaysBookings);
+
+    const checkedInBookings = todaysBookings.filter(r => r.status === 'checked_in');
+    const checkedInCount = checkedInBookings.length;
+    const checkedInPax = sumGuests(checkedInBookings);
+    const allActiveTables = (typeof MockData !== 'undefined' && Array.isArray(MockData.tables))
+      ? MockData.tables.filter(table => table.is_active !== false)
+      : [];
+    const totalActiveTables = allActiveTables.length;
+    const occupiedCheckedInTables = new Set(
+      checkedInBookings
+        .map(r => r.table)
+        .filter(tableName => tableName && tableName !== 'Auto' && tableName !== '—' && tableName !== 'Unassigned')
+    ).size;
+
+    const pendingBookings = todaysBookings.filter(r => r.status === 'pending');
+    const pendingApprovalCount = pendingBookings.length;
+    const pendingPax = sumGuests(pendingBookings);
+
+    const completedBookings = todaysBookings.filter(r => r.status === 'completed');
+    const completedCount = completedBookings.length;
+    const completedPax = sumGuests(completedBookings);
 
     // --- Live Diff Tracking & Dynamic Delta Computation for Subtle Micro-Interactions (§3.27) ---
     const rawBookingDelta = s01PreviousKpiMetrics !== null ? (bookingCount - s01PreviousKpiMetrics.bookingCount) : 0;
@@ -1142,8 +1139,8 @@ const ScreenS01 = (() => {
     let onboardingHubHtml = '';
 
     if (shopStatus === 'approved') {
-      const allGatesPassed = gateHours && gateTables && gateMenu;
-      const pendingGateCount = (!gateHours ? 1 : 0) + (!gateTables ? 1 : 0) + (!gateMenu ? 1 : 0);
+      const allGatesPassed = gateHours && gateTables;
+      const pendingGateCount = (!gateHours ? 1 : 0) + (!gateTables ? 1 : 0);
 
       onboardingHubHtml = `
         <section class="card s01-onboarding-hub" style="margin-bottom:24px; padding:20px 24px; border:1px solid var(--color-outline-variant); border-radius:var(--radius-lg, 12px); background:var(--color-surface-container-lowest);" aria-labelledby="s01-setup-guide-heading">
@@ -1202,23 +1199,6 @@ const ScreenS01 = (() => {
                 <p class="s01-gate-desc" style="font-size:12px; margin:0 0 8px 0; line-height:1.55;">${t("s01_gate_tables_desc")}</p>
                 <button type="button" class="btn btn-xs ${gateTables ? 'btn-outline' : 'btn-primary'}" onclick="Router.navigate('/shop/tables')">
                   ${gateTables ? t("s01_edit") : t("s01_register_tables")} →
-                </button>
-              </div>
-            </div>
-
-            <!-- Gate 3: Public Menu (S-07) -->
-            <div class="s01-gate-card ${gateMenu ? 'is-completed' : 'is-pending'}" style="padding:14px; border:1px solid var(--color-outline-variant); border-radius:var(--radius-md, 8px); display:flex; gap:12px; align-items:flex-start;">
-              <div class="s01-gate-icon-wrapper">
-                ${Components.icon(gateMenu ? 'checkCircle' : 'bookOpen', 20)}
-              </div>
-              <div style="flex:1;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                  <strong class="s01-gate-title" style="font-size:13px;">${t("s01_gate_menus")}</strong>
-                  <span class="badge ${gateMenu ? 'badge--success' : 'badge--warning'}" style="font-size:10px;">${gateMenu ? t("s01_menu_ready") : t("pending")}</span>
-                </div>
-                <p class="s01-gate-desc" style="font-size:12px; margin:0 0 8px 0; line-height:1.55;">${t("s01_gate_menus_desc")}</p>
-                <button type="button" class="btn btn-xs ${gateMenu ? 'btn-outline' : 'btn-primary'}" onclick="Router.navigate('/shop/shop-info?tab=menus')">
-                  ${gateMenu ? t("s01_edit") : t("s01_add_menu_item")} →
                 </button>
               </div>
             </div>
@@ -1477,7 +1457,7 @@ const ScreenS01 = (() => {
                   <span class="s01-kpi-card__value ${bookingCount === 0 ? 's01-kpi-card__value--zero' : ''}">${bookingCount}</span>
                   ${bookingDelta !== 0 ? `<span class="s01-kpi-delta-float">${bookingDelta > 0 ? '+' : ''}${bookingDelta}</span>` : ''}
                 </div>
-                <span class="s01-kpi-card__sublabel">${t("s01_kpi_sub_bookings", { confirmed: confirmedCount })}</span>
+                <span class="s01-kpi-card__sublabel">${t("s01_kpi_sub_bookings", { pax: totalPax })}</span>
               </div>
             </div>
 
@@ -1490,7 +1470,7 @@ const ScreenS01 = (() => {
                   <span class="s01-kpi-card__value ${checkedInCount === 0 ? 's01-kpi-card__value--zero' : ''}">${checkedInCount}</span>
                   ${checkinDelta !== 0 ? `<span class="s01-kpi-delta-float">${checkinDelta > 0 ? '+' : ''}${checkinDelta}</span>` : ''}
                 </div>
-                <span class="s01-kpi-card__sublabel">${t("s01_kpi_sub_checked_in")}</span>
+                <span class="s01-kpi-card__sublabel">${t("s01_kpi_sub_checked_in", { pax: checkedInPax, used: occupiedCheckedInTables, total: totalActiveTables })}</span>
               </div>
             </div>
 
@@ -1503,7 +1483,7 @@ const ScreenS01 = (() => {
                   <span class="s01-kpi-card__value ${pendingApprovalCount === 0 ? 's01-kpi-card__value--zero' : ''}">${pendingApprovalCount}</span>
                   ${pendingApprovalDelta !== 0 ? `<span class="s01-kpi-delta-float">${pendingApprovalDelta > 0 ? '+' : ''}${pendingApprovalDelta}</span>` : ''}
                 </div>
-                <span class="s01-kpi-card__sublabel">${t("s01_kpi_sub_pending")}</span>
+                <span class="s01-kpi-card__sublabel">${t("s01_kpi_sub_pending", { pax: pendingPax })}</span>
               </div>
             </div>
 
@@ -1516,7 +1496,7 @@ const ScreenS01 = (() => {
                   <span class="s01-kpi-card__value ${completedCount === 0 ? 's01-kpi-card__value--zero' : ''}">${completedCount}</span>
                   ${completedDelta !== 0 ? `<span class="s01-kpi-delta-float">${completedDelta > 0 ? '+' : ''}${completedDelta}</span>` : ''}
                 </div>
-                <span class="s01-kpi-card__sublabel">${t("s01_kpi_sub_completed", { cancelled: cancelledCount, noShow: noShowCount })}</span>
+                <span class="s01-kpi-card__sublabel">${t("s01_kpi_sub_completed", { pax: completedPax })}</span>
               </div>
             </div>
           </div>
@@ -2961,8 +2941,6 @@ const ScreenS01 = (() => {
         } catch (e) {}
         syncGatekeeper('hours', true);
         syncGatekeeper('tables', true);
-        syncGatekeeper('menu', true);
-        syncGatekeeper('staff', true);
         restoreActionTasks();
         changeShopStatus('active');
       } else if (stateKey === 'action_clear') {
@@ -2984,35 +2962,30 @@ const ScreenS01 = (() => {
         } catch (e) {}
         setGatekeeper('hours', false);
         setGatekeeper('tables', false);
-        setGatekeeper('menu', false);
-        setGatekeeper('staff', false);
         changeShopStatus('approved');
-      } else if (stateKey === 'onboarding_0_of_3') {
+      } else if (stateKey === 'onboarding_0_of_2' || stateKey === 'onboarding_0_of_3') {
         try {
           localStorage.setItem('s09_offline', 'false');
           localStorage.setItem('shop_user_role', 'shop_owner');
         } catch (e) {}
         setGatekeeper('hours', false);
         setGatekeeper('tables', false);
-        setGatekeeper('menu', false);
         changeShopStatus('approved');
-      } else if (stateKey === 'onboarding_2_of_3') {
+      } else if (stateKey === 'onboarding_1_of_2' || stateKey === 'onboarding_2_of_3') {
+        try {
+          localStorage.setItem('s09_offline', 'false');
+          localStorage.setItem('shop_user_role', 'shop_owner');
+        } catch (e) {}
+        setGatekeeper('hours', true);
+        setGatekeeper('tables', false);
+        changeShopStatus('approved');
+      } else if (stateKey === 'onboarding_2_of_2' || stateKey === 'onboarding_3_of_3') {
         try {
           localStorage.setItem('s09_offline', 'false');
           localStorage.setItem('shop_user_role', 'shop_owner');
         } catch (e) {}
         setGatekeeper('hours', true);
         setGatekeeper('tables', true);
-        setGatekeeper('menu', false);
-        changeShopStatus('approved');
-      } else if (stateKey === 'onboarding_3_of_3') {
-        try {
-          localStorage.setItem('s09_offline', 'false');
-          localStorage.setItem('shop_user_role', 'shop_owner');
-        } catch (e) {}
-        setGatekeeper('hours', true);
-        setGatekeeper('tables', true);
-        setGatekeeper('menu', true);
         changeShopStatus('approved');
       } else if (stateKey === 'suspended') {
         try {
@@ -3090,7 +3063,6 @@ const ScreenS01 = (() => {
           s01ActionCenterOverride = null;
           gateHours = true;
           gateTables = true;
-          gateMenu = true;
                     isLiveStreamActive = true;
           if (typeof LiveStreamEngine !== 'undefined' && LiveStreamEngine.start) {
             LiveStreamEngine.start();
@@ -3186,25 +3158,25 @@ const ScreenS01 = (() => {
     states: [
       // === Lifecycle & Gatekeepers ===
       {
-        id: 'onboarding_0_of_3',
-        label: '[Publishing Gates] 0/3 Incomplete (Fresh Approved Shop - BD §3.27.1)',
+        id: 'onboarding_0_of_2',
+        label: '[Publishing Gates] 0/2 Incomplete (Fresh Approved Shop - BD §3.27.1)',
         icon: 'clock',
-        helpMm: 'ဆိုင်သစ်စတင်ဖွင့်လှစ်ခြင်း - သတ်မှတ်ချက် ၃ ချက်စလုံး မပြည့်စုံသေးသည့် အခြေအနေ (BD §3.27.1)',
-        apply: () => applyDemoState('onboarding_0_of_3')
+        helpMm: 'ဆိုင်သစ်စတင်ဖွင့်လှစ်ခြင်း - သတ်မှတ်ချက် ၂ ချက်စလုံး မပြည့်စုံသေးသည့် အခြေအနေ (BD §3.27.1)',
+        apply: () => applyDemoState('onboarding_0_of_2')
       },
       {
-        id: 'onboarding_2_of_3',
-        label: '[Publishing Gates] 2/3 Setup Completed (Menu Needed - BD §3.27.1)',
+        id: 'onboarding_1_of_2',
+        label: '[Publishing Gates] 1/2 Setup Completed (Tables Needed - BD §3.27.1)',
         icon: 'refresh',
-        helpMm: 'ဖွင့်ချိန်နှင့် စားပွဲပြင်ဆင်ပြီး မီနူးအချက်အလက် ထပ်မံဖြည့်သွင်းရန် လိုအပ်သည့် အခြေအနေ (BD §3.27.1)',
-        apply: () => applyDemoState('onboarding_2_of_3')
+        helpMm: 'ဖွင့်ချိန်ပြင်ဆင်ပြီး စားပွဲအချက်အလက် ထပ်မံဖြည့်သွင်းရန် လိုအပ်သည့် အခြေအနေ (BD §3.27.1)',
+        apply: () => applyDemoState('onboarding_1_of_2')
       },
       {
-        id: 'onboarding_3_of_3',
-        label: '[Publishing Gates] 3/3 Launch Ready (Ready to Publish - BD §3.27.1)',
+        id: 'onboarding_2_of_2',
+        label: '[Publishing Gates] 2/2 Launch Ready (Ready to Publish - BD §3.27.1)',
         icon: 'sparkles',
-        helpMm: 'ဆိုင်ဖွင့်သတ်မှတ်ချက် ၃ ချက်စလုံး ပြည့်စုံပြီး လွှင့်တင်ရန် အသင့်ဖြစ်သည့် အခြေအနေ (BD §3.27.1)',
-        apply: () => applyDemoState('onboarding_3_of_3')
+        helpMm: 'ဆိုင်ဖွင့်သတ်မှတ်ချက် ၂ ချက်စလုံး ပြည့်စုံပြီး လွှင့်တင်ရန် အသင့်ဖြစ်သည့် အခြေအနေ (BD §3.27.1)',
+        apply: () => applyDemoState('onboarding_2_of_2')
       },
       {
         id: 'publishing_requirements_unmet',
@@ -3351,7 +3323,7 @@ const ScreenS01 = (() => {
         isOff = localStorage.getItem('s09_offline') === 'true';
         role = localStorage.getItem('shop_user_role') || 'shop_owner';
       } catch (e) {}
-      const gatesOk = gateHours && gateTables && gateMenu;
+      const gatesOk = gateHours && gateTables;
       const elapsedHours = (Date.now() - s01LastUpdated) / (1000 * 60 * 60);
       const isStale = s01ForceStale || elapsedHours >= 2;
       return `
@@ -3362,7 +3334,7 @@ const ScreenS01 = (() => {
           <div>Action Center: <strong>${s01ActionCenterCleared ? '<span style="color:var(--color-on-success-container);font-weight:700;">● All Tasks Clear (Zero State)</span>' : '<span style="color:var(--color-error);font-weight:700;">● Urgent Tasks Active</span>'}</strong></div>
           <div>Active Role: <strong>${role === 'shop_owner' ? 'Store Owner (shop_owner)' : 'Store Staff (shop_staff - Read-Only)'}</strong></div>
           <div>Data Freshness: <strong>${isStale ? '<span style="color:var(--color-on-warning-container);font-weight:700;">Stale Cache (&gt;2h)</span>' : '<span style="color:var(--color-on-success-container);font-weight:700;">Live Synced</span>'}</strong></div>
-          <div>Setup Gatekeepers: <strong>${gatesOk ? '<span style="color:var(--color-on-success-container);font-weight:700;">All 4 Configured</span>' : '<span style="color:var(--color-on-warning-container);font-weight:700;">Missing Requirements</span>'}</strong></div>
+          <div>Setup Gatekeepers: <strong>${gatesOk ? '<span style="color:var(--color-on-success-container);font-weight:700;">All 2 Configured</span>' : '<span style="color:var(--color-on-warning-container);font-weight:700;">Missing Requirements</span>'}</strong></div>
           <div>SSE Live Stream: <strong>${getLiveStreamActive() ? '<span style="color:var(--color-on-success-container);">Subscribed (Push active)</span>' : '<span style="color:var(--color-on-surface-variant);">Paused</span>'}</strong></div>
           <div>Auto Wave Simulation: <strong>${(typeof LiveStreamEngine !== 'undefined' && LiveStreamEngine.isAutoLive && LiveStreamEngine.isAutoLive()) ? '<span style="color:var(--color-on-success-container);font-weight:700;">● Active (Natural Bursts &amp; Lulls)</span>' : '<span style="color:var(--color-on-surface-variant);">Paused</span>'}</strong></div>
           <div>Network Mode: <strong>${isOff ? '<span style="display:inline-flex;align-items:center;gap:4px;color:var(--color-error);"><span style="width:7px;height:7px;border-radius:50%;background:var(--color-error);display:inline-block;"></span> Offline (Local Queue)</span>' : '<span style="display:inline-flex;align-items:center;gap:4px;color:var(--color-on-success-container);"><span style="width:7px;height:7px;border-radius:50%;background:var(--color-success);display:inline-block;"></span> Online (Realtime Sync)</span>'}</strong></div>

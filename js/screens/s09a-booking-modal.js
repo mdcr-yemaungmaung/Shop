@@ -238,15 +238,15 @@ const ScreenS09A = (() => {
         : `style="flex:1; min-width:0; min-height:44px; height:44px; padding:0 4px; cursor:pointer;`;
 
       return `
-        <button type="button" class="s09a-btn-primary" ${isOffline ? disabledAttr : `onclick="ScreenS09A.updateStatus('${b.id}', 'checked_in')"` + disabledAttr} background:var(--color-success); border-color:var(--color-success); color:var(--color-on-success); font-size:clamp(11px, 2.8vw, 12.5px); font-weight:600; border-radius:var(--radius-md); display:inline-flex; align-items:center; justify-content:center; gap:3px;">
-          ${Components.icon('check', 13)}
+        <button type="button" class="s09a-btn-primary" ${isOffline ? disabledAttr : `onclick="ScreenS09A.updateStatus('${b.id}', 'checked_in')"` + disabledAttr} style="font-size:clamp(11px, 2.8vw, 12.5px); font-weight:600; border-radius:var(--radius-md); display:inline-flex; align-items:center; justify-content:center; gap:3px;">
+          ${Components.icon('userCheck', 13)}
           <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${I18n.t('check_in')}</span>
         </button>
-        <button type="button" class="s09a-btn-warning" ${isOffline ? disabledAttr : `onclick="ScreenS09A.updateStatus('${b.id}', 'no_show')"` + disabledAttr} font-size:clamp(11px, 2.8vw, 12.5px); font-weight:600; border-radius:var(--radius-md); display:inline-flex; align-items:center; justify-content:center; gap:3px;">
+        <button type="button" class="s09a-btn-outline" ${isOffline ? disabledAttr : `onclick="ScreenS09A.updateStatus('${b.id}', 'no_show')"` + disabledAttr} style="font-size:clamp(11px, 2.8vw, 12.5px); font-weight:600; border-radius:var(--radius-md); display:inline-flex; align-items:center; justify-content:center; gap:3px;">
           ${Components.icon('userX', 13)}
           <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${I18n.t('no_show')}</span>
         </button>
-        <button type="button" class="s09a-btn-outline" ${isOffline ? disabledAttr : `onclick="ScreenS09A.updateStatus('${b.id}', 'cancelled')"` + disabledAttr} font-size:clamp(11px, 2.8vw, 12.5px); font-weight:600; border-radius:var(--radius-md); border:1px solid var(--color-error-container); color:var(--color-error); background:var(--color-error-container); display:inline-flex; align-items:center; justify-content:center; gap:3px;">
+        <button type="button" class="s09a-btn-outline" ${isOffline ? disabledAttr : `onclick="ScreenS09A.updateStatus('${b.id}', 'cancelled')"` + disabledAttr} style="font-size:clamp(11px, 2.8vw, 12.5px); font-weight:600; border-radius:var(--radius-md); display:inline-flex; align-items:center; justify-content:center; gap:3px;">
           ${Components.icon('slash', 13)}
           <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${I18n.t('cancel')}</span>
         </button>
@@ -385,6 +385,92 @@ const ScreenS09A = (() => {
   }
 
   /* ── HYBRID VIEW: Clean, Action-Focused Reservation Details (Exact ASCII Layout) ── */
+  function buildContactCaseSection(b) {
+    const c = b && b.contactCase;
+    if (!c) return '';
+
+    const eventLabel = c.eventType === 'closure'
+      ? I18n.t('contact_case_event_closure')
+      : (c.eventType === 'holiday' ? I18n.t('contact_case_event_holiday') : I18n.t('contact_case_event_cancelled'));
+    const failLabel = c.failureReason === 'no_email'
+      ? I18n.t('contact_case_failure_no_email')
+      : I18n.t('contact_case_failure_bounced');
+
+    const statusCfg = c.escalated
+      ? { bg: 'var(--color-info-container)', color: 'var(--color-primary)', label: I18n.t('contact_case_escalated_badge') }
+      : ({
+          not_started: { bg: 'var(--color-warning-container)', color: 'var(--color-on-warning-container)', label: I18n.t('contact_case_status_not_started') },
+          in_progress: { bg: 'var(--color-info-container)', color: 'var(--color-primary)', label: I18n.t('contact_case_status_in_progress') },
+          done: { bg: 'var(--color-success-container)', color: 'var(--color-on-success-container)', label: I18n.t('contact_case_status_done') },
+          unable: { bg: 'var(--color-error-container)', color: 'var(--color-on-error-container)', label: I18n.t('contact_case_status_unable') }
+        }[c.status] || { bg: 'var(--color-warning-container)', color: 'var(--color-on-warning-container)', label: I18n.t('contact_case_status_not_started') });
+
+    return `
+      <div class="s09a-contact-followup-card" style="display:flex; flex-direction:column; gap:10px; padding:12px 14px; background:var(--color-surface-container-low); border:1px solid var(--color-outline-variant); border-radius:var(--radius-lg); line-height:1.55;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:var(--color-on-surface);">
+            ${Components.icon('phone', 14)}
+            <span>${I18n.t('contact_case_followup_title')}</span>
+          </div>
+          <span style="background:${statusCfg.bg}; color:${statusCfg.color}; font-size:11px; font-weight:600; padding:2px 8px; border-radius:var(--radius-full); display:inline-flex; align-items:center; gap:4px;">
+            <span>${statusCfg.label}</span>
+          </span>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span style="font-size:11.5px; font-weight:600; padding:2px 8px; border-radius:var(--radius-full); background:var(--color-surface-dim); color:var(--color-on-surface);">${eventLabel}</span>
+          <span style="font-size:11.5px; font-weight:600; padding:2px 8px; border-radius:var(--radius-full); background:var(--color-error-container); color:var(--color-on-error-container);">${failLabel}</span>
+        </div>
+
+        ${!c.revealed ? `
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <label for="s09a-cc-reason-${c.id}" style="font-size:12px; font-weight:600; color:var(--color-on-surface);">
+              ${I18n.t('contact_case_reason_label')} <span style="color:var(--color-error);">*</span>
+            </label>
+            <textarea id="s09a-cc-reason-${c.id}" rows="2" placeholder="${I18n.t('contact_case_reason_placeholder')}" style="width:100%; border:1px solid var(--color-outline); border-radius:var(--radius-md); padding:8px 10px; font-size:12.5px; line-height:1.55; box-sizing:border-box; resize:vertical; background:var(--color-surface); color:var(--color-on-surface);"></textarea>
+            <div style="display:flex; justify-content:flex-end;">
+              <button type="button" class="btn btn-sm btn-primary" onclick="ScreenS09A.claimContactCase('${b.id}', '${c.id}')" style="min-height:38px; padding:0 14px; font-size:12.5px; display:inline-flex; align-items:center; gap:6px;">
+                ${Components.icon('eye', 14)}
+                <span>${I18n.t('contact_case_claim_reveal')}</span>
+              </button>
+            </div>
+          </div>
+        ` : `
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${c.claimedBy ? `
+              <div style="font-size:12px; color:var(--color-on-surface-variant);">
+                ${I18n.t('contact_case_claimed_by', { staff: c.claimedBy })}${c.revealReason ? ` — "${c.revealReason}"` : ''}
+              </div>
+            ` : ''}
+            ${!c.escalated ? `
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div style="flex:1; min-width:170px;">
+                  ${Components.customSelect({
+                    id: `s09a-cc-status-${c.id}`,
+                    value: c.status,
+                    options: [
+                      { value: 'in_progress', label: I18n.t('contact_case_status_in_progress') },
+                      { value: 'done', label: I18n.t('contact_case_status_done') },
+                      { value: 'unable', label: I18n.t('contact_case_status_unable') }
+                    ],
+                    onChange: `ScreenS09A.updateContactCaseStatus('${b.id}', '${c.id}', value)`,
+                    size: 'sm'
+                  })}
+                </div>
+                ${c.status === 'unable' ? `
+                  <button type="button" class="btn btn-sm btn-danger" onclick="ScreenS09A.escalateContactCase('${b.id}', '${c.id}')" style="min-height:38px; padding:0 12px; font-size:12px; display:inline-flex; align-items:center; gap:5px;">
+                    ${Components.icon('externalLink', 13)}
+                    <span>${I18n.t('contact_case_escalate_btn')}</span>
+                  </button>
+                ` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `}
+      </div>
+    `;
+  }
+
   function buildDetailHtml(b) {
     const seatTags = (b.preferred_seat_tags && b.preferred_seat_tags.length)
       ? b.preferred_seat_tags
@@ -399,6 +485,14 @@ const ScreenS09A = (() => {
     const st = getStatusConfig(b.status);
     const bookingIdDisplay = b.id ? (b.id.startsWith('#') ? b.id : '#' + b.id) : '#062';
     const tableName = b.table ? (b.table.startsWith('Table') ? b.table : `Table ${b.table}`) : 'Table B-02';
+    const isContactMasked = Boolean(b.contactCase && !b.contactCase.revealed);
+    const displayGuestName = isContactMasked
+      ? ((typeof ScreenS09 !== 'undefined' && typeof ScreenS09.maskGuestName === 'function') ? ScreenS09.maskGuestName(b.name) : '***')
+      : (b.name || (isGuest ? (I18n.t('guest_customer')) : (I18n.t('regular_customer'))));
+    const rawPhone = b.phone || (typeof MockData !== 'undefined' && MockData.shopPortalConfig && MockData.shopPortalConfig.fallbackPhone) || '';
+    const displayPhone = isContactMasked
+      ? ((typeof ScreenS09 !== 'undefined' && typeof ScreenS09.maskPhoneNumber === 'function') ? ScreenS09.maskPhoneNumber(rawPhone) : '09-***-****')
+      : rawPhone;
 
     return `
       <!-- OFFLINE MUTATION GUARD BANNER (CHK-SCR-S09A-STAT-006 / BD §3.16 L762) -->
@@ -447,7 +541,7 @@ const ScreenS09A = (() => {
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <span style="font-size:15px; font-weight:700; color:var(--color-on-surface);">
-              ${b.name || (isGuest ? (I18n.t('guest_customer')) : (I18n.t('regular_customer')))}
+              ${displayGuestName}
             </span>
             ${isGuest ? `
               <span style="font-size:11px; font-weight:600; background:var(--color-surface-container); color:var(--color-on-surface-variant); padding:2px 7px; border-radius:var(--radius-xs); display:inline-flex; align-items:center; gap:3px;">
@@ -470,7 +564,9 @@ const ScreenS09A = (() => {
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:nowrap;">
           <div style="display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600; color:var(--color-on-surface); white-space:nowrap;">
             <span style="color:var(--color-primary); display:inline-flex; align-items:center;">${Components.icon('phone', 15)}</span>
-            <a href="tel:${b.phone || ''}" style="color:inherit; text-decoration:none;" title="${I18n.t('s09a_call_phone', { phone: b.phone || '' })}">${b.phone || (typeof MockData !== 'undefined' && MockData.shopPortalConfig && MockData.shopPortalConfig.fallbackPhone) || ''}</a>
+            ${isContactMasked
+              ? `<span style="color:var(--color-on-surface-variant);">${displayPhone}</span>`
+              : `<a href="tel:${rawPhone}" style="color:inherit; text-decoration:none;" title="${I18n.t('s09a_call_phone', { phone: rawPhone })}">${displayPhone}</a>`}
           </div>
           <div style="flex-shrink:0;">
             ${isPhoneVerified ? `
@@ -530,6 +626,8 @@ const ScreenS09A = (() => {
           `
         ) : ''}
       </div>
+
+      ${buildContactCaseSection(b)}
 
       <!-- DIVIDER 1 -->
       <div style="height:1px; background:var(--color-surface-container-high); margin:2px 0;"></div>
@@ -874,7 +972,7 @@ const ScreenS09A = (() => {
 
     const queue = getSafeQueue();
     const list  = [...queue, ...MockData.shopReservations];
-    const b     = list.find(r => r.id === id) || list[0];
+    const b     = (typeof ScreenS09 !== 'undefined' && typeof ScreenS09.getReservationById === 'function' ? ScreenS09.getReservationById(id) : null) || list.find(r => r.id === id) || list[0];
     if (!b) return;
 
     activeBookingId = b.id;
@@ -1731,10 +1829,45 @@ const ScreenS09A = (() => {
     }
   }
 
+  function claimContactCase(bookingId, caseId) {
+    const input = document.getElementById(`s09a-cc-reason-${caseId}`);
+    const reason = input ? input.value.trim() : '';
+    if (typeof ScreenS09 !== 'undefined' && typeof ScreenS09.claimAndRevealContactCase === 'function') {
+      const ok = ScreenS09.claimAndRevealContactCase(caseId, reason);
+      if (ok && modalElement) {
+        const updated = (typeof ScreenS09.getReservationById === 'function') ? ScreenS09.getReservationById(bookingId) : null;
+        if (updated) modalElement.innerHTML = buildModalShell(updated);
+      }
+    }
+  }
+
+  function updateContactCaseStatus(bookingId, caseId, newStatus) {
+    if (typeof ScreenS09 !== 'undefined' && typeof ScreenS09.updateContactCaseStatus === 'function') {
+      ScreenS09.updateContactCaseStatus(caseId, newStatus);
+      if (modalElement) {
+        const updated = (typeof ScreenS09.getReservationById === 'function') ? ScreenS09.getReservationById(bookingId) : null;
+        if (updated) modalElement.innerHTML = buildModalShell(updated);
+      }
+    }
+  }
+
+  function escalateContactCase(bookingId, caseId) {
+    if (typeof ScreenS09 !== 'undefined' && typeof ScreenS09.escalateContactCase === 'function') {
+      ScreenS09.escalateContactCase(caseId);
+      if (modalElement) {
+        const updated = (typeof ScreenS09.getReservationById === 'function') ? ScreenS09.getReservationById(bookingId) : null;
+        if (updated) modalElement.innerHTML = buildModalShell(updated);
+      }
+    }
+  }
+
   return {
     render,
     open,
     close,
+    claimContactCase,
+    updateContactCaseStatus,
+    escalateContactCase,
     toggleEdit,
     saveEdit,
     updateStatus,

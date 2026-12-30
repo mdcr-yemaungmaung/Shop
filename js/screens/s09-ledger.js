@@ -35,6 +35,114 @@ const ScreenS09 = (() => {
   let ledgerScenario = 'normal'; // 'normal' | 'offline' | 'conflict' | 'empty' | 'rush'
   let previousCounts = {};
   let isHudRevealed = false;
+  let contactStatusFilter = 'all'; // 'all' | 'not_started' | 'in_progress' | 'unable' | 'done'
+  let contactCases = [
+    {
+      id: 'CC-101',
+      bookingId: 'BK-20260720-411',
+      guestName: 'U Kyaw Min',
+      phone: '+95 9 512 889 341',
+      date: selectedDate,
+      time: '19:00',
+      guests: 4,
+      eventType: 'holiday',
+      failureReason: 'no_email',
+      status: 'not_started',
+      claimedBy: null,
+      revealReason: '',
+      revealed: false,
+      escalated: false
+    },
+    {
+      id: 'CC-102',
+      bookingId: 'BK-20260720-418',
+      guestName: 'Daw Ei Mon',
+      phone: '+95 9 798 221 045',
+      date: selectedDate,
+      time: '20:00',
+      guests: 2,
+      eventType: 'cancelled',
+      failureReason: 'bounced',
+      status: 'in_progress',
+      claimedBy: 'Ma Thandar (Host)',
+      revealReason: 'Notify guest regarding table cancellation after email bounce',
+      revealed: true,
+      escalated: false
+    }
+  ];
+
+  function maskGuestName(name) {
+    if (!name) return '***';
+    const parts = String(name).trim().split(/\s+/);
+    return parts.map((p, idx) => idx === 0 && parts.length > 1 ? p : (p.charAt(0) + '***')).join(' ');
+  }
+
+  function maskPhoneNumber(phone) {
+    if (!phone) return '09-***-****';
+    const digits = String(phone).replace(/\D/g, '');
+    if (digits.length <= 4) return '***-' + digits;
+    const prefix = digits.slice(0, 2);
+    const suffix = digits.slice(-2);
+    return `${prefix}-***-**${suffix}`;
+  }
+
+  function getOpenContactCasesCount() {
+    return (contactCases || []).filter(c => c.status !== 'done' && !c.escalated).length;
+  }
+
+  function getContactCaseBadgeHtml(c) {
+    if (!c) return '';
+    if (c.escalated) {
+      return `<span class="s09-booking-cell__status s09-cc-badge s09-cc-badge--escalated" style="background:var(--color-info-container); color:var(--color-primary); border:1px solid var(--color-outline-variant); font-size:11px; font-weight:600; padding:2px 7px; border-radius:var(--radius-full); display:inline-flex; align-items:center; gap:4px;">${Components.icon('externalLink', 11)}<span>${I18n.t('contact_case_escalated_badge')}</span></span>`;
+    }
+    const cfgMap = {
+      not_started: { bg: 'var(--color-warning-container)', color: 'var(--color-on-warning-container)', border: 'var(--color-warning)', icon: 'phone' },
+      in_progress: { bg: 'var(--color-info-container)', color: 'var(--color-primary)', border: 'var(--color-outline-variant)', icon: 'phone' },
+      done:        { bg: 'var(--color-success-container)', color: 'var(--color-on-success-container)', border: 'var(--color-success-container)', icon: 'checkCircle' },
+      unable:      { bg: 'var(--color-error-container)', color: 'var(--color-on-error-container)', border: 'var(--color-error-container)', icon: 'alertTriangle' }
+    };
+    const cfg = cfgMap[c.status] || cfgMap.not_started;
+    const statusLabel = I18n.t(`contact_case_status_${c.status}`) || I18n.t('contact_required_filter');
+    const prefixLabel = c.status === 'done' ? '' : `${I18n.t('contact_required_filter')} · `;
+    return `<span class="s09-booking-cell__status s09-cc-badge" style="background:${cfg.bg}; color:${cfg.color}; border:1px solid ${cfg.border}; font-size:11px; font-weight:600; padding:2px 7px; border-radius:var(--radius-full); display:inline-flex; align-items:center; gap:4px;">${Components.icon(cfg.icon, 11)}<span>${prefixLabel}${statusLabel}</span></span>`;
+  }
+
+  function claimAndRevealContactCase(caseId, reason) {
+    const c = (contactCases || []).find(item => item.id === caseId);
+    if (!c) return false;
+    const trimmed = String(reason || '').trim();
+    if (!trimmed) {
+      showToast('warning', I18n.t('validation_error'), I18n.t('contact_case_reason_required'));
+      return false;
+    }
+    const auth = (typeof Router !== 'undefined' && typeof Router.getAuth === 'function') ? Router.getAuth() : null;
+    c.claimedBy = (auth && auth.name) ? auth.name : 'Shop Host';
+    c.revealReason = trimmed;
+    c.revealed = true;
+    if (c.status === 'not_started') c.status = 'in_progress';
+    render();
+    return true;
+  }
+
+  function updateContactCaseStatus(caseId, newStatus) {
+    const c = (contactCases || []).find(item => item.id === caseId);
+    if (!c) return;
+    c.status = newStatus;
+    render();
+  }
+
+  function escalateContactCase(caseId) {
+    const c = (contactCases || []).find(item => item.id === caseId);
+    if (!c || c.status !== 'unable') return;
+    c.escalated = true;
+    showToast('info', I18n.t('contact_case_escalated_badge'), `${c.bookingId}`);
+    render();
+  }
+
+  function setContactStatusFilter(val) {
+    contactStatusFilter = val || 'all';
+    render();
+  }
 
   // Helpers
   const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -371,7 +479,42 @@ const ScreenS09 = (() => {
     const portalCfg = (typeof MockData !== 'undefined' && MockData.shopPortalConfig) ? MockData.shopPortalConfig : {};
     const shop = (typeof Router !== 'undefined' && typeof Router.getAuth === 'function' ? Router.getAuth() : null) || portalCfg.fallbackShop || { id: 'r1' };
     const shopId = shop.id || shop.shop_id || 'r1';
-    return [...queue, ...MockData.shopReservations].filter(r => isReservationForCurrentShop(r, shopId));
+    const baseList = [...queue, ...MockData.shopReservations].filter(r => isReservationForCurrentShop(r, shopId));
+    const merged = baseList.map(r => {
+      const cc = (contactCases || []).find(c => c.bookingId === r.id);
+      return cc ? { ...r, contactCase: cc } : r;
+    });
+    (contactCases || []).forEach(c => {
+      if (!merged.some(r => r.id === c.bookingId)) {
+        const eventLabel = c.eventType === 'closure'
+          ? I18n.t('contact_case_event_closure')
+          : (c.eventType === 'holiday' ? I18n.t('contact_case_event_holiday') : I18n.t('contact_case_event_cancelled'));
+        const failLabel = c.failureReason === 'no_email'
+          ? I18n.t('contact_case_failure_no_email')
+          : I18n.t('contact_case_failure_bounced');
+        merged.push({
+          id: c.bookingId,
+          shop_id: shopId,
+          name: c.guestName,
+          phone: c.phone,
+          date: c.date || selectedDate,
+          time: c.time,
+          guests: c.guests,
+          status: c.eventType === 'cancelled' ? 'cancelled' : 'confirmed',
+          table: null,
+          user_id: null,
+          source: 'online',
+          notes: `${eventLabel} · ${failLabel}`,
+          contactCase: c
+        });
+      }
+    });
+    return merged;
+  }
+
+  function getReservationById(id) {
+    if (!id) return null;
+    return getAllReservations().find(r => r.id === id) || null;
   }
 
   function isAttentionRequired(r) {
@@ -395,7 +538,9 @@ const ScreenS09 = (() => {
     let list = getAllReservations();
     const week = getWeekRange(selectedDate);
 
-    if (activeRange === 'day' || (!activeRange && activeView === 'day')) {
+    if (statusFilter === 'contact_required') {
+      // Automatically scope across all dates so urgent phone contact cases on other dates are never hidden
+    } else if (activeRange === 'day' || (!activeRange && activeView === 'day')) {
       list = list.filter(r => r.date === selectedDate);
     } else if (activeRange === 'week' || (!activeRange && activeView === 'week')) {
       list = list.filter(r => r.date >= week.start && r.date <= week.end);
@@ -425,10 +570,19 @@ const ScreenS09 = (() => {
     return list;
   }
 
-  function getFilteredReservations() {
-    let list = getScopedReservations();
+  /**
+   * Apply non-time filters (status, attention, search) to the current scoped reservations.
+   * Used by both the Day time-slot ribbon and getFilteredReservations().
+   */
+  function applyNonTimeFilters(scopedList) {
+    let list = scopedList;
 
-    if (statusFilter === 'cancelled') {
+    if (statusFilter === 'contact_required') {
+      list = list.filter(r => Boolean(r.contactCase));
+      if (contactStatusFilter !== 'all') {
+        list = list.filter(r => r.contactCase && r.contactCase.status === contactStatusFilter);
+      }
+    } else if (statusFilter === 'cancelled') {
       list = list.filter(r => r.status === 'cancelled');
     } else if (statusFilter === 'no_show') {
       list = list.filter(r => r.status === 'no_show');
@@ -440,10 +594,6 @@ const ScreenS09 = (() => {
       list = list.filter(isAttentionRequired);
     }
 
-    if (activeRange === 'day' && timeFilter !== 'all') {
-      list = list.filter(r => r.time === timeFilter);
-    }
-
     if (searchQuery) {
       const q = searchQuery.toLowerCase();
       list = list.filter(r =>
@@ -452,6 +602,16 @@ const ScreenS09 = (() => {
         (r.id && r.id.toLowerCase().includes(q)) ||
         (r.phone && r.phone.includes(q))
       );
+    }
+
+    return list;
+  }
+
+  function getFilteredReservations() {
+    let list = applyNonTimeFilters(getScopedReservations());
+
+    if (activeRange === 'day' && statusFilter !== 'contact_required' && timeFilter !== 'all') {
+      list = list.filter(r => r.time === timeFilter);
     }
 
     list.sort((a, b) => {
@@ -631,7 +791,9 @@ const ScreenS09 = (() => {
 
     const isMobile = (typeof window !== 'undefined' && window.innerWidth < 768);
     let viewHtml = '';
-    if (activeRange === 'day') {
+    if (statusFilter === 'contact_required') {
+      viewHtml = renderListView(filtered);
+    } else if (activeRange === 'day') {
       viewHtml = renderDayView(filtered);
     } else if (activeRange === 'week') {
       if (isMobile) {
@@ -658,6 +820,8 @@ const ScreenS09 = (() => {
     const adminContentEl = typeof document !== 'undefined' ? document.querySelector('.admin-content') : null;
     const contentY = adminContentEl ? adminContentEl.scrollTop : 0;
     const savedScrollY = Math.max(winY, contentY);
+    const savedStatusRibbonScroll = typeof document !== 'undefined' ? (document.getElementById('s09-tier4-ribbon')?.scrollLeft || 0) : 0;
+    const savedTimeRibbonScroll = typeof document !== 'undefined' ? (document.getElementById('s09-time-ribbon')?.scrollLeft || 0) : 0;
 
     const activeEl = typeof document !== 'undefined' ? document.activeElement : null;
     const isSearchFocused = activeEl && activeEl.classList && activeEl.classList.contains('s09-search-field');
@@ -676,9 +840,11 @@ const ScreenS09 = (() => {
             ${renderTopBar(counts, filtered.length, filtered)}
             ${renderAlertBar()}
           </div>
-          <div class="s09-ribbon-panel" id="s09-ribbon-panel">
-            ${renderStatusRibbon(counts)}
-          </div>
+          ${activeRange === 'contact_cases' ? '' : `
+            <div class="s09-ribbon-panel" id="s09-ribbon-panel">
+              ${renderStatusRibbon(counts)}
+            </div>
+          `}
         </div>
         <div class="s09-view-container">
           ${viewHtml}
@@ -704,6 +870,31 @@ const ScreenS09 = (() => {
       }
       if (adminContentEl && adminContentEl.scrollTop !== undefined) {
         adminContentEl.scrollTop = savedScrollY;
+      }
+    }
+
+    if (typeof document !== 'undefined') {
+      const statusRibbonEl = document.getElementById('s09-tier4-ribbon');
+      if (statusRibbonEl && savedStatusRibbonScroll > 0) {
+        statusRibbonEl.scrollLeft = savedStatusRibbonScroll;
+      }
+      const timeRibbonEl = document.getElementById('s09-time-ribbon');
+      if (timeRibbonEl) {
+        if (savedTimeRibbonScroll > 0) {
+          timeRibbonEl.scrollLeft = savedTimeRibbonScroll;
+        }
+        const activeTimeTab = timeRibbonEl.querySelector('.s09-time-tab.active');
+        if (activeTimeTab) {
+          const tabLeft = activeTimeTab.offsetLeft;
+          const tabRight = tabLeft + activeTimeTab.offsetWidth;
+          const viewLeft = timeRibbonEl.scrollLeft;
+          const viewRight = viewLeft + timeRibbonEl.clientWidth;
+          if (tabLeft < viewLeft) {
+            timeRibbonEl.scrollLeft = Math.max(0, tabLeft - 12);
+          } else if (tabRight > viewRight) {
+            timeRibbonEl.scrollLeft = tabRight - timeRibbonEl.clientWidth + 12;
+          }
+        }
       }
     }
 
@@ -740,7 +931,7 @@ const ScreenS09 = (() => {
   // Row 2: Date Nav + Shifts (Left) + Integrated Search Bar (Right)
   // ============================================================
   function renderViewSwitcher() {
-    if (activeRange === 'day' || activeRange === 'all') {
+    if (activeRange === 'day' || activeRange === 'all' || activeRange === 'contact_cases') {
       return '';
     }
     if (activeRange === 'week') {
@@ -793,7 +984,7 @@ const ScreenS09 = (() => {
       { id: 'all',   label: I18n.t('ledger_tab_all') }
     ];
 
-    const dayScoped = activeRange === 'day' ? getScopedReservations() : [];
+    const dayScoped = activeRange === 'day' ? applyNonTimeFilters(getScopedReservations()) : [];
     const availableTimes = Array.from(new Set(dayScoped.map(r => r.time).filter(Boolean))).sort();
     if (activeRange === 'day' && timeFilter !== 'all' && !availableTimes.includes(timeFilter)) {
       timeFilter = 'all';
@@ -811,6 +1002,7 @@ const ScreenS09 = (() => {
               ${rangeTabs.map(t => `
                 <button class="s09-range-tab ${activeRange === t.id ? 'active' : ''}" onclick="ScreenS09.setRange('${t.id}')" role="tab" aria-selected="${activeRange === t.id}">
                   <span class="s09-range-label">${t.label}</span>
+                  ${t.badge > 0 ? `<span style="margin-left:5px; padding:1px 6px; border-radius:var(--radius-full); background:var(--color-error); color:var(--color-on-error); font-size:10.5px; font-weight:700; line-height:1.3;">${t.badge}</span>` : ''}
                 </button>
               `).join('')}
             </div>
@@ -909,9 +1101,34 @@ const ScreenS09 = (() => {
     `;
   }
 
+  function renderContactSubFilterRow() {
+    if (statusFilter !== 'contact_required') return '';
+    const subChips = [
+      { id: 'all', label: I18n.t('contact_case_filter_all') },
+      { id: 'not_started', label: I18n.t('contact_case_status_not_started') },
+      { id: 'in_progress', label: I18n.t('contact_case_status_in_progress') },
+      { id: 'unable', label: I18n.t('contact_case_status_unable') },
+      { id: 'done', label: I18n.t('contact_case_status_done') }
+    ];
+    return `
+      <div class="s09-time-row s09-contact-subfilter-row" style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding-top:6px;">
+        <div class="s09-time-group" role="group" aria-label="${I18n.t('contact_cases_title')}" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          ${subChips.map(ch => `
+            <button type="button" class="s09-time-tab ${contactStatusFilter === ch.id ? 'active' : ''}" onclick="ScreenS09.setContactStatusFilter('${ch.id}')" aria-pressed="${contactStatusFilter === ch.id}">
+              ${ch.label}
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
   function renderDayTimeFilterRow() {
+    if (statusFilter === 'contact_required') {
+      return renderContactSubFilterRow();
+    }
     if (activeRange !== 'day') return '';
-    const dayScoped = getScopedReservations();
+    const dayScoped = applyNonTimeFilters(getScopedReservations());
     const availableTimes = Array.from(new Set(dayScoped.map(r => r.time).filter(Boolean))).sort();
     if (availableTimes.length === 0) return '';
     if (timeFilter !== 'all' && !availableTimes.includes(timeFilter)) {
@@ -919,15 +1136,27 @@ const ScreenS09 = (() => {
     }
     return `
       <div class="s09-time-row">
-        <div class="s09-time-group" role="group" aria-label="${I18n.t('time_all')}">
-          <button type="button" class="s09-time-tab ${timeFilter === 'all' ? 'active' : ''}" onclick="ScreenS09.setTimeFilter('all')" aria-pressed="${timeFilter === 'all'}">
-            ${I18n.t('time_all')}
+        <div class="s09-ribbon-scroll-wrapper">
+          <button type="button" class="s09-ribbon-scroll-btn s09-ribbon-scroll-btn--prev is-hidden" id="s09-time-prev-btn" onclick="ScreenS09.slideTimeRibbon(-200)" title="${I18n.t('previous')}" aria-label="${I18n.t('s09_aria_scroll_left')}">
+            ${Components.icon('chevronLeft', 14)}
           </button>
-          ${availableTimes.map(tm => `
-            <button type="button" class="s09-time-tab ${timeFilter === tm ? 'active' : ''}" onclick="ScreenS09.setTimeFilter('${tm}')" aria-pressed="${timeFilter === tm}">
-              ${tm}
+          <div class="s09-time-group" id="s09-time-ribbon" role="group" aria-label="${I18n.t('time_all')}">
+            <button type="button" class="s09-time-tab ${timeFilter === 'all' ? 'active' : ''}" onclick="ScreenS09.setTimeFilter('all')" aria-pressed="${timeFilter === 'all'}">
+              <span>${I18n.t('time_all')}</span>
             </button>
-          `).join('')}
+            ${availableTimes.map(tm => {
+              const hasAttention = dayScoped.some(r => r.time === tm && (r.status === 'pending' || isAttentionRequired(r)));
+              return `
+              <button type="button" class="s09-time-tab ${timeFilter === tm ? 'active' : ''}" onclick="ScreenS09.setTimeFilter('${tm}')" aria-pressed="${timeFilter === tm}">
+                <span>${tm}</span>
+                ${hasAttention ? '<span class="s09-time-tab__dot" aria-hidden="true"></span>' : ''}
+              </button>
+            `;
+            }).join('')}
+          </div>
+          <button type="button" class="s09-ribbon-scroll-btn s09-ribbon-scroll-btn--next is-hidden" id="s09-time-next-btn" onclick="ScreenS09.slideTimeRibbon(200)" title="${I18n.t('next')}" aria-label="${I18n.t('s09_aria_scroll_right')}">
+            ${Components.icon('chevronRight', 14)}
+          </button>
         </div>
       </div>
     `;
@@ -956,19 +1185,22 @@ const ScreenS09 = (() => {
     const pendingLabel = I18n.t('status_pending');
     const noShowLabel = I18n.t('status_no_show');
 
+    const openCasesCount = getOpenContactCasesCount();
     const pills = [
-      { id: 'all',        label: I18n.t('all_bookings') },
-      { id: 'pending',    label: pendingLabel },
-      { id: 'confirmed',  label: I18n.t('status_confirmed') },
-      { id: 'checked_in', label: I18n.t('status_checked_in') },
-      { id: 'completed',  label: I18n.t('status_completed') },
-      { id: 'cancelled',  label: I18n.t('status_cancelled') },
-      { id: 'no_show',    label: noShowLabel }
+      { id: 'all',              label: I18n.t('all_bookings') },
+      { id: 'confirmed',        label: I18n.t('status_confirmed') },
+      { id: 'checked_in',       label: I18n.t('status_checked_in') },
+      { id: 'completed',        label: I18n.t('status_completed') },
+      { id: 'cancelled',        label: I18n.t('status_cancelled') },
+      { id: 'no_show',          label: noShowLabel },
+      { id: 'pending',          label: pendingLabel, badge: counts.pending || 0, badgeTone: 'warn' },
+      { id: 'contact_required', label: I18n.t('contact_required_filter'), badge: openCasesCount, badgeTone: 'error' }
     ];
 
     return pills.map(p => `
       <button class="s09-ribbon-pill s09-ribbon-pill--${p.id} ${statusFilter === p.id ? 'active' : ''}" onclick="ScreenS09.setStatusFilter('${p.id}')" role="tab" aria-selected="${statusFilter === p.id}" aria-pressed="${statusFilter === p.id}">
         <span class="s09-ribbon-pill__label">${p.label}</span>
+        ${p.badge > 0 ? `<span class="s09-ribbon-pill__count ${p.badgeTone ? `s09-ribbon-pill__count--${p.badgeTone}` : ''}">${p.badge}</span>` : ''}
       </button>
     `).join('');
   }
@@ -985,7 +1217,7 @@ const ScreenS09 = (() => {
         <div class="s09-alert s09-alert--warn" style="background:var(--color-warning-container); border:1px solid var(--color-warning); border-radius:var(--radius-md, 8px); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px; box-sizing:border-box;">
           <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--color-on-warning-container); min-width:0; flex:1 1 200px;">
             <span class="ez-kpi-live-pulse ez-kpi-live-pulse--connecting"></span>
-            <span style="word-break:break-word;"><strong>${I18n.t('s02_ws_disconnected_title')}:</strong> ${I18n.t('s02_ws_auto_reconnect')}</span>
+            <span style="word-break:break-word;"><strong>${I18n.t('s02_sse_disconnected_title')}:</strong> ${I18n.t('s02_sse_auto_reconnect')}</span>
           </div>
           <button class="btn btn-sm btn-primary s09-btn-action" onclick="ScreenS09.forceReconnectLiveStream()" style="font-size:12px; min-height:36px; padding:6px 14px; white-space:nowrap; flex-shrink:0;">
             ${Components.icon('refresh', 12)} ${I18n.t('s02_reconnect_now')}
@@ -1095,20 +1327,26 @@ const ScreenS09 = (() => {
       `;
     }
 
+    if (b.contactCase) {
+      statusBadgesHtml += getContactCaseBadgeHtml(b.contactCase);
+    }
+
     // Tactile action buttons matching Basic Design §3.16:
     // [Approve] (primary)  [Check In] (light)  [No-Show] (elapsed)  [Assign] (red)
     let actionBtnsHtml = '';
     if (b.status === 'pending' || b.attention_needed) {
       actionBtnsHtml = `
         <button class="s09-row-btn s09-row-btn--approve" onclick="event.stopPropagation(); ScreenS09.approveBooking('${b.id}')" title="${I18n.t('approve')}">
-          <span style="color:var(--color-on-success-container); display:inline-flex;">${Components.icon('check', 12)}</span>
+          ${Components.icon('check', 12)}
           <span>${I18n.t('approve')}</span>
         </button>
         <button class="s09-row-btn s09-row-btn--default" onclick="event.stopPropagation(); ScreenS09.updateStatus('${b.id}', 'checked_in')" title="${I18n.t('check_in')}">
-          ${I18n.t('check_in')}
+          ${Components.icon('userCheck', 12)}
+          <span>${I18n.t('check_in')}</span>
         </button>
         <button class="s09-row-btn s09-row-btn--assign" onclick="event.stopPropagation(); ScreenS09.openBookingDetail('${b.id}')" title="${I18n.t('s02_assign')}">
-          ${I18n.t('s02_assign')}
+          ${Components.icon('grid', 12)}
+          <span>${I18n.t('s02_assign')}</span>
         </button>
       `;
     } else if (b.status === 'confirmed') {
@@ -1119,23 +1357,26 @@ const ScreenS09 = (() => {
 
       actionBtnsHtml = `
         <button class="s09-row-btn s09-row-btn--default" onclick="event.stopPropagation(); ScreenS09.updateStatus('${b.id}', 'checked_in')" title="${I18n.t('check_in')}">
-          ${I18n.t('check_in')}
+          ${Components.icon('userCheck', 12)}
+          <span>${I18n.t('check_in')}</span>
         </button>
         ${isElapsed ? `
-          <button class="s09-row-btn s09-row-btn--default" onclick="event.stopPropagation(); ScreenS09.updateStatus('${b.id}', 'no_show')" title="${I18n.t('no_show')}" style="color:var(--color-error); border-color:var(--color-error-container);">
+          <button class="s09-row-btn s09-row-btn--default" onclick="event.stopPropagation(); ScreenS09.updateStatus('${b.id}', 'no_show')" title="${I18n.t('no_show')}">
             ${Components.icon('userX', 12)} <span>${I18n.t('no_show')}</span>
           </button>
         ` : ''}
         ${!b.table ? `
           <button class="s09-row-btn s09-row-btn--assign" onclick="event.stopPropagation(); ScreenS09.openBookingDetail('${b.id}')" title="${I18n.t('s02_assign')}">
-            ${I18n.t('s02_assign')}
+            ${Components.icon('grid', 12)}
+            <span>${I18n.t('s02_assign')}</span>
           </button>
         ` : ''}
       `;
     } else if (b.status === 'checked_in') {
       actionBtnsHtml = `
         <button class="s09-row-btn s09-row-btn--verify" onclick="event.stopPropagation(); ScreenS09.updateStatus('${b.id}', 'completed')" title="${I18n.t('s02_seat')}">
-          ${I18n.t('s02_seat')}
+          ${Components.icon('checkCircle', 12)}
+          <span>${I18n.t('s02_seat')}</span>
         </button>
       `;
     } else if (b.status === 'no_show') {
@@ -1171,7 +1412,12 @@ const ScreenS09 = (() => {
       : `<span style="color:var(--color-on-error-container); font-weight:600; display:inline-flex; align-items:center; gap:3px;">${Components.icon('alertTriangle', 12)} ${I18n.t('s02_unassigned_table')}</span>`;
 
     const prefLabel = b.seating_pref || (b.preferred_seat_tags ? b.preferred_seat_tags.join(', ') : (b.table ? 'Standard' : 'No Preference'));
-    const guestDisplayName = String(b.name || '').replace(/^(Walk-in Party)\s*\(\s*\d+\s*Pax\s*\)$/i, '$1');
+    const rawGuestName = String(b.name || '').replace(/^(Walk-in Party)\s*\(\s*\d+\s*Pax\s*\)$/i, '$1');
+    const isContactMasked = Boolean(b.contactCase && !b.contactCase.revealed);
+    const guestDisplayName = isContactMasked ? maskGuestName(rawGuestName) : rawGuestName;
+    const phoneDisplayHtml = isContactMasked
+      ? `<span class="s09-ledger-row__phone" style="color:var(--color-on-surface-variant); cursor:default;">${maskPhoneNumber(b.phone)}</span>`
+      : `<a href="tel:${b.phone}" class="s09-ledger-row__phone" onclick="event.stopPropagation();">${b.phone}</a>`;
 
     return `
       <div class="s09-ledger-row ${b.id === activeConflictId || b.status === 'sync_conflict' ? 's09-ledger-row--conflict' : ''} ${b.id === activeTrialEndedId || b.sync_error === 'trial_ended' || b.status === 'sync_trial_ended' ? 's09-ledger-row--trial-ended' : ''}" tabindex="0" role="button" aria-label="${I18n.t('s09_booking_aria', { id: b.id, name: guestDisplayName, time: b.time })}" onclick="ScreenS09.openBookingDetail('${b.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ScreenS09.openBookingDetail('${b.id}');}">
@@ -1188,7 +1434,7 @@ const ScreenS09 = (() => {
             </div>
           </div>
           <div class="s09-ledger-row__meta-line">
-            <a href="tel:${b.phone}" class="s09-ledger-row__phone" onclick="event.stopPropagation();">${b.phone}</a>
+            ${phoneDisplayHtml}
             <span>•</span>
             ${tableLabel}
             <span>•</span>
@@ -1206,6 +1452,26 @@ const ScreenS09 = (() => {
   // ============================================================
   // DAY VIEW (Image 2) — Clean, High-End Card List with Service Header
   // ============================================================
+  /**
+   * Sort bookings within a time-slot group by operational action priority:
+   * Pending / Attention Needed -> Confirmed -> Checked-in -> Completed -> Cancelled / No-Show.
+   */
+  function sortBookingsByActionPriority(bookings) {
+    const getPriority = (b) => {
+      if (b.status === 'pending' || isAttentionRequired(b)) return 0;
+      if (b.status === 'confirmed') return 1;
+      if (b.status === 'checked_in') return 2;
+      if (b.status === 'completed') return 3;
+      return 4;
+    };
+    return [...bookings].sort((a, b) => {
+      const pa = getPriority(a);
+      const pb = getPriority(b);
+      if (pa !== pb) return pa - pb;
+      return String(a.id || '').localeCompare(String(b.id || ''));
+    });
+  }
+
   function renderDayView(list) {
     if (!list || list.length === 0) {
       return `
@@ -1251,6 +1517,52 @@ const ScreenS09 = (() => {
     const allForDay = getAllReservations().filter(b => b.date === selectedDate);
     const capStats = calculateDayCapacity(selectedDate, allForDay);
 
+    let dayContentHtml = '';
+    if (timeFilter === 'all') {
+      dayContentHtml = `
+        <div class="s09-day-service-list">
+          ${list.map(b => renderLedgerRow(b)).join('')}
+        </div>
+      `;
+    } else {
+      // Group bookings by time slot when a specific time filter is active
+      const slotMap = new Map();
+      list.forEach(b => {
+        const key = b.time || '--:--';
+        if (!slotMap.has(key)) slotMap.set(key, []);
+        slotMap.get(key).push(b);
+      });
+      const sortedSlots = Array.from(slotMap.keys()).sort();
+
+      const timeGroupCardsHtml = sortedSlots.map(slotTime => {
+        const slotBookings = sortBookingsByActionPriority(slotMap.get(slotTime));
+        const slotPax = slotBookings.reduce((sum, b) => sum + (parseInt(b.guests, 10) || 0), 0);
+        const countUnit = slotBookings.length === 1 ? I18n.t('booking') : I18n.t('bookings_count_unit');
+        return `
+          <div class="s09-week-group-card s09-day-time-group">
+            <div class="s09-week-group-header">
+              <div class="s09-week-group-title s09-day-time-group__title">
+                ${Components.icon('clock', 15)}
+                <span>${slotTime}</span>
+              </div>
+              <div class="s09-week-group-meta">
+                <span class="s09-week-group-counts">${slotBookings.length} ${countUnit} · ${slotPax} pax</span>
+              </div>
+            </div>
+            <div class="s09-week-group-body s09-day-time-group-grid">
+              ${slotBookings.map(b => renderLedgerRow(b)).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      dayContentHtml = `
+        <div class="s09-day-time-groups">
+          ${timeGroupCardsHtml}
+        </div>
+      `;
+    }
+
     return `
       <div class="s09-day-list-view">
         <div class="s09-day-service-header">
@@ -1263,9 +1575,7 @@ const ScreenS09 = (() => {
           </div>
         </div>
         ${renderDayCapacityMeter(capStats, allForDay)}
-        <div class="s09-day-service-list">
-          ${list.map(b => renderLedgerRow(b)).join('')}
-        </div>
+        ${dayContentHtml}
       </div>
     `;
   }
@@ -1954,31 +2264,31 @@ const ScreenS09 = (() => {
     if (b.status === 'confirmed') {
       actionBtnHtml = `
         <button class="s09-week-col-btn s09-week-col-btn--primary" onclick="event.stopPropagation(); ScreenS09.updateStatus('${b.id}', 'checked_in')">
-          ${I18n.t('check_in')}
+          ${Components.icon('userCheck', 11)} <span>${I18n.t('check_in')}</span>
         </button>
       `;
     } else if (b.status === 'checked_in') {
       actionBtnHtml = `
         <button class="s09-week-col-btn s09-week-col-btn--solid-primary" onclick="event.stopPropagation(); ScreenS09.updateStatus('${b.id}', 'completed')">
-          ${I18n.t('s02_seat')}
+          ${Components.icon('checkCircle', 11)} <span>${I18n.t('s02_seat')}</span>
         </button>
       `;
     } else if (b.status === 'pending' || b.attention_needed) {
       actionBtnHtml = `
         <button class="s09-week-col-btn s09-week-col-btn--solid-primary" onclick="event.stopPropagation(); ScreenS09.approveBooking('${b.id}')">
-          ${I18n.t('s02_verify')}
+          ${Components.icon('check', 11)} <span>${I18n.t('s02_verify')}</span>
         </button>
       `;
     } else if (b.status === 'no_show') {
       actionBtnHtml = `
         <button class="s09-week-col-btn s09-week-col-btn--warn" onclick="event.stopPropagation(); ScreenS09.openUndoNoShowModal('${b.id}')">
-          ${I18n.t('undo_no_show')}
+          ${Components.icon('rotateCcw', 11)} <span>${I18n.t('undo_no_show')}</span>
         </button>
       `;
     } else {
       actionBtnHtml = `
         <button class="s09-week-col-btn s09-week-col-btn--ghost" onclick="event.stopPropagation(); ScreenS09.openBookingDetail('${b.id}')">
-          ${I18n.t('details')}
+          <span>${I18n.t('details')}</span> ${Components.icon('chevronRight', 11)}
         </button>
       `;
     }
@@ -2034,17 +2344,17 @@ const ScreenS09 = (() => {
     let mobileActionBtns = '';
     if (b.status === 'confirmed') {
       mobileActionBtns = `
-        <button class="s09-touch-btn s09-touch-btn--success" onclick="event.stopPropagation(); ScreenS09.updateStatus('${b.id}', 'checked_in')">${Components.icon('check', 13)} ${I18n.t('check_in')}</button>
+        <button class="s09-touch-btn s09-touch-btn--success" onclick="event.stopPropagation(); ScreenS09.updateStatus('${b.id}', 'checked_in')">${Components.icon('userCheck', 13)} ${I18n.t('check_in')}</button>
         <button class="s09-touch-btn s09-touch-btn--danger" onclick="event.stopPropagation(); ScreenS09.updateStatus('${b.id}', 'no_show')">${Components.icon('x', 13)} No-show</button>
       `;
     } else if (b.status === 'pending') {
       mobileActionBtns = `
-        <button class="s09-touch-btn s09-touch-btn--success" onclick="event.stopPropagation(); ScreenS09.approveBooking('${b.id}')">${Components.icon('check', 13)} ${I18n.t('confirm')}</button>
+        <button class="s09-touch-btn s09-touch-btn--primary" onclick="event.stopPropagation(); ScreenS09.approveBooking('${b.id}')">${Components.icon('check', 13)} ${I18n.t('confirm')}</button>
         <button class="s09-touch-btn s09-touch-btn--danger" onclick="event.stopPropagation(); ScreenS09.updateStatus('${b.id}', 'cancelled')">${Components.icon('x', 13)} ${I18n.t('cancel')}</button>
       `;
     } else if (b.status === 'checked_in') {
       mobileActionBtns = `
-        <button class="s09-touch-btn s09-touch-btn--primary" onclick="event.stopPropagation(); ScreenS09.updateStatus('${b.id}', 'completed')">${Components.icon('check', 13)} Complete</button>
+        <button class="s09-touch-btn s09-touch-btn--primary" onclick="event.stopPropagation(); ScreenS09.updateStatus('${b.id}', 'completed')">${Components.icon('checkCircle', 13)} Complete</button>
       `;
     } else if (b.status === 'no_show') {
       mobileActionBtns = `
@@ -2052,25 +2362,30 @@ const ScreenS09 = (() => {
       `;
     }
 
+    const isContactMasked = Boolean(b.contactCase && !b.contactCase.revealed);
+    const mobileDisplayName = isContactMasked ? maskGuestName(b.name) : b.name;
+    const mobileContactBadge = b.contactCase ? getContactCaseBadgeHtml(b.contactCase) : '';
+
     return `
       <div class="s09-mobile-booking-card ${b.id === activeConflictId || b.status === 'sync_conflict' ? 's09-ledger-row--conflict' : ''} ${b.id === activeTrialEndedId || b.sync_error === 'trial_ended' || b.status === 'sync_trial_ended' ? 's09-ledger-row--trial-ended' : ''}"
            tabindex="0"
            role="button"
-           aria-label="${I18n.t('s09_booking_guests_aria', { id: b.id, name: b.name, guests: b.guests, time: `${b.date} ${formatTime12h(b.time)}` })}"
+           aria-label="${I18n.t('s09_booking_guests_aria', { id: b.id, name: mobileDisplayName, guests: b.guests, time: `${b.date} ${formatTime12h(b.time)}` })}"
            onclick="ScreenS09.openBookingDetail('${b.id}')"
            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ScreenS09.openBookingDetail('${b.id}');}">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px;">
           <div>
-            <div style="font-size:16px; font-weight:700; color:var(--color-on-surface);">${b.name}</div>
+            <div style="font-size:16px; font-weight:700; color:var(--color-on-surface);">${mobileDisplayName}</div>
             <div style="font-size:12px; color:var(--color-on-surface-variant); margin-top:2px;">
               <span style="display:inline-flex;align-items:center;gap:3px;">${Components.icon('calendar', 11)} ${b.date.slice(5)}</span>
               <span style="margin-left:6px;display:inline-flex;align-items:center;gap:3px;">${Components.icon('clock', 11)} ${formatTime12h(b.time)}</span>
             </div>
           </div>
-          <div class="s09-ledger-row__badges-inline">
+          <div class="s09-ledger-row__badges-inline" style="display:flex; align-items:center; gap:4px; flex-wrap:wrap; justify-content:flex-end;">
             ${(typeof Components !== 'undefined' && Components.reservationStatusBadges)
               ? Components.reservationStatusBadges(b, { isUncheckedIn, isOutOfHours })
               : `<span class="s09-booking-cell__status" style="background:${sc.bg}; color:${sc.text};"><span class="s09-booking-cell__dot" style="background:${sc.dot};"></span><span>${I18n.t('status_' + b.status) || b.status}</span></span>`}
+            ${mobileContactBadge}
           </div>
         </div>
         <div style="display:flex; align-items:center; gap:12px; font-size:12px; color:var(--color-on-surface-variant); margin-bottom:${mobileActionBtns ? '8px' : '0'};">
@@ -2099,18 +2414,21 @@ function renderListView(list) {
       const isPendingSync = b.pending_sync === true || b.source === 'offline_queue';
       const hasConflict = b.status === 'sync_conflict';
       const sc = getStatusStyle(b.status);
+      const isContactMasked = Boolean(b.contactCase && !b.contactCase.revealed);
+      const listDisplayName = isContactMasked ? maskGuestName(b.name) : b.name;
+      const listContactBadge = b.contactCase ? getContactCaseBadgeHtml(b.contactCase) : '';
 
       return `
         <tr class="s09-list-row ${hasConflict || b.id === activeConflictId ? 's09-list-row--conflict' : ''} ${b.id === activeTrialEndedId || b.sync_error === 'trial_ended' || b.status === 'sync_trial_ended' ? 's09-list-row--trial-ended' : ''}"
             tabindex="0"
             role="button"
-            aria-label="${I18n.t('s09_booking_guests_aria', { id: b.id, name: b.name, guests: b.guests, time: `${b.date} ${formatTime12h(b.time)}` })}"
+            aria-label="${I18n.t('s09_booking_guests_aria', { id: b.id, name: listDisplayName, guests: b.guests, time: `${b.date} ${formatTime12h(b.time)}` })}"
             onclick="ScreenS09.openBookingDetail('${b.id}')"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ScreenS09.openBookingDetail('${b.id}');}">
           <td style="white-space:nowrap;"><span class="s-booking-id">${b.id}</span></td>
           <td style="white-space:nowrap; word-break:keep-all;">
             <div class="s-customer-name" style="font-weight:600; color:var(--color-on-surface); white-space:nowrap; display:inline-flex; align-items:center; gap:4px;">
-              <span>${b.name}</span>
+              <span>${listDisplayName}</span>
               ${isNonMember ? `<span class="s09-tag s09-tag--phone" title="${I18n.t('s09_guest_tag_title')}">` + Components.icon('phone', 11) + '</span>' : ''}
             </div>
           </td>
@@ -2122,22 +2440,23 @@ function renderListView(list) {
               ${(typeof Components !== 'undefined' && Components.reservationStatusBadges)
                 ? Components.reservationStatusBadges(b, { isUncheckedIn, isOutOfHours })
                 : `<span class="s09-booking-cell__status" style="background:${sc.bg}; color:${sc.text};"><span class="s09-booking-cell__dot" style="background:${sc.dot};"></span><span>${I18n.t('status_' + b.status) || b.status}</span></span>`}
+              ${listContactBadge}
             </div>
           </td>
           <td onclick="event.stopPropagation();" style="white-space:nowrap;">
             <div style="display:flex; gap:4px;">
               ${b.status === 'confirmed' ? `
-                <button class="btn btn-sm s09-btn-action s09-btn-action--success" onclick="ScreenS09.updateStatus('${b.id}', 'checked_in')">${I18n.t('check_in')}</button>
-                <button class="btn btn-sm s09-btn-action s09-btn-action--danger" onclick="ScreenS09.updateStatus('${b.id}', 'no_show')">${I18n.t('no_show')}</button>
+                <button class="btn btn-sm s09-btn-action s09-btn-action--success" onclick="ScreenS09.updateStatus('${b.id}', 'checked_in')">${Components.icon('userCheck', 12)} ${I18n.t('check_in')}</button>
+                <button class="btn btn-sm s09-btn-action s09-btn-action--danger" onclick="ScreenS09.updateStatus('${b.id}', 'no_show')">${Components.icon('userX', 12)} ${I18n.t('no_show')}</button>
               ` : ''}
               ${b.status === 'no_show' ? `
                 <button class="btn btn-sm s09-btn-action s09-btn-action--warning" style="font-weight:600; display:inline-flex; align-items:center; gap:4px;" onclick="ScreenS09.openUndoNoShowModal('${b.id}')">${Components.icon('rotateCcw', 12)} ${I18n.t('undo_no_show')}</button>
               ` : ''}
               ${b.status === 'pending' ? `
-                <button class="btn btn-sm s09-btn-action s09-btn-action--success" onclick="ScreenS09.approveBooking('${b.id}')">${I18n.t('confirm')}</button>
-                <button class="btn btn-sm s09-btn-action s09-btn-action--danger" onclick="ScreenS09.updateStatus('${b.id}', 'cancelled')">${I18n.t('cancel')}</button>
+                <button class="btn btn-sm btn-primary s09-btn-action" onclick="ScreenS09.approveBooking('${b.id}')">${Components.icon('check', 12)} ${I18n.t('confirm')}</button>
+                <button class="btn btn-sm s09-btn-action s09-btn-action--danger" onclick="ScreenS09.updateStatus('${b.id}', 'cancelled')">${Components.icon('x', 12)} ${I18n.t('cancel')}</button>
               ` : ''}
-              <button class="btn btn-sm btn-ghost s09-btn-action s09-btn-action--details" onclick="ScreenS09.openBookingDetail('${b.id}')">${I18n.t('details')}</button>
+              <button class="btn btn-sm btn-ghost s09-btn-action s09-btn-action--details" onclick="ScreenS09.openBookingDetail('${b.id}')">${I18n.t('details')} ${Components.icon('chevronRight', 12)}</button>
             </div>
           </td>
         </tr>
@@ -2368,6 +2687,13 @@ function renderListView(list) {
   }
 
   function setRange(range) {
+    if (range === 'contact_cases') {
+      statusFilter = 'contact_required';
+      activeRange = 'all';
+      activeView = 'list';
+      render();
+      return;
+    }
     activeRange = range;
     if (range === 'month') {
       activeView = 'month';
@@ -2509,7 +2835,11 @@ function renderListView(list) {
   }
 
   function setTimeFilter(val) {
-    timeFilter = val || 'all';
+    if (!val || val === 'all' || timeFilter === val) {
+      timeFilter = 'all';
+    } else {
+      timeFilter = val;
+    }
     render();
   }
 
@@ -2526,6 +2856,7 @@ function renderListView(list) {
   function resetFilters() {
     searchQuery = '';
     statusFilter = 'all';
+    contactStatusFilter = 'all';
     shiftFilter = 'all';
     timeFilter = 'all';
     attentionOnly = false;
@@ -2559,18 +2890,30 @@ function renderListView(list) {
     const res = (MockData.shopReservations || []).find(r => r.id === id);
     if (!res) return;
     const isGuest = !res.user_id || res.user_id === 'null' || res.user_id === null;
-    const isMm = (typeof I18n !== 'undefined' && I18n.getLocale && I18n.getLocale() === 'my');
+    const isOnlineSource = (res.source === 'online' || !res.source);
 
-    // If non-member guest without phone verification, show confirmation prompt (BD §3.16)
-    if (isGuest && !res.guest_phone_verified_at) {
-      const confirmMsg = isMm
-        ? `ဧည့်သည် "${res.name}" ၏ ဖုန်း (${res.phone || 'မရှိပါ'}) သို့ ဆက်သွယ်ပြီး ဘွတ်ကင်အား စိစစ်အတည်ပြုပြီးပြီလား?`
-        : (I18n.t('confirm_guest_phone_msg', { name: res.name, phone: res.phone || '' }));
-
-      if (window.confirm(confirmMsg)) {
-        res.guest_phone_verified_at = new Date().toISOString();
-        res.attention_needed = false;
-        updateStatus(id, 'confirmed');
+    // If non-member online guest without phone verification, show canonical confirmation modal (BD §3.16)
+    if (isGuest && isOnlineSource && !res.guest_phone_verified_at) {
+      const confirmMsg = I18n.t('confirm_guest_phone_msg', { name: res.name, phone: res.phone || '' });
+      if (typeof Components !== 'undefined' && typeof Components.modal === 'function') {
+        Components.modal({
+          title: I18n.t('confirm_guest_phone_title'),
+          size: 'sm',
+          body: `<p style="margin:0; font-size:13.5px; line-height:1.55; color:var(--color-on-surface);">${confirmMsg}</p>`,
+          actions: [
+            { label: I18n.t('cancel'), variant: 'secondary', onClick: (close) => close() },
+            {
+              label: I18n.t('confirm_guest_phone_btn'),
+              variant: 'primary',
+              onClick: (close) => {
+                res.guest_phone_verified_at = new Date().toISOString();
+                res.attention_needed = false;
+                close();
+                updateStatus(id, 'confirmed');
+              }
+            }
+          ]
+        });
       }
       return;
     }
@@ -2730,15 +3073,18 @@ function renderListView(list) {
 
     if (scenarioId === 'normal') {
       isOffline = false;
+      isWsDisconnected = false;
       pendingSyncCount = 0;
       activeConflictId = null;
       isCacheStale = false;
+      if (activeRange === 'contact_cases') activeRange = 'day';
       lastUpdatedTime = formatCurrentUpdatedTime();
       if (typeof MockData !== 'undefined' && MockData.shopReservations) {
         MockData.shopReservations = MockData.shopReservations.filter(r => 
           !r.id.startsWith('SR-R') && 
           !r.id.startsWith('SR-P') && 
           r.id !== 'SR-999' && 
+          r.id !== 'SR-LS01' && 
           r.id !== 'SR-TE01' && 
           r.id !== 'SR-UC01' && 
           r.id !== 'SR-GP01' && 
@@ -2910,6 +3256,41 @@ function renderListView(list) {
         });
       }
       showToast('success', I18n.t('s09_toast_peak_rush'), I18n.t('s09_toast_peak_rush_desc'));
+    } else if (scenarioId === 'contact_cases') {
+      isOffline = false;
+      isWsDisconnected = false;
+      isCacheStale = false;
+      activeRange = 'contact_cases';
+      showToast('info', I18n.t('contact_cases_title'), I18n.t('contact_cases_subtitle'));
+    } else if (scenarioId === 'late_sync') {
+      isOffline = false;
+      isWsDisconnected = false;
+      isCacheStale = false;
+      activeRange = 'day';
+      const lateBooking = {
+        id: 'SR-LS01',
+        reservation_no: 'BK-20260720-777',
+        name: 'U Min Thu (Arrived Late-Sync)',
+        phone: '+95 9 420 551 223',
+        date: selectedDate,
+        time: '12:30',
+        guests: 4,
+        table: 'T-02',
+        status: 'confirmed',
+        sync_status: 'arrived_late_sync',
+        arrived_while_offline: true,
+        source: 'phone',
+        user_id: null,
+        notes: 'Guest arrived while offline; synced after billing close. Requires arrival & billing reconciliation.'
+      };
+      if (typeof MockData !== 'undefined' && MockData.shopReservations && !MockData.shopReservations.some(r => r.id === 'SR-LS01')) {
+        MockData.shopReservations.unshift(lateBooking);
+      }
+      showToast('warning', I18n.t('sync_arrived_title'), I18n.t('sync_arrived_desc'));
+    } else if (scenarioId === 'sse_disconnected') {
+      isOffline = false;
+      isWsDisconnected = true;
+      showToast('warning', I18n.t('s02_sse_disconnected_title'), I18n.t('s02_sse_auto_reconnect'));
     }
 
     render();
@@ -2998,6 +3379,7 @@ function renderListView(list) {
 
   function forceReconnectLiveStream() {
     isWsDisconnected = false;
+    lastUpdatedTime = formatCurrentUpdatedTime();
     showToast('success', I18n.t('s09_toast_stream_reconnected'), I18n.t('s09_toast_stream_reconnected_desc'));
     render();
   }
@@ -3034,10 +3416,10 @@ function renderListView(list) {
     }
   }
 
-  function updateRibbonScrollButtons() {
-    const ribbon = document.getElementById('s09-tier4-ribbon');
-    const prevBtn = document.getElementById('s09-ribbon-prev-btn') || document.querySelector('.s09-ribbon-scroll-btn--prev');
-    const nextBtn = document.getElementById('s09-ribbon-next-btn') || document.querySelector('.s09-ribbon-scroll-btn--next');
+  function updateHorizontalScrollButtons(ribbonId, prevBtnId, nextBtnId) {
+    const ribbon = document.getElementById(ribbonId);
+    const prevBtn = document.getElementById(prevBtnId);
+    const nextBtn = document.getElementById(nextBtnId);
     if (!ribbon || !prevBtn || !nextBtn) return;
 
     // Content fits without scrolling (desktop or wide viewports)
@@ -3065,35 +3447,53 @@ function renderListView(list) {
     }
   }
 
-  function slideRibbon(offset) {
-    const ribbon = document.getElementById('s09-tier4-ribbon');
+  function updateRibbonScrollButtons() {
+    updateHorizontalScrollButtons('s09-tier4-ribbon', 's09-ribbon-prev-btn', 's09-ribbon-next-btn');
+    updateHorizontalScrollButtons('s09-time-ribbon', 's09-time-prev-btn', 's09-time-next-btn');
+  }
+
+  function slideHorizontalRibbon(ribbonId, prevBtnId, nextBtnId, offset) {
+    const ribbon = document.getElementById(ribbonId);
     if (ribbon) {
       ribbon.scrollBy({ left: offset, behavior: 'smooth' });
-      setTimeout(updateRibbonScrollButtons, 320);
+      setTimeout(() => updateHorizontalScrollButtons(ribbonId, prevBtnId, nextBtnId), 320);
     }
   }
 
-  function attachRibbonScrollHandlers() {
-    const ribbon = document.getElementById('s09-tier4-ribbon');
+  function slideRibbon(offset) {
+    slideHorizontalRibbon('s09-tier4-ribbon', 's09-ribbon-prev-btn', 's09-ribbon-next-btn', offset);
+  }
+
+  function slideTimeRibbon(offset) {
+    slideHorizontalRibbon('s09-time-ribbon', 's09-time-prev-btn', 's09-time-next-btn', offset);
+  }
+
+  function attachHorizontalRibbonHandlers(ribbonId, prevBtnId, nextBtnId) {
+    const ribbon = document.getElementById(ribbonId);
     if (!ribbon) return;
 
+    const refreshButtons = () => updateHorizontalScrollButtons(ribbonId, prevBtnId, nextBtnId);
+
     // Check scroll buttons on ribbon scroll
-    ribbon.addEventListener('scroll', updateRibbonScrollButtons, { passive: true });
+    if (!ribbon.__scrollBound) {
+      ribbon.__scrollBound = true;
+      ribbon.addEventListener('scroll', refreshButtons, { passive: true });
+    }
 
     // Responsive window resize & ResizeObserver listeners
     if (!ribbon.__resizeBound) {
       ribbon.__resizeBound = true;
-      // RAF-throttled: updateRibbonScrollButtons reads scrollWidth/clientWidth
+      // RAF-throttled: updateHorizontalScrollButtons reads scrollWidth/clientWidth
       // (layout-forcing properties); capping to 60fps prevents layout thrash on drag
       let _ribbonResizeRAF = false;
       window.addEventListener('resize', () => {
         if (!_ribbonResizeRAF) {
           _ribbonResizeRAF = true;
-          requestAnimationFrame(() => { updateRibbonScrollButtons(); _ribbonResizeRAF = false; });
+          requestAnimationFrame(() => { refreshButtons(); _ribbonResizeRAF = false; });
         }
       }, { passive: true });
       if (typeof ResizeObserver !== 'undefined') {
-        const ro = new ResizeObserver(() => updateRibbonScrollButtons());
+        const ro = new ResizeObserver(() => refreshButtons());
         ro.observe(ribbon);
         if (ribbon.parentElement) ro.observe(ribbon.parentElement);
       }
@@ -3106,7 +3506,7 @@ function renderListView(list) {
         if (e.deltaY !== 0 && Math.abs(e.deltaY) >= Math.abs(e.deltaX)) {
           e.preventDefault();
           ribbon.scrollLeft += e.deltaY;
-          updateRibbonScrollButtons();
+          refreshButtons();
         }
       }, { passive: false });
     }
@@ -3135,14 +3535,14 @@ function renderListView(list) {
           hasDragged = true;
         }
         ribbon.scrollLeft = scrollLeft - walk;
-        updateRibbonScrollButtons();
+        refreshButtons();
       });
 
       window.addEventListener('mouseup', () => {
         if (!isDown) return;
         isDown = false;
         ribbon.classList.remove('dragging');
-        updateRibbonScrollButtons();
+        refreshButtons();
       });
 
       // Prevent pill button click if the user was actively dragging
@@ -3156,8 +3556,13 @@ function renderListView(list) {
     }
 
     // Immediate calculation + delayed check for font rendering
-    updateRibbonScrollButtons();
-    setTimeout(updateRibbonScrollButtons, 60);
+    refreshButtons();
+    setTimeout(refreshButtons, 60);
+  }
+
+  function attachRibbonScrollHandlers() {
+    attachHorizontalRibbonHandlers('s09-tier4-ribbon', 's09-ribbon-prev-btn', 's09-ribbon-next-btn');
+    attachHorizontalRibbonHandlers('s09-time-ribbon', 's09-time-prev-btn', 's09-time-next-btn');
   }
 
   // ============================================================
@@ -3292,7 +3697,9 @@ function renderListView(list) {
 
     const isMobile = (typeof window !== 'undefined' && window.innerWidth < 768);
     let viewHtml = '';
-    if (activeRange === 'day') {
+    if (statusFilter === 'contact_required') {
+      viewHtml = renderListView(filtered);
+    } else if (activeRange === 'day') {
       viewHtml = renderDayView(filtered);
     } else if (activeRange === 'week') {
       if (isMobile) {
@@ -3442,6 +3849,7 @@ function renderListView(list) {
     render,
     resetFilters,
     slideRibbon,
+    slideTimeRibbon,
     updateRibbonScrollButtons,
     setView,
     setRange,
@@ -3487,6 +3895,13 @@ function renderListView(list) {
     forceResync,
     forceReconnectLiveStream,
     toggleLiveStreamDisconnect,
+    getReservationById,
+    claimAndRevealContactCase,
+    updateContactCaseStatus,
+    escalateContactCase,
+    setContactStatusFilter,
+    maskGuestName,
+    maskPhoneNumber,
     toggleMobileSearch: () => { isMobileSearchOpen = !isMobileSearchOpen; render(); },
     toggleUtilityMenu: (e) => { if (e) e.stopPropagation(); isUtilityMenuOpen = !isUtilityMenuOpen; render(); },
     closeUtilityMenu: () => { if (isUtilityMenuOpen) { isUtilityMenuOpen = false; render(); } },
@@ -3616,6 +4031,27 @@ const ScreenS09DemoStates = {
       helpMm: 'ယနေ့အတွက် ကြိုတင်စာရင်း မရှိသေးသည့် အခြေအနေ',
       icon: 'calendar',
       apply: () => ScreenS09.setScenario('empty')
+    },
+    {
+      id: 'contact_cases',
+      label: 'Shop Contact Cases (Email Failed)',
+      helpMm: 'Email မရှိ သို့မဟုတ် မရောက်သဖြင့် ဆိုင်မှ ဖုန်းဆက်ရမည့် အမှုစာရင်း',
+      icon: 'phone',
+      apply: () => ScreenS09.setScenario('contact_cases')
+    },
+    {
+      id: 'late_sync',
+      label: 'Arrived Late-Sync Reconciliation',
+      helpMm: 'အင်တာနက်ပြတ်စဉ် လာရောက်ပြီးမှ နောက်ကျ စင့်ခ်လုပ်ထားသည့် ဘွတ်ကင် စစ်ဆေးရန်',
+      icon: 'clock',
+      apply: () => ScreenS09.setScenario('late_sync')
+    },
+    {
+      id: 'sse_disconnected',
+      label: 'SSE Live Stream Disconnected',
+      helpMm: 'SSE တိုက်ရိုက်အပ်ဒိတ် ပြတ်တောက်ပြီး Snapshot ပြန်ယူရန် လိုအပ်သည့် အခြေအနေ',
+      icon: 'refresh',
+      apply: () => ScreenS09.setScenario('sse_disconnected')
     }
   ],
   renderDiagnostics: () => {

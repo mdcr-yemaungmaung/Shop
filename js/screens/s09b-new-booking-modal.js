@@ -1500,13 +1500,13 @@ const ScreenS09B = (() => {
             </div>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-left: 26px;">
-            <button type="button" class="s09b-alt-slot-btn" onclick="ScreenS09B.selectAlternativeSlot('19:30')" style="padding: 6px 12px; font-size: 12px; font-weight: 600; border-radius:var(--radius-sm); background: var(--color-surface); border: 1px solid var(--color-account-status-remanded); color: var(--color-on-warning-container); cursor: pointer;">
+            <button type="button" class="s09b-alt-slot-btn" onclick="ScreenS09B.selectAlternativeSlot('19:30')" style="padding: 6px 12px; font-size: 12px; font-weight: 600; border-radius:var(--radius-sm); background: var(--color-surface); border: 1px solid var(--color-outline-variant); color: var(--color-on-surface); cursor: pointer;">
               Alternative: 19:30 (+30m)
             </button>
-            <button type="button" class="s09b-alt-slot-btn" onclick="ScreenS09B.selectAlternativeSlot('20:00')" style="padding: 6px 12px; font-size: 12px; font-weight: 600; border-radius:var(--radius-sm); background: var(--color-surface); border: 1px solid var(--color-account-status-remanded); color: var(--color-on-warning-container); cursor: pointer;">
+            <button type="button" class="s09b-alt-slot-btn" onclick="ScreenS09B.selectAlternativeSlot('20:00')" style="padding: 6px 12px; font-size: 12px; font-weight: 600; border-radius:var(--radius-sm); background: var(--color-surface); border: 1px solid var(--color-outline-variant); color: var(--color-on-surface); cursor: pointer;">
               Alternative: 20:00 (+60m)
             </button>
-            <button type="button" class="s09b-alt-slot-btn" onclick="ScreenS09B.selectAlternativeSlot('auto_table')" style="padding: 6px 12px; font-size: 12px; font-weight: 600; border-radius:var(--radius-sm); background: var(--color-surface); border: 1px solid var(--color-account-status-remanded); color: var(--color-on-warning-container); cursor: pointer;">
+            <button type="button" class="s09b-alt-slot-btn" onclick="ScreenS09B.selectAlternativeSlot('auto_table')" style="padding: 6px 12px; font-size: 12px; font-weight: 600; border-radius:var(--radius-sm); background: var(--color-surface); border: 1px solid var(--color-outline-variant); color: var(--color-on-surface); cursor: pointer;">
               ${I18n.t('s10_switch_to_auto_table')}
             </button>
           </div>

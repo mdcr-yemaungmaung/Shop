@@ -1572,8 +1572,29 @@ var Components = (() => {
       badges.push(reservationStatusBadge(b.status));
     }
 
-    // 2. Pending sync badge (offline queue or pending_sync)
-    if (b.pending_sync || b.source === 'offline_queue') {
+    // 2. Offline Sync Lifecycle Badges (pending_sync / retrying / synced / arrived_late_sync)
+    if (b.sync_status === 'retrying') {
+      badges.push(`
+        <span class="s09-booking-cell__status" style="background:var(--color-warning-container); color:var(--color-on-warning-container); border:1px solid var(--color-warning); font-size:11.5px; font-weight:600; display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:var(--radius-full, 9999px);" title="${I18n.t('cmp_badge_retrying_sync')}">
+          ${icon('refresh', 12)}
+          <span>${I18n.t('cmp_badge_retrying_sync')}</span>
+        </span>
+      `);
+    } else if (b.sync_status === 'arrived_late_sync') {
+      badges.push(`
+        <span class="s09-booking-cell__status" style="background:var(--color-warning-container); color:var(--color-on-warning-container); border:1px solid var(--color-warning); font-size:11.5px; font-weight:600; display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:var(--radius-full, 9999px);" title="${I18n.t('cmp_badge_late_sync_review')}">
+          ${icon('clock', 12)}
+          <span>${I18n.t('cmp_badge_late_sync_review')}</span>
+        </span>
+      `);
+    } else if (b.sync_status === 'synced') {
+      badges.push(`
+        <span class="s09-booking-cell__status" style="background:var(--color-success-container); color:var(--color-on-success-container); border:1px solid var(--color-success); font-size:11.5px; font-weight:600; display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:var(--radius-full, 9999px);" title="${I18n.t('cmp_badge_synced')}">
+          ${icon('checkCircle', 12)}
+          <span>${I18n.t('cmp_badge_synced')}</span>
+        </span>
+      `);
+    } else if (b.pending_sync || b.source === 'offline_queue') {
       badges.push(`
         <span class="s09-booking-cell__status" style="background:var(--color-info-container); color:var(--color-primary); border:1px solid var(--color-outline-variant); font-size:11.5px; font-weight:600; display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:var(--radius-full, 9999px);" title="${I18n.t('pending_sync')}">
           ${icon('refresh', 12)}
@@ -1610,9 +1631,10 @@ var Components = (() => {
       `);
     }
 
-    // 5. Guest Callback Required (BD §3.16 / §3.27)
+    // 5. Guest Callback Required (BD §3.16 / §3.27 — online guest pending only)
     const isGuest = !b.user_id || b.user_id === 'null' || b.user_id === null;
-    if (isGuest && b.status === 'pending' && !b.guest_phone_verified_at) {
+    const isOnlineSource = (b.source === 'online' || !b.source);
+    if (isGuest && isOnlineSource && b.status === 'pending' && !b.guest_phone_verified_at) {
       badges.push(`
         <span class="s09-booking-cell__status" style="background:var(--color-info-container); color:var(--color-primary); border:1px solid var(--color-outline-variant); font-size:11.5px; font-weight:600; display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:var(--radius-full, 9999px);" title="${I18n.t('callback_required_tooltip')}">
           ${icon('phone', 12)}
@@ -2557,7 +2579,7 @@ var Components = (() => {
         let spaceAbove = triggerRect.top;
 
         // Container-aware detection: if inside a scrollable modal body or panel, check container bounds!
-        const scrollContainer = el.closest('.modal__body, .modal, .glass-panel, [style*="overflow"]');
+        const scrollContainer = el.closest('.modal__body, .modal, .s09b-modal-body, [class*="-modal-body"], .glass-panel, [style*="overflow"]');
         if (scrollContainer) {
           const containerRect = scrollContainer.getBoundingClientRect();
           const containerSpaceBelow = containerRect.bottom - triggerRect.bottom;
@@ -2894,7 +2916,7 @@ var Components = (() => {
             popover.style.removeProperty('pointer-events');
 
             const popWidth = Math.max(popover.offsetWidth || 0, 280);
-            const modalBody = el.closest('.modal__body') || modalEl;
+            const modalBody = el.closest('.modal__body, .s09b-modal-body, [class*="-modal-body"]') || modalEl;
             const bodyRect = modalBody.getBoundingClientRect();
 
             // Right alignment detection if overflowing modal boundary
@@ -4210,7 +4232,11 @@ window.addEventListener('scroll', (e) => {
       e.target.closest('.ez-timepicker-popover') ||
       e.target.closest('.custom-select-menu') ||
       e.target.closest('.modal__body') ||
-      e.target.closest('.modal')
+      e.target.closest('.modal') ||
+      e.target.closest('.s09b-modal-body') ||
+      e.target.closest('.s09b-modal-sheet-modern') ||
+      e.target.closest('[class*="-modal-body"]') ||
+      e.target.closest('[class*="modal-sheet"]')
     )) {
       return;
     }
