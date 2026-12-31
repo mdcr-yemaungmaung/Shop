@@ -11,21 +11,36 @@ const ScreenS09B = (() => {
   let selectedIsoDate = (typeof MockData !== 'undefined' && MockData.getBusinessDate) ? MockData.getBusinessDate() : '2026-07-20';
   let selectedTime = '19:00';
   let selectedDurationMinutes = 90;
-  let selectedCourseId = '';
   let selectedSeatTags = [];
   let selectedTableId = '';
   let isCustomParty = false;
 
-  const availableCourses = [
-    { id: '', key: 's10_course_standard_none', name: 'Standard Dining (No Course)', duration: 90 },
-    { id: 'course_tasting', key: 's10_course_tasting', name: 'Chef Tasting Menu (5 courses)', duration: 120 },
-    { id: 'course_seasonal', key: 's10_course_seasonal', name: 'Seasonal Degustation Course', duration: 90 },
-    { id: 'course_express', key: 's10_course_express', name: 'Express Business Lunch', duration: 60 }
-  ];
+  // Shop default duration is fixed at 90 minutes (Course/Menu selector removed from S-09-B)
+  function generateClientRequestId() {
+    if (typeof crypto !== 'undefined' && crypto.randomUUID) {
+      return crypto.randomUUID();
+    }
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+      const r = Math.random() * 16 | 0;
+      const v = c === 'x' ? r : (r & 0x3 | 0x8);
+      return v.toString(16);
+    });
+  }
 
-  function getCourseLabel(course) {
-    if (!course) return '';
-    return (typeof I18n !== 'undefined' && I18n.t && course.key) ? I18n.t(course.key) : course.name;
+  function formatDisplayTimestamp(isoStr) {
+    if (!isoStr) return '';
+    try {
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return isoStr;
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd} ${hh}:${mi}`;
+    } catch (e) {
+      return isoStr;
+    }
   }
 
   function formatShortMonthDay(isoDate) {
@@ -52,28 +67,22 @@ const ScreenS09B = (() => {
     return (typeof I18n !== 'undefined' && I18n.t && tag.key) ? I18n.t(tag.key) : tag.label;
   }
 
-  function handleCourseChange(val) {
-    selectedCourseId = val || '';
-    const found = availableCourses.find(c => c.id === selectedCourseId);
-    if (found && found.duration) {
-      selectedDurationMinutes = found.duration;
-    } else {
-      selectedDurationMinutes = 90;
-    }
-    updateSummary();
-    updateDetailsBadge();
-    saveDraft();
-  }
-
   // Progressive disclosure toggle states
   let isVoiceExpanded = false;
   let isDetailsExpanded = false;
 
-  // Simulator states & Subscriptions (BD §3.15, §3.36)
+  // Simulator, offline sync reconciliation & subscription states
   // Clean default: active and online. Simulation states are activated via StateDock on demand.
   let isOffline = false;
   let forceConflict = false;
   let subscriptionStatus = 'active';
+  // 'none' | 'pending_sync' | 'slot_conflict' | 'arrived_late_sync' | 'billing_review_required'
+  let syncScenario = 'none';
+  let acceptedAt = new Date().toISOString();
+  let actualArrivedTime = '';
+  let syncedAt = '';
+  let arrivalConfirmed = false;
+  let pendingClientRequestId = generateClientRequestId();
 
   // Sanitize any legacy persisted trial_ended / offline keys from localStorage to prevent permanent blocking
   try {
@@ -714,10 +723,7 @@ const ScreenS09B = (() => {
     const tableName = tableSelect && tableSelect.value ? tableSelect.value : I18n.t('s10_auto_table_label');
     if (badgeEl) {
       const parts = [tableName];
-      const foundCourse = availableCourses.find(c => c.id === selectedCourseId && c.id !== '');
-      if (foundCourse) {
-        parts.push(getCourseLabel(foundCourse).split(' (')[0]);
-      } else if (selectedSeatTags.length > 0) {
+      if (selectedSeatTags.length > 0) {
         parts.push(`${selectedSeatTags.length} Tags`);
       }
       badgeEl.innerText = parts.join(' · ');
@@ -885,6 +891,296 @@ const ScreenS09B = (() => {
     `;
   }
 
+  function renderSyncReconciliationHtml() {
+    const activeState = syncScenario !== 'none' ? syncScenario : (isOffline ? 'pending_sync' : 'none');
+    if (activeState === 'none') return '';
+
+    const stateMeta = {
+      pending_sync: {
+        bg: 'var(--color-warning-container)',
+        border: 'var(--color-warning)',
+        text: 'var(--color-on-warning-container)',
+        icon: 'alertTriangle',
+        badge: I18n.t('s10_sync_badge_pending'),
+        title: I18n.t('s10_sync_pending_title'),
+        desc: I18n.t('s10_sync_pending_desc')
+      },
+      slot_conflict: {
+        bg: 'var(--color-error-container)',
+        border: 'var(--color-error)',
+        text: 'var(--color-on-error-container)',
+        icon: 'alertCircle',
+        badge: I18n.t('s10_sync_badge_conflict'),
+        title: I18n.t('s10_sync_conflict_title'),
+        desc: I18n.t('s10_sync_conflict_desc')
+      },
+      arrived_late_sync: {
+        bg: 'var(--color-warning-container)',
+        border: 'var(--color-warning)',
+        text: 'var(--color-on-warning-container)',
+        icon: 'clock',
+        badge: I18n.t('s10_sync_badge_late_sync'),
+        title: I18n.t('s10_sync_late_title'),
+        desc: I18n.t('s10_sync_late_desc')
+      },
+      billing_review_required: {
+        bg: 'var(--color-error-container)',
+        border: 'var(--color-error)',
+        text: 'var(--color-on-error-container)',
+        icon: 'shield',
+        badge: I18n.t('s10_sync_badge_billing_review'),
+        title: I18n.t('s10_sync_billing_title'),
+        desc: I18n.t('s10_sync_billing_desc')
+      }
+    };
+
+    const meta = stateMeta[activeState] || stateMeta.pending_sync;
+    const isPostArrival = activeState === 'arrived_late_sync' || activeState === 'billing_review_required';
+    const scheduledDisplay = `${selectedIsoDate} ${selectedTime}`;
+    const acceptedDisplay = formatDisplayTimestamp(acceptedAt) || scheduledDisplay;
+    const syncedDisplay = syncedAt ? formatDisplayTimestamp(syncedAt) : I18n.t('s10_sync_ts_pending_value');
+
+    let actionsHtml = '';
+    if (activeState === 'pending_sync') {
+      actionsHtml = `
+        <button type="button" class="btn btn-outline btn-sm" onclick="ScreenS09B.retryOfflineSync()">
+          ${Components.icon('refresh', 13)}
+          <span>${I18n.t('s10_sync_action_retry')}</span>
+        </button>
+      `;
+    } else if (activeState === 'slot_conflict') {
+      actionsHtml = `
+        <button type="button" class="btn btn-outline btn-sm" onclick="ScreenS09B.selectAlternativeSlot('auto_table')">
+          ${Components.icon('sparkles', 13)}
+          <span>${I18n.t('s10_switch_to_auto_table')}</span>
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="ScreenS09B.pickNextAvailableSlot()">
+          ${Components.icon('clock', 13)}
+          <span>${I18n.t('s10_sync_action_pick_slot')}</span>
+        </button>
+      `;
+    } else if (activeState === 'arrived_late_sync') {
+      actionsHtml = `
+        <button type="button" class="btn btn-primary btn-sm" onclick="ScreenS09B.submitPostArrivalSync()">
+          ${Components.icon('check', 13)}
+          <span>${I18n.t('s10_sync_action_submit_arrival')}</span>
+        </button>
+      `;
+    } else if (activeState === 'billing_review_required') {
+      actionsHtml = `
+        <button type="button" class="btn btn-primary btn-sm" onclick="ScreenS09B.submitPostArrivalSync()">
+          ${Components.icon('shield', 13)}
+          <span>${I18n.t('s10_sync_action_flag_billing')}</span>
+        </button>
+      `;
+    }
+
+    const arrivalControlHtml = isPostArrival
+      ? `
+        <div style="display:flex; align-items:center; gap:8px; margin-top:4px; flex-wrap:wrap;">
+          <input type="time" id="s09b-actual-arrived-input" value="${actualArrivedTime || selectedTime}"
+                 onchange="ScreenS09B.setActualArrivedTime(this.value)"
+                 style="height:30px; padding:0 8px; font-size:12px; font-family:var(--font-mono); border:1px solid var(--color-outline-variant); border-radius:var(--radius-sm); background:var(--color-surface); color:var(--color-on-surface);" />
+          <label style="display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:600; color:${meta.text}; cursor:pointer;">
+            <input type="checkbox" id="s09b-arrival-confirmed" ${arrivalConfirmed ? 'checked' : ''}
+                   onchange="ScreenS09B.toggleArrivalConfirmed(this.checked)" />
+            <span>${I18n.t('s10_sync_arrival_confirm_label')}</span>
+          </label>
+        </div>
+      `
+      : `<div style="font-size:12px; font-weight:600; color:var(--color-on-surface-variant); margin-top:2px;">${actualArrivedTime ? `${selectedIsoDate} ${actualArrivedTime}` : I18n.t('s10_sync_ts_unconfirmed')}</div>`;
+
+    return `
+      <div id="s09b-sync-panel-inner" style="background:${meta.bg}; border:1px solid ${meta.border}; border-radius:10px; padding:12px 14px; color:${meta.text}; display:flex; flex-direction:column; gap:10px;" role="status">
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:flex-start; gap:8px; flex:1; min-width:220px;">
+            <span style="display:inline-flex; flex-shrink:0; margin-top:2px;">${Components.icon(meta.icon, 16)}</span>
+            <div style="display:flex; flex-direction:column; gap:2px;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span style="font-size:13px; font-weight:700;">${meta.title}</span>
+                <span style="font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--color-surface); border:1px solid ${meta.border}; color:${meta.text};">${meta.badge}</span>
+              </div>
+              <div style="font-size:12px; line-height:1.5; opacity:0.95;">${meta.desc}</div>
+            </div>
+          </div>
+          <div style="font-size:11px; font-family:var(--font-mono); background:var(--color-surface); border:1px solid var(--color-outline-variant); border-radius:var(--radius-sm); padding:3px 8px; color:var(--color-on-surface-variant); white-space:nowrap;">
+            ${I18n.t('s10_sync_id_label')}: ${pendingClientRequestId.slice(0, 8)}…
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; background:var(--color-surface); border:1px solid var(--color-outline-variant); border-radius:8px; padding:10px;">
+          <div>
+            <div style="font-size:11px; font-weight:600; color:var(--color-on-surface-variant);">${I18n.t('s10_sync_ts_accepted')}</div>
+            <div style="font-size:12px; font-weight:700; font-family:var(--font-mono); color:var(--color-on-surface); margin-top:2px;">${acceptedDisplay}</div>
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:600; color:var(--color-on-surface-variant);">${I18n.t('s10_sync_ts_scheduled')}</div>
+            <div id="s09b-sync-ts-scheduled" style="font-size:12px; font-weight:700; font-family:var(--font-mono); color:var(--color-on-surface); margin-top:2px;">${scheduledDisplay}</div>
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:600; color:var(--color-on-surface-variant);">${I18n.t('s10_sync_ts_actual')}</div>
+            ${arrivalControlHtml}
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:600; color:var(--color-on-surface-variant);">${I18n.t('s10_sync_ts_synced')}</div>
+            <div id="s09b-sync-ts-synced" style="font-size:12px; font-weight:700; font-family:var(--font-mono); color:var(--color-on-surface); margin-top:2px;">${syncedDisplay}</div>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            ${actionsHtml}
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="ScreenS09B.setSyncScenario('none')" style="color:${meta.text};">
+            ${I18n.t('s10_sync_action_clear')}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function refreshSyncPanel() {
+    const host = document.getElementById('s09b-sync-panel');
+    if (host) {
+      const html = renderSyncReconciliationHtml();
+      host.innerHTML = html;
+      host.style.marginBottom = html ? '12px' : '0';
+    }
+    const banner = document.getElementById('s09b-offline-banner');
+    if (banner) {
+      banner.style.display = (isOffline && syncScenario === 'none') ? 'flex' : 'none';
+    }
+  }
+
+  function setSyncScenario(mode) {
+    syncScenario = mode || 'none';
+    if (mode === 'none') {
+      isOffline = false;
+      forceConflict = false;
+      arrivalConfirmed = false;
+      actualArrivedTime = '';
+      syncedAt = '';
+      try {
+        localStorage.setItem('s09_offline', 'false');
+        localStorage.setItem('s09_force_conflict', 'false');
+      } catch (e) {}
+    } else if (mode === 'pending_sync') {
+      isOffline = true;
+      forceConflict = false;
+      arrivalConfirmed = false;
+      syncedAt = '';
+      if (!acceptedAt) acceptedAt = new Date().toISOString();
+      try { localStorage.setItem('s09_offline', 'true'); } catch (e) {}
+    } else if (mode === 'slot_conflict') {
+      isOffline = false;
+      forceConflict = true;
+      arrivalConfirmed = false;
+      syncedAt = '';
+      try {
+        localStorage.setItem('s09_offline', 'false');
+        localStorage.setItem('s09_force_conflict', 'true');
+      } catch (e) {}
+    } else if (mode === 'arrived_late_sync' || mode === 'billing_review_required') {
+      isOffline = true;
+      forceConflict = false;
+      syncedAt = '';
+      arrivalConfirmed = false;
+      actualArrivedTime = selectedTime || '19:00';
+      if (!acceptedAt) acceptedAt = new Date().toISOString();
+      try { localStorage.setItem('s09_offline', 'true'); } catch (e) {}
+    }
+    refreshSyncPanel();
+    if (typeof StateDock !== 'undefined') StateDock.refresh();
+  }
+
+  function setActualArrivedTime(timeVal) {
+    actualArrivedTime = timeVal || '';
+    saveDraft();
+  }
+
+  function toggleArrivalConfirmed(checked) {
+    arrivalConfirmed = Boolean(checked);
+  }
+
+  function retryOfflineSync() {
+    syncedAt = new Date().toISOString();
+    isOffline = false;
+    try { localStorage.setItem('s09_offline', 'false'); } catch (e) {}
+    refreshSyncPanel();
+    if (typeof showToast === 'function') {
+      showToast('success', I18n.t('s10_sync_retried_title'), I18n.t('s10_sync_retried_desc', { id: pendingClientRequestId.slice(0, 8) }));
+    }
+    if (typeof StateDock !== 'undefined') StateDock.refresh();
+  }
+
+  function pickNextAvailableSlot() {
+    const idx = timeSlots.indexOf(selectedTime);
+    const nextSlot = timeSlots[(idx + 1) % timeSlots.length];
+    selectAlternativeSlot(nextSlot);
+  }
+
+  function submitPostArrivalSync() {
+    if (!arrivalConfirmed) {
+      if (typeof showToast === 'function') {
+        showToast('warning', I18n.t('validation_error'), I18n.t('s10_sync_arrival_required_msg'));
+      }
+      return;
+    }
+    const nowIso = new Date().toISOString();
+    syncedAt = nowIso;
+    const name = document.getElementById('new-book-name')?.value.trim() || 'Phone Guest';
+    const phone = (typeof Components !== 'undefined' && Components.getRawPhoneNumber)
+      ? (Components.getRawPhoneNumber('new-book-phone') || '09000000000')
+      : (document.getElementById('new-book-phone')?.value.trim() || '09000000000');
+    const email = document.getElementById('new-book-email')?.value.trim() || '';
+    const notes = document.getElementById('new-book-notes')?.value.trim() || '';
+    const endTime = calculateEndTime(selectedTime, selectedDurationMinutes);
+    const arrivedTimeVal = actualArrivedTime || selectedTime;
+    const isBillingReview = syncScenario === 'billing_review_required';
+
+    const lateRecord = {
+      id: `SR-ENT-${selectedIsoDate.replace(/-/g, '')}-${String(Math.floor(100 + Math.random() * 900)).padStart(3, '0')}`,
+      name,
+      phone,
+      email: email || null,
+      guest_email: email || null,
+      date: selectedIsoDate,
+      time: selectedTime,
+      guests: guestCount,
+      table: selectedTableId || 'Table 12',
+      notes,
+      preferred_seat_tags: [...selectedSeatTags],
+      status: 'confirmed',
+      pending_sync: false,
+      sync_status: isBillingReview ? 'billing_review_required' : 'arrived_late_sync',
+      arrived_while_offline: true,
+      billing_review_required: isBillingReview,
+      source: bookingSource,
+      user_id: null,
+      client_request_id: pendingClientRequestId,
+      accepted_at: acceptedAt || nowIso,
+      starts_at: `${selectedIsoDate}T${selectedTime}:00+06:30`,
+      ends_at: `${selectedIsoDate}T${endTime}:00+06:30`,
+      actual_arrived_at: `${selectedIsoDate}T${arrivedTimeVal}:00+06:30`,
+      synced_at: nowIso,
+      duration_minutes: selectedDurationMinutes,
+      submittedAt: nowIso
+    };
+
+    if (typeof MockData !== 'undefined' && MockData.shopReservations) {
+      MockData.shopReservations.unshift(lateRecord);
+    }
+    refreshSyncPanel();
+    if (typeof showToast === 'function') {
+      if (isBillingReview) {
+        showToast('warning', I18n.t('s10_sync_billing_queued_title'), I18n.t('s10_sync_billing_queued_desc', { id: pendingClientRequestId.slice(0, 8) }));
+      } else {
+        showToast('success', I18n.t('sync_arrived_title'), I18n.t('s10_sync_retried_desc', { id: pendingClientRequestId.slice(0, 8) }));
+      }
+    }
+    if (typeof StateDock !== 'undefined') StateDock.refresh();
+  }
+
   function toggleNetwork(offline) {
     if (typeof offline === 'boolean') {
       isOffline = offline;
@@ -895,10 +1191,12 @@ const ScreenS09B = (() => {
       localStorage.setItem('s09_offline', String(isOffline));
     } catch (e) {}
 
-    const banner = document.getElementById('s09b-offline-banner');
-    if (banner) {
-      banner.style.display = isOffline ? 'flex' : 'none';
+    if (isOffline) {
+      if (syncScenario === 'none') syncScenario = 'pending_sync';
+    } else if (syncScenario === 'pending_sync') {
+      syncScenario = 'none';
     }
+    refreshSyncPanel();
 
     if (typeof showToast === 'function') {
       if (isOffline) {
@@ -916,9 +1214,11 @@ const ScreenS09B = (() => {
     } else {
       forceConflict = !forceConflict;
     }
+    syncScenario = forceConflict ? 'slot_conflict' : (isOffline ? 'pending_sync' : 'none');
     try {
       localStorage.setItem('s09_force_conflict', String(forceConflict));
     } catch (e) {}
+    refreshSyncPanel();
     if (typeof showToast === 'function') {
       showToast('info', I18n.t('s09b_toast_collision_sim'), forceConflict ? I18n.t('s09b_toast_collision_on') : I18n.t('s09b_toast_collision_off'));
     }
@@ -934,16 +1234,17 @@ const ScreenS09B = (() => {
     } else {
       setTimeSlot(target);
     }
-    const banner = document.getElementById('s09b-conflict-banner');
-    if (banner) banner.style.display = 'none';
     forceConflict = false;
+    syncScenario = 'none';
     try {
       localStorage.setItem('s09_force_conflict', 'false');
     } catch (e) {}
+    refreshSyncPanel();
     if (typeof showToast === 'function') {
       showToast('info', I18n.t('s09b_toast_slot_updated'), I18n.t('s09b_toast_slot_updated_desc', { slot: target }));
     }
     updateSummary();
+    if (typeof StateDock !== 'undefined') StateDock.refresh();
   }
 
   function populateDemoCustomer() {
@@ -1022,6 +1323,12 @@ const ScreenS09B = (() => {
     selectedTableId = '';
     setSelectedDate(getTodayIso(), true);
     setTimeSlot('19:00');
+    selectedDurationMinutes = 90;
+    acceptedAt = new Date().toISOString();
+    actualArrivedTime = '';
+    syncedAt = '';
+    arrivalConfirmed = false;
+    pendingClientRequestId = generateClientRequestId();
 
     updateNoteTagPills();
     refreshTableSelect('');
@@ -1031,6 +1338,7 @@ const ScreenS09B = (() => {
     subscriptionStatus = 'active';
     isOffline = false;
     forceConflict = false;
+    syncScenario = 'none';
     try {
       localStorage.removeItem('ez_subscription_status');
       localStorage.setItem('s09_offline', 'false');
@@ -1041,14 +1349,10 @@ const ScreenS09B = (() => {
     const banner = document.getElementById('s09b-draft-banner');
     if (banner) banner.remove();
 
-    const conflictBanner = document.getElementById('s09b-conflict-banner');
-    if (conflictBanner) conflictBanner.style.display = 'none';
-
     const trialBanner = document.getElementById('s09b-trial-ended-banner');
     if (trialBanner) trialBanner.style.display = 'none';
 
-    const offlineBanner = document.getElementById('s09b-offline-banner');
-    if (offlineBanner) offlineBanner.style.display = 'none';
+    refreshSyncPanel();
 
     const submitBtn = document.getElementById('s09b-btn-submit');
     if (submitBtn) {
@@ -1122,14 +1426,18 @@ const ScreenS09B = (() => {
       });
       if (typeof StateDock !== 'undefined') StateDock.refresh();
 
-      // Check 3: Course selection & price/duration update
-      handleCourseChange('course_tasting');
+      // Check 3: Course/Menu removed & 4-timestamp late-sync reconciliation states active
+      const noCourseField = !document.getElementById('s09b-course-select-container');
+      setSyncScenario('arrived_late_sync');
       await waitForRender();
-      const courseSelect = document.getElementById('new-book-course');
-      const coursePassed = Boolean(selectedCourseId === 'course_tasting' || (courseSelect && courseSelect.value === 'course_tasting'));
+      const hasLateTs = Boolean(document.getElementById('s09b-sync-ts-scheduled') && document.getElementById('s09b-actual-arrived-input'));
+      setSyncScenario('billing_review_required');
+      await waitForRender();
+      const hasBillingReview = syncScenario === 'billing_review_required';
+      setSyncScenario('none');
       s09bTestResult.checks.push({
-        label: 'Course selection updates order summary and tasting duration',
-        passed: coursePassed
+        label: 'Course/Menu removed & 4-timestamp late-sync / billing-review states functional',
+        passed: Boolean(noCourseField && hasLateTs && hasBillingReview)
       });
       if (typeof StateDock !== 'undefined') StateDock.refresh();
 
@@ -1161,8 +1469,10 @@ const ScreenS09B = (() => {
     hideHelpButtons: true,
     currentState: () => {
       if (subscriptionStatus === 'trial_ended') return 'trial_ended';
-      if (isOffline) return 'offline_queue';
-      if (forceConflict) return 'peak_rush';
+      if (syncScenario === 'billing_review_required') return 'billing_review_required';
+      if (syncScenario === 'arrived_late_sync') return 'arrived_late_sync';
+      if (syncScenario === 'slot_conflict' || forceConflict) return 'slot_conflict';
+      if (isOffline || syncScenario === 'pending_sync') return 'offline_queue';
       return 'standard';
     },
     actions: [
@@ -1182,7 +1492,7 @@ const ScreenS09B = (() => {
       {
         label: 'Toggle Offline Mode',
         icon: 'zap',
-        helpMm: 'အင်တာနက်ပြတ်တောက်မှုနှင့် Local Storage တွင် ယာယီသိမ်းဆည်းမှု (BD §3.15) အခြေအနေကို စမ်းသပ်ခြင်း',
+        helpMm: 'အင်တာနက်ပြတ်တောက်မှုနှင့် Local Storage တွင် ယာယီသိမ်းဆည်းမှု အခြေအနေကို စမ်းသပ်ခြင်း',
         action: () => toggleNetwork()
       },
       {
@@ -1290,18 +1600,52 @@ const ScreenS09B = (() => {
       },
       {
         id: 'offline_queue',
-        label: 'Offline Queue (Local Storage)',
+        label: 'Offline Queue (Pending Sync)',
         icon: 'alertTriangle',
-        helpMm: 'လိုင်းမရှိချိန် ဒေတာများကို ကွန်ပျူတာတွင် ယာယီသိမ်းဆည်းပြီး ပြန်လည်ချိတ်ဆက်ချိန်တွင် ထပ်တူပြုခြင်း',
+        helpMm: 'လိုင်းမရှိချိန် ဒေတာများကို ဒေသတွင်းသိမ်းဆည်းပြီး ပြန်ချိတ်ဆက်ချိန်တွင် မူရင်း ID ဖြင့် ပြန်ပို့သည့် အခြေအနေ',
         apply: () => {
-          isOffline = true;
-          try {
-            localStorage.setItem('s09_offline', 'true');
-          } catch (e) {}
-          const banner = document.getElementById('s09b-offline-banner');
-          if (banner) banner.style.display = 'flex';
+          setSyncScenario('pending_sync');
           if (typeof showToast === 'function') {
-            showToast('warning', 'Offline Queue Active', 'Simulated network disconnect. Bookings will queue in local storage.');
+            showToast('warning', I18n.t('s10_sync_badge_pending'), I18n.t('s10_sync_pending_desc'));
+          }
+          if (typeof StateDock !== 'undefined') StateDock.refresh();
+        }
+      },
+      {
+        id: 'slot_conflict',
+        label: 'Pre-Arrival Slot Conflict (409)',
+        icon: 'alertCircle',
+        helpMm: 'ဖောက်သည် မလာမီ အချိန်/စားပွဲ ထပ်နေသဖြင့် ဖောက်သည်နှင့် ညှိနှိုင်းပြောင်းလဲရန် လိုအပ်သည့် အခြေအနေ',
+        apply: () => {
+          setSyncScenario('slot_conflict');
+          if (typeof showToast === 'function') {
+            showToast('error', I18n.t('s10_sync_badge_conflict'), I18n.t('s10_sync_conflict_desc'));
+          }
+          if (typeof StateDock !== 'undefined') StateDock.refresh();
+        }
+      },
+      {
+        id: 'arrived_late_sync',
+        label: 'Post-Arrival Late Sync (4 Timestamps)',
+        icon: 'clock',
+        helpMm: 'အော့ဖ်လိုင်းဖြစ်နေစဉ် ဖောက်သည် လာရောက်ပြီးမှ နောက်ကျ sync ပြန်တင်ရသည့် အခြေအနေ (အချိန် ၄ ခု)',
+        apply: () => {
+          setSyncScenario('arrived_late_sync');
+          if (typeof showToast === 'function') {
+            showToast('warning', I18n.t('s10_sync_badge_late_sync'), I18n.t('s10_sync_late_desc'));
+          }
+          if (typeof StateDock !== 'undefined') StateDock.refresh();
+        }
+      },
+      {
+        id: 'billing_review_required',
+        label: 'Finalized Billing Review Required',
+        icon: 'shield',
+        helpMm: 'Bill အပြီးသတ်ပြီးသားကာလဖြစ်၍ ငွေစာရင်းကို မပြင်ဘဲ ပြန်လည်စစ်ဆေးရန် ပို့ရမည့် အခြေအနေ',
+        apply: () => {
+          setSyncScenario('billing_review_required');
+          if (typeof showToast === 'function') {
+            showToast('warning', I18n.t('s10_sync_badge_billing_review'), I18n.t('s10_sync_billing_desc'));
           }
           if (typeof StateDock !== 'undefined') StateDock.refresh();
         }
@@ -1318,25 +1662,7 @@ const ScreenS09B = (() => {
           } catch (e) {}
           ScreenS09B.open(null, { preserveSimulation: true });
           if (typeof showToast === 'function') {
-            showToast('error', 'Trial Ended (403)', 'Subscription status set to trial_ended. Booking submission is disabled per BD §3.15.');
-          }
-          if (typeof StateDock !== 'undefined') StateDock.refresh();
-        }
-      },
-      {
-        id: 'sync_conflict_alert',
-        label: 'Sync Conflict (Verbal Resolution Required)',
-        icon: 'alertTriangle',
-        helpMm: 'စားပွဲနေရာတိုက်ဆိုင်မှုဖြစ်ပေါ်၍ အလိုအလျောက်ပြောင်းလဲခွင့်မပြုဘဲ ဖုန်းဖြင့်ညှိနှိုင်းရမည့် အသိပေးချက်',
-        apply: () => {
-          isOffline = true;
-          try {
-            localStorage.setItem('s09_offline', 'true');
-          } catch (e) {}
-          const banner = document.getElementById('s09b-offline-banner');
-          if (banner) banner.style.display = 'flex';
-          if (typeof showToast === 'function') {
-            showToast('warning', 'Sync Conflict Notice', 'Simulated sync conflict. Automatic reassignment is prohibited; staff must contact guest verbally per BD §3.15.');
+            showToast('error', 'Trial Ended (403)', 'Subscription status set to trial_ended. Booking submission is disabled.');
           }
           if (typeof StateDock !== 'undefined') StateDock.refresh();
         }
@@ -1371,8 +1697,10 @@ const ScreenS09B = (() => {
           <div>Subscription: <strong>${subscriptionStatus === 'trial_ended' ? '<span style="color:var(--color-error);font-weight:700;">trial_ended (403 Blocked)</span>' : '<span style="color:var(--color-on-success-container);font-weight:700;">' + subscriptionStatus + '</span>'}</strong></div>
           <div>Draft Storage: <strong>${hasDraft ? '<span style="color:var(--color-on-success-container);font-weight:700;">Draft Saved</span>' : '<span style="color:var(--color-on-surface-variant);">Empty</span>'}</strong></div>
           <div>Conflict Collision: <strong>${conflict ? '<span style="color:var(--color-error);font-weight:700;">Active 409 Collision</span>' : '<span style="color:var(--color-on-success-container);">Off (Normal)</span>'}</strong></div>
-          <div>Network Mode: <strong>${off ? '<span style="display:inline-flex;align-items:center;gap:4px;color:var(--color-error);"><span style="width:7px;height:7px;border-radius:50%;background:var(--color-error);display:inline-block;"></span> Offline (Local Queue)</span>' : '<span style="display:inline-flex;align-items:center;gap:4px;color:var(--color-network-status-online);"><span style="width:7px;height:7px;border-radius:50%;background:var(--color-network-status-online);display:inline-block;"></span> Online (Realtime Sync)</span>'}</strong></div>
-          <div>Audit Target: <strong>operation_logs (BD §3.15) (${auditLogsCount} recorded)</strong></div>
+          <div>Sync Reconciliation State: <strong>${syncScenario === 'none' ? 'normal' : syncScenario}</strong></div>
+          <div>Client Request ID: <strong>${pendingClientRequestId.slice(0, 8)}…</strong></div>
+          <div>Network Mode: <strong>${off ? '<span style="display:inline-flex;align-items:center;gap:4px;color:var(--color-error);"><span style="width:7px;height:7px;border-radius:50%;background:var(--color-error);display:inline-block;"></span> Offline (Local Queue)</span>' : '<span style="display:inline-flex;align-items:center;gap:4px;color:var(--color-network-status-online);"><span style="width:7px;height:7px;border-radius:50%;background:var(--color-network-status-online);display:inline-block;"></span> Online (SSE Sync)</span>'}</strong></div>
+          <div>Audit Target: <strong>operation_logs (${auditLogsCount} recorded)</strong></div>
           <div style="margin-top:6px;padding-top:6px;border-top:1px solid color-mix(in srgb, var(--color-surface) 10%, transparent);">
             <div>UI Checks: <strong style="color:${s09bTestResult.status === 'Passed' ? 'var(--color-on-success-container)' : (s09bTestResult.status === 'Failed' ? 'var(--color-error)' : 'var(--color-surface-container-highest)')};">${s09bTestResult.status}</strong></div>
             ${s09bTestResult.checks.map(c => `
@@ -1418,6 +1746,10 @@ const ScreenS09B = (() => {
       subscriptionStatus = 'active';
       isOffline = false;
       forceConflict = false;
+      syncScenario = 'none';
+      arrivalConfirmed = false;
+      actualArrivedTime = '';
+      syncedAt = '';
       try {
         localStorage.removeItem('ez_subscription_status');
         localStorage.setItem('s09_offline', 'false');
@@ -1486,34 +1818,8 @@ const ScreenS09B = (() => {
           </div>
         </div>
 
-        <!-- 409 Conflict Alternative Slot Proposal Banner (BD §3.15, §18.2) -->
-        <div id="s09b-conflict-banner" style="display: ${forceConflict ? 'flex' : 'none'}; flex-direction: column; gap: 8px; padding: 12px 14px; background: var(--color-warning-container); border: 1px solid var(--color-warning-container); border-radius: 10px; margin-bottom: 12px; color: var(--color-reservation-status-pending);" role="alert">
-          <div style="display: flex; align-items: flex-start; gap: 8px;">
-            <span style="color: var(--color-account-status-remanded); flex-shrink: 0; margin-top: 1px;">
-              ${Components.icon('alertTriangle', 18)}
-            </span>
-            <div style="flex: 1; font-size: 12.5px; line-height:1.55;">
-              <strong style="color: var(--color-on-warning-container); display: block; margin-bottom: 2px;">
-                409 Conflict: Requested Time Slot or Table Unavailable
-              </strong>
-              <span>Another reservation was confirmed for this slot. Proposing alternative available slots:</span>
-            </div>
-          </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-left: 26px;">
-            <button type="button" class="s09b-alt-slot-btn" onclick="ScreenS09B.selectAlternativeSlot('19:30')" style="padding: 6px 12px; font-size: 12px; font-weight: 600; border-radius:var(--radius-sm); background: var(--color-surface); border: 1px solid var(--color-outline-variant); color: var(--color-on-surface); cursor: pointer;">
-              Alternative: 19:30 (+30m)
-            </button>
-            <button type="button" class="s09b-alt-slot-btn" onclick="ScreenS09B.selectAlternativeSlot('20:00')" style="padding: 6px 12px; font-size: 12px; font-weight: 600; border-radius:var(--radius-sm); background: var(--color-surface); border: 1px solid var(--color-outline-variant); color: var(--color-on-surface); cursor: pointer;">
-              Alternative: 20:00 (+60m)
-            </button>
-            <button type="button" class="s09b-alt-slot-btn" onclick="ScreenS09B.selectAlternativeSlot('auto_table')" style="padding: 6px 12px; font-size: 12px; font-weight: 600; border-radius:var(--radius-sm); background: var(--color-surface); border: 1px solid var(--color-outline-variant); color: var(--color-on-surface); cursor: pointer;">
-              ${I18n.t('s10_switch_to_auto_table')}
-            </button>
-          </div>
-        </div>
-
-        <!-- Offline Indicator Banner (BD §3.15, §18) -->
-        <div id="s09b-offline-banner" style="display: ${isOffline ? 'flex' : 'none'}; flex-direction: column; gap: 4px; padding: 10px 14px; background: var(--color-warning-container); border: 1px solid var(--color-warning); border-radius: 10px; font-size: 12px; color: var(--color-on-warning-container); margin-bottom: 12px;" role="status">
+        <!-- Offline Indicator Banner -->
+        <div id="s09b-offline-banner" style="display: ${(isOffline && syncScenario === 'none') ? 'flex' : 'none'}; flex-direction: column; gap: 4px; padding: 10px 14px; background: var(--color-warning-container); border: 1px solid var(--color-warning); border-radius: 10px; font-size: 12px; color: var(--color-on-warning-container); margin-bottom: 12px;" role="status">
           <div style="display: flex; align-items: center; gap: 8px;">
             <span style="display: inline-flex; flex-shrink: 0;">${Components.icon('wifiOff', 16)}</span>
             <span><strong>${I18n.t('offline_indicator_title')}</strong></span>
@@ -1524,6 +1830,11 @@ const ScreenS09B = (() => {
           <div style="margin-left: 24px; font-size: 11.5px; line-height:1.55;">
             ${I18n.t('s03b_offline_sync_notice')}
           </div>
+        </div>
+
+        <!-- Offline & Post-Arrival Sync Reconciliation Panel (4 timestamps + distinct states) -->
+        <div id="s09b-sync-panel" style="margin-bottom: ${(isOffline || syncScenario !== 'none') ? '12px' : '0'};">
+          ${renderSyncReconciliationHtml()}
         </div>
 
 
@@ -1632,29 +1943,11 @@ const ScreenS09B = (() => {
           </div>
         </div>
 
-        <!-- 4. Course / Menu & Table Assignment (BD §3.15) -->
-        <div class="s09b-grid-2col" style="margin-top: 4px;">
-          <!-- Course / Menu Selection (BD §3.15) -->
-          <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-              <label style="font-size: 12px; font-weight: 600; color: var(--color-on-surface-variant);">
-                ${I18n.t('course_menu_selection')}
-              </label>
-              <span style="font-size: 11.5px; color: var(--color-on-surface-variant);">${I18n.t('optional')}</span>
-            </div>
-            <div id="s09b-course-select-container">
-              ${Components.customSelect({
-                id: 's09b-course-select',
-                value: selectedCourseId,
-                options: availableCourses.map(c => ({
-                  value: c.id,
-                  label: c.id === '' ? getCourseLabel(c) : I18n.t('s10_course_duration_mins', { name: getCourseLabel(c), duration: c.duration })
-                })),
-                onChange: 'ScreenS09B.handleCourseChange',
-                fullWidth: true,
-                size: 'sm'
-              })}
-            </div>
+        <!-- 4. Default Duration Summary & Table Assignment (Course/Menu removed) -->
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px;">
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--color-on-surface-variant); background: var(--color-surface-container-low); border: 1px solid var(--color-outline-variant); border-radius: var(--radius-md); padding: 8px 10px;">
+            <span style="display: inline-flex; align-items: center; flex-shrink: 0;">${Components.icon('clock', 13)}</span>
+            <span id="s09b-duration-default-note">${I18n.t('s10_duration_default_note', { mins: selectedDurationMinutes, end: calculateEndTime(selectedTime, selectedDurationMinutes) })}</span>
           </div>
 
           <!-- Assigned Table -->
@@ -1968,9 +2261,18 @@ const ScreenS09B = (() => {
 
   function updateSummary() {
     const activeDateDisplay = getFullDisplay(selectedIsoDate);
+    const endTime = calculateEndTime(selectedTime, selectedDurationMinutes);
     const summaryTextEl = document.getElementById('s09b-summary-text');
     if (summaryTextEl) {
       summaryTextEl.innerText = `${activeDateDisplay} • ${selectedTime} • ${guestCount} guests`;
+    }
+    const durationNoteEl = document.getElementById('s09b-duration-default-note');
+    if (durationNoteEl) {
+      durationNoteEl.textContent = I18n.t('s10_duration_default_note', { mins: selectedDurationMinutes, end: endTime });
+    }
+    const scheduledTsEl = document.getElementById('s09b-sync-ts-scheduled');
+    if (scheduledTsEl) {
+      scheduledTsEl.textContent = `${selectedIsoDate} ${selectedTime}`;
     }
   }
 
@@ -2061,12 +2363,10 @@ const ScreenS09B = (() => {
       }
     }
 
-    // 409 Conflict Simulation (BD §3.15, §18.2, CHK-SCR-S09B-ACTN-007, STAT-004)
+    // 409 Conflict Simulation & pre-arrival slot conflict handling
     if (forceConflict) {
-      const conflictBanner = document.getElementById('s09b-conflict-banner');
-      if (conflictBanner) {
-        conflictBanner.style.display = 'flex';
-      }
+      syncScenario = 'slot_conflict';
+      refreshSyncPanel();
       if (typeof showToast === 'function') {
         showToast('error', I18n.t('s09b_conflict_409_title'), I18n.t('s09b_conflict_409_msg'));
       }
@@ -2078,23 +2378,29 @@ const ScreenS09B = (() => {
       offlineMode = localStorage.getItem('s09_offline') === 'true';
     } catch (e) {}
 
-    // Standard RFC4122 UUID v4 generator for offline idempotency
-    const clientRequestId = (typeof crypto !== 'undefined' && crypto.randomUUID)
-      ? crypto.randomUUID()
-      : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-          const r = Math.random() * 16 | 0;
-          const v = c === 'x' ? r : (r & 0x3 | 0x8);
-          return v.toString(16);
-        });
+    // Keep same client_request_id across offline retries for idempotency
+    const clientRequestId = pendingClientRequestId || generateClientRequestId();
+    const nowIso = new Date().toISOString();
+    const isPostArrival = syncScenario === 'arrived_late_sync' || syncScenario === 'billing_review_required';
+    if (isPostArrival && !arrivalConfirmed) {
+      if (typeof showToast === 'function') {
+        showToast('warning', I18n.t('validation_error'), I18n.t('s10_sync_arrival_required_msg'));
+      }
+      return;
+    }
 
     const endTime = calculateEndTime(time, selectedDurationMinutes);
     const startsAt = `${date}T${time}:00+06:30`;
     const endsAt = `${date}T${endTime}:00+06:30`;
+    const activeSyncStatus = isPostArrival
+      ? syncScenario
+      : (offlineMode ? 'pending_sync' : 'synced');
 
     const newRes = {
       id: `SR-ENT-${date.replace(/-/g, '')}-${String(Math.floor(100 + Math.random() * 900)).padStart(3, '0')}`,
       name,
       phone,
+      email: email || null,
       guest_email: email || null,
       date,
       time,
@@ -2102,14 +2408,21 @@ const ScreenS09B = (() => {
       table: table || 'Table 12',
       notes,
       preferred_seat_tags: [...selectedSeatTags],
-      status: offlineMode ? 'pending_sync' : 'confirmed',
+      status: (offlineMode && !isPostArrival) ? 'pending_sync' : 'confirmed',
+      pending_sync: offlineMode && !isPostArrival,
+      sync_status: activeSyncStatus,
+      arrived_while_offline: isPostArrival,
+      billing_review_required: syncScenario === 'billing_review_required',
       source: bookingSource,
       user_id: null,
       client_request_id: clientRequestId,
+      accepted_at: acceptedAt || nowIso,
       starts_at: startsAt,
       ends_at: endsAt,
+      actual_arrived_at: isPostArrival ? `${date}T${actualArrivedTime || time}:00+06:30` : null,
+      synced_at: offlineMode ? null : nowIso,
       duration_minutes: selectedDurationMinutes,
-      submittedAt: new Date().toISOString()
+      submittedAt: nowIso
     };
 
     // Synchronous operation audit log recording (BD §3.15, DB §3.26: operation_logs, CHK-SCR-S09B-ACTN-008, DB-004)
@@ -2198,11 +2511,16 @@ const ScreenS09B = (() => {
     handleNotesInput,
     toggleNetwork,
     toggleConflict,
+    setSyncScenario,
+    setActualArrivedTime,
+    toggleArrivalConfirmed,
+    retryOfflineSync,
+    pickNextAvailableSlot,
+    submitPostArrivalSync,
     toggleSimulatorPopover,
     updateSimTriggerButton,
     populateDemoCustomer,
     resetForm,
-    handleCourseChange,
     selectAlternativeSlot,
     isTableReservedAtSlot,
     runS09bChecks,
